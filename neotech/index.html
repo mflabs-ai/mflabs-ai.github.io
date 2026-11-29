@@ -23,12 +23,6 @@
     .sidebar-item:not(.active):hover {
       background-color: rgba(255, 255, 255, 0.08);
     }
-    .mobile-tab.active {
-      background-color: #00A8E8;
-      color: #07101E;
-      font-weight: 700;
-      border-color: #00A8E8;
-    }
     .clickable-card {
       cursor: pointer;
       transition: all 0.18s ease;
@@ -125,7 +119,7 @@
     </div>
   </aside>
 
-  <!-- CABEÇALHO SUPERIOR MOBILE (LIMPO ESTILO APP) -->
+  <!-- CABEÇALHO SUPERIOR MOBILE (ESTILO APP NATIVO) -->
   <div class="md:hidden bg-[#0B192C] text-white sticky top-0 z-30 shadow-sm border-b border-slate-800/90">
     <div class="px-4 py-2.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -146,7 +140,7 @@
     <div class="grid grid-cols-5 gap-0.5 text-center">
       <button onclick="switchTab('eficiencia')" id="mnav-eficiencia" class="mobile-bnav active flex flex-col items-center justify-center py-1 px-1 rounded-lg text-[#00A8E8] bg-slate-800/70 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span class="text-[10px] font-bold leading-none">Campo</span>
+        <span class="text-[10px] font-bold leading-none">Hora técnica</span>
       </button>
       <button onclick="switchTab('cobranca')" id="mnav-cobranca" class="mobile-bnav flex flex-col items-center justify-center py-1 px-1 rounded-lg text-slate-400 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -197,7 +191,6 @@
           </div>
 
           <div class="w-full lg:w-auto">
-            <!-- Botão retrátil de filtros apenas no mobile -->
             <button onclick="toggleFiltrosMobile()" class="sm:hidden w-full flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 card-shadow text-xs font-semibold text-[#0F2537]">
               <span class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#00A8E8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
@@ -240,23 +233,21 @@
           </div>
         </div>
 
-        <!-- KPIs: Destaque principal no topo + 2 cards lado a lado no mobile -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Ocupação produtiva: campo vs. estrada')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
+          <div onclick="abrirDrawerEficiencia('TODOS', 'Hora técnica vs. deslocamento')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Ocupação produtiva</div>
+            <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Distribuição de horas</div>
             <div class="mt-2.5 sm:mt-3 flex items-baseline justify-center gap-4">
               <div class="text-center">
                 <div id="kpi-campo" class="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">68%</div>
-                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Campo</div>
+                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Hora técnica</div>
               </div>
               <div class="text-slate-300 font-semibold text-xs sm:text-sm">vs</div>
               <div class="text-center">
                 <div id="kpi-estrada" class="text-2xl sm:text-3xl font-extrabold text-[#00A8E8]">32%</div>
-                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Estrada</div>
+                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Deslocamento</div>
               </div>
             </div>
-            <!-- Barra visual de proporção para leitura instantânea no mobile -->
             <div class="mt-2.5 w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex">
               <div id="bar-kpi-campo" class="bg-[#0F2537] h-full transition-all" style="width: 68%"></div>
               <div id="bar-kpi-estrada" class="bg-[#00A8E8] h-full transition-all" style="width: 32%"></div>
@@ -289,12 +280,12 @@
           <div class="lg:col-span-7 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: campo vs. estrada</h2>
+                <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: hora técnica vs. deslocamento</h2>
                 <p class="text-xs text-slate-500">Série de 6 meses para acompanhar ganho de produtividade</p>
               </div>
               <div class="flex items-center gap-3 text-xs">
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0F2537]"></span> Campo</span>
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#00A8E8]"></span> Estrada</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0F2537]"></span> Hora técnica</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#00A8E8]"></span> Deslocamento</span>
               </div>
             </div>
             <div id="chart-historico-campo" class="grid grid-cols-6 gap-1.5 sm:gap-3 items-end h-36 sm:h-44 pt-4 px-1 border-b border-slate-100"></div>
@@ -375,8 +366,8 @@
                   <th class="py-2.5 px-3">Cliente</th>
                   <th class="py-2.5 px-3">Cidade / UF</th>
                   <th class="py-2.5 px-3">Técnico</th>
-                  <th class="py-2.5 px-3">Horas campo</th>
-                  <th class="py-2.5 px-3">Horas estrada</th>
+                  <th class="py-2.5 px-3">Hora técnica</th>
+                  <th class="py-2.5 px-3">Deslocamento</th>
                   <th class="py-2.5 px-3">Hora trânsito (ilust.)</th>
                   <th class="py-2.5 px-3">RDV VExpenses (ilust.)</th>
                   <th class="py-2.5 px-3">Diagnóstico</th>
@@ -846,7 +837,7 @@
                       <strong class="text-[#0F2537]">1. Base integrada dos clientes piloto:</strong> leitura automatizada dos relatórios Eloca e VExpenses pela chave RST (últimos 90 dias).
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">2. Painel de Eficiência e Campo:</strong> horas produtivas vs. estrada, alertas de deslocamento/retrabalho e filtros por técnico, cidade e cliente.
+                      <strong class="text-[#0F2537]">2. Painel de Eficiência e Campo:</strong> hora técnica vs. deslocamento, alertas de deslocamento/retrabalho e filtros por técnico, cidade e cliente.
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
                       <strong class="text-[#0F2537]">3. Painel de Rentabilidade e Simulador:</strong> margem por OS e contrato, chamados em garantia e simulador de prazo (28 dias vs. 60 dias).
@@ -1016,6 +1007,31 @@
               </div>
             </div>
           </div>
+
+          <!-- BLOCO DE PAYBACK E ORIENTAÇÃO A RESULTADO -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <h3 class="text-xs sm:text-sm font-extrabold text-[#0F2537] uppercase tracking-wide">Orientação a resultado: como o projeto se paga na operação</h3>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">Hipóteses práticas para validarmos juntos</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90">
+                <div class="font-bold text-[#0F2537]">1. Antecipação de caixa retido</div>
+                <p class="mt-1 text-slate-600 leading-relaxed">Acelerar a emissão das OS paradas na esteira (como as 9 OS liberadas após a janela de 10 dias) antecipa capital de giro que hoje fica travado no back-office.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90">
+                <div class="font-bold text-[#0F2537]">2. Margem preservada nos orçamentos</div>
+                <p class="mt-1 text-slate-600 leading-relaxed">Embutir o custo financeiro de prazos longos (60 dias) em poucos orçamentos de redes e evitar viagens sem cobertura já absorve o investimento do piloto.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90">
+                <div class="font-bold text-[#0F2537]">3. Resultado esperado na gestão</div>
+                <p class="mt-1 text-slate-600 leading-relaxed">Diretoria acompanhando margem real por chamado, produtividade da equipe técnica e inadimplência bloqueada antes do despacho.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -1164,8 +1180,8 @@
         <div class="flex flex-col items-center h-full justify-end gap-1">
           <span class="text-[9px] sm:text-[10px] font-bold text-[#0F2537]">${item.campo}%</span>
           <div class="w-full max-w-[28px] sm:max-w-[34px] rounded-t-md overflow-hidden flex flex-col justify-end bg-slate-100" style="height: 108px;">
-            <div class="bg-[#00A8E8] w-full transition-all" style="height: ${item.estrada}%;" title="Estrada: ${item.estrada}%"></div>
-            <div class="bg-[#0F2537] w-full transition-all" style="height: ${item.campo}%;" title="Campo: ${item.campo}%"></div>
+            <div class="bg-[#00A8E8] w-full transition-all" style="height: ${item.estrada}%;" title="Deslocamento: ${item.estrada}%"></div>
+            <div class="bg-[#0F2537] w-full transition-all" style="height: ${item.campo}%;" title="Hora técnica: ${item.campo}%"></div>
           </div>
         </div>
       `).join('');
@@ -1183,7 +1199,7 @@
             </div>
             <div class="text-slate-500">${r.cidade} (${r.uf}) • Técnico: <strong class="text-slate-700">${r.tecnico}</strong></div>
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/80 text-[11px]">
-              <div>Campo: <strong>${r.campo}</strong> | Estrada: <strong class="text-[#0077B6]">${r.estrada}</strong></div>
+              <div>Hora técnica: <strong>${r.campo}</strong> | Deslocamento: <strong class="text-[#0077B6]">${r.estrada}</strong></div>
               <div class="text-right">Trânsito: <strong class="text-rose-700">${r.custoHora}</strong> | RDV: <strong>${r.rdv}</strong></div>
             </div>
           </div>
@@ -1202,8 +1218,8 @@
                 <th class="py-2.5 px-3">Cliente</th>
                 <th class="py-2.5 px-3">Cidade / UF</th>
                 <th class="py-2.5 px-3">Técnico</th>
-                <th class="py-2.5 px-3">Campo</th>
-                <th class="py-2.5 px-3">Estrada</th>
+                <th class="py-2.5 px-3">Hora técnica</th>
+                <th class="py-2.5 px-3">Deslocamento</th>
                 <th class="py-2.5 px-3">Hora trânsito</th>
                 <th class="py-2.5 px-3">RDV VExpenses</th>
                 <th class="py-2.5 px-3">Status</th>
