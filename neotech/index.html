@@ -388,11 +388,11 @@
             <div class="text-xs text-slate-500 mt-1 font-medium">Abre lista de inadimplentes e ação imediata</div>
           </div>
 
-          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo médio (PMR): grandes redes 45 a 60 dias')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo médio de recebimento: grandes redes (45 a 60 dias)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
             <div class="text-xs font-semibold text-slate-500 uppercase">Prazo médio de recebimento</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">42 dias</div>
-            <div class="text-xs text-slate-400 mt-1">Padrão 28d vs. Redes 45 a 60d</div>
+            <div class="text-xs text-slate-400 mt-1">Padrão 28 dias vs. Redes 45 a 60 dias</div>
           </div>
         </div>
 
@@ -456,7 +456,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Janela fechada (dia 20 a 25 / 45 a 60d): custo embutido</div>
+                  <div class="font-bold text-[#0F2537]">Janela fechada (dia 20 a 25 / 45 a 60 dias): custo embutido</div>
                   <div class="text-slate-500 mt-0.5">Grandes redes (ex.: DASA); repasse financeiro aplicado na tabela.</div>
                 </div>
               </div>
@@ -569,7 +569,7 @@
       <section id="tab-rentabilidade" class="hidden space-y-5 sm:space-y-6">
         <div>
           <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Rentabilidade, garantias e simulador comercial</h1>
-          <p class="text-xs sm:text-sm text-slate-500">Apuração de margem por OS e contrato, sinistralidade de garantias e simulador de prazo</p>
+          <p class="text-xs sm:text-sm text-slate-500">Apuração de margem por OS e contrato, chamados em garantia e simulador de prazo</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
@@ -584,7 +584,7 @@
             <div class="text-xs text-emerald-600 font-medium mt-1">Após cruzamento de campo e peças</div>
           </div>
           <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Sinistralidade de garantias</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Chamados em garantia</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">18,2%</div>
             <div class="text-xs text-slate-400 mt-1">Chamados em garantia (2 a 3 anos) vs. orçado</div>
           </div>
@@ -610,7 +610,7 @@
                   <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0 mt-1 sm:mt-0"></span>
                   <div>
                     <div class="font-bold text-[#0F2537]">CNT 0016-18: CRT Tatuí | Preventiva</div>
-                    <div class="text-slate-500">2 visitas anuais | Baixa sinistralidade</div>
+                    <div class="text-slate-500">2 visitas anuais | Baixo volume de chamados</div>
                   </div>
                 </div>
                 <span class="self-start sm:self-center font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded">Margem +44,0%</span>
@@ -621,10 +621,10 @@
                   <span class="w-3 h-3 rounded-full bg-sky-500 shrink-0 mt-1 sm:mt-0"></span>
                   <div>
                     <div class="font-bold text-[#0F2537]">Carteira garantia e licitações (2 a 3 anos)</div>
-                    <div class="text-slate-500">4 visitas realizadas no ano vs. 2 orçadas (base para próximos bids)</div>
+                    <div class="text-slate-500">4 visitas realizadas no ano vs. 2 orçadas (base para próximas licitações)</div>
                   </div>
                 </div>
-                <span class="self-start sm:self-center font-bold text-[#0077B6] bg-sky-50 px-2.5 py-1 rounded">Sinistralidade 18,2%</span>
+                <span class="self-start sm:self-center font-bold text-[#0077B6] bg-sky-50 px-2.5 py-1 rounded">Índice em garantia: 18,2%</span>
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-slate-50 border border-slate-200">
@@ -643,7 +643,7 @@
           <div class="lg:col-span-5 bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow space-y-4">
             <div>
               <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Simulador comercial de prazo e tabela</h2>
-              <p class="text-xs text-slate-500">Calcule o repasse financeiro antes de enviar o orçamento</p>
+              <p class="text-xs text-slate-500">Simule o ajuste financeiro por prazo antes de enviar o orçamento</p>
             </div>
 
             <div class="space-y-3 text-xs">
@@ -698,7 +698,7 @@
           </div>
           <div class="shrink-0 flex items-center gap-2 text-xs bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-700">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span>Roda nas bases atuais e acompanha evolução de ERP</span>
+            <span>Roda nas bases atuais e acompanha a evolução do ERP</span>
           </div>
         </div>
 
@@ -786,7 +786,7 @@
               <div class="space-y-1">
                 <h3 class="text-sm sm:text-base font-extrabold text-[#0F2537]">Separação do passivo histórico (&gt; 90 dias)</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                  Isolamos as mais de 400 OS antigas em aberto em uma visão separada para saneamento gradual, evitando que o histórico antigo contamine os indicadores da operação atual.
+                  Isolamos as mais de 400 OS antigas em aberto em uma visão separada para triagem e organização gradual, evitando que o histórico antigo contamine os indicadores da operação atual.
                 </p>
               </div>
             </div>
@@ -823,7 +823,7 @@
                       <strong class="text-[#0F2537]">2. Painel de Eficiência e Campo:</strong> horas produtivas vs. estrada, alertas de deslocamento/retrabalho e filtros por técnico, cidade e cliente.
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">3. Painel de Rentabilidade e Simulador:</strong> margem por OS e contrato, sinistralidade de garantias e simulador de prazo (28d vs. 60d).
+                      <strong class="text-[#0F2537]">3. Painel de Rentabilidade e Simulador:</strong> margem por OS e contrato, chamados em garantia e simulador de prazo (28 dias vs. 60 dias).
                     </div>
                   </div>
                 </div>
@@ -849,7 +849,7 @@
                       <strong class="text-[#0F2537]">2. Painel de Faturamento Retido:</strong> preventiva aprovada vs. janela técnica de 10 dias vs. pendência de RDV.
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">3. Guia prático e preparação para expansão:</strong> alinhamento operacional com Bianca e Lucas e plano de virada para toda a carteira no 3º mês.
+                      <strong class="text-[#0F2537]">3. Guia prático e preparação para expansão:</strong> o alinhamento operacional com Bianca e Lucas e o plano de virada para toda a carteira no 3º mês.
                     </div>
                   </div>
                 </div>
@@ -1098,7 +1098,7 @@
 
     const dadosEficiencia = [
       { os: 'OS 260394', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 4, campo: '9h15', estrada: '2h40', custoHora: 'R$ 160,00', rdv: 'R$ 150,00', status: 'Retrabalho (4 visitas)', cor: 'rose' },
-      { os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '8h00', custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel carro', cor: 'amber' },
+      { os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '8h00', custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel de carro', cor: 'amber' },
       { os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '12h00', custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + deslocamento', cor: 'amber' },
       { os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 1, campo: '3h00', estrada: '1h20', custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta eficiência (local)', cor: 'emerald' },
       { os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '2h30', estrada: '1h00', custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido na 1ª visita', cor: 'emerald' },
@@ -1287,7 +1287,7 @@
       { cliente: 'Rede Hospitalar RJ (Unidades)', tipo: 'ATRASO', prazo: 'Contrato mensal', atraso: '65 dias', valor: 'R$ 9.400,00', acao: 'Bloqueio pré-pago + cobrança imediata', cor: 'rose' },
       { cliente: 'Clínica Imagem Sul', tipo: 'ATRASO', prazo: '28 dias', atraso: '42 dias', valor: 'R$ 5.800,00', acao: 'Aplicar taxa financeira na renovação', cor: 'rose' },
       { cliente: 'Centro Diagnóstico Interior', tipo: 'ATRASO', prazo: '28 dias', atraso: '34 dias', valor: 'R$ 4.000,00', acao: 'Régua D+5 acionada (contato direto)', cor: 'rose' },
-      { cliente: 'DASA / Grandes Redes', tipo: 'JANELA', prazo: 'Janela dia 20 a 25 (60d)', atraso: 'No prazo (a vencer)', valor: 'R$ 32.000,00', acao: 'Custo de 60d embutido na tabela', cor: 'amber' },
+      { cliente: 'DASA / Grandes Redes', tipo: 'JANELA', prazo: 'Janela dia 20 a 25 (60 dias)', atraso: 'No prazo (a vencer)', valor: 'R$ 32.000,00', acao: 'Custo de 60 dias embutido na tabela', cor: 'amber' },
       { cliente: 'Clínicas Médias (Carteira Geral)', tipo: 'CURTO', prazo: 'À vista / 28 dias', atraso: 'Em dia', valor: 'R$ 16.500,00', acao: 'Atendimento regular liberado', cor: 'emerald' }
     ];
 
@@ -1297,7 +1297,7 @@
         <div class="flex flex-wrap gap-2 mb-3">
           <button onclick="abrirDrawerCobranca('TODOS', 'Carteira completa: todas as regras')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'TODOS' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Todos (5)</button>
           <button onclick="abrirDrawerCobranca('ATRASO', 'Vencidos > 30 dias: bloqueio pré-pago e cobrança')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'ATRASO' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Somente vencidos (3)</button>
-          <button onclick="abrirDrawerCobranca('JANELA', 'Janela fechada (45 a 60 dias): grandes redes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'JANELA' ? 'bg-amber-500 text-white font-bold' : 'bg-amber-50 text-amber-800'}">Janela fechada 60d</button>
+          <button onclick="abrirDrawerCobranca('JANELA', 'Janela fechada (45 a 60 dias): grandes redes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'JANELA' ? 'bg-amber-500 text-white font-bold' : 'bg-amber-50 text-amber-800'}">Janela fechada (60 dias)</button>
           <button onclick="abrirDrawerCobranca('CURTO', 'Curto prazo / adimplentes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'CURTO' ? 'bg-emerald-600 text-white font-bold' : 'bg-emerald-50 text-emerald-700'}">Em dia</button>
         </div>
 
@@ -1354,12 +1354,12 @@
       CORRENTE: [
         { os: 'OS 260472', cliente: 'CMD Marília', cat: 'LIBERADAS', tipo: 'Preventiva aprovada', motivo: 'Fatura imediata (sem bloqueio técnico)', dias: '12 dias', valor: 'R$ 3.200,00', acao: 'Emitir NF imediatamente' },
         { os: 'OS 260462', cliente: 'CDB Borba Gato', cat: 'TRAVADAS', tipo: 'Corretiva + peça', motivo: 'Aguardando RDV VExpenses', dias: '16 dias', valor: 'R$ 12.400,00', acao: 'Cobrar fechamento do RDV técnico' },
-        { os: 'OS 260463', cliente: 'Multimagem Araraquara', cat: 'LIBERADAS', tipo: 'Corretiva', motivo: 'Janela de 10d concluída', dias: '10 dias', valor: 'R$ 4.800,00', acao: 'Alarme dia 10 (liberada para NF)' },
+        { os: 'OS 260463', cliente: 'Multimagem Araraquara', cat: 'LIBERADAS', tipo: 'Corretiva', motivo: 'Janela de 10 dias concluída', dias: '10 dias', valor: 'R$ 4.800,00', acao: 'Alarme dia 10 (liberada para NF)' },
         { os: 'OS 260465', cliente: 'Presecor Freguesia do Ó', cat: 'TESTE', tipo: 'Corretiva', motivo: 'Janela técnica (dia 7/10)', dias: '7 dias', valor: 'R$ 3.550,00', acao: 'Aguardar estabilização (dia 10)' },
         { os: 'OS 260491', cliente: 'Unimagem Bragança', cat: 'TRAVADAS', tipo: 'Corretiva HD', motivo: 'Sem hora final na OS', dias: '19 dias', valor: 'R$ 6.200,00', acao: 'Solicitar encerramento técnico' }
       ],
       HISTORICO: [
-        { os: 'Lote > 90d (Eloca)', cliente: 'Diversos clientes (histórico)', tipo: 'OS abertas antigas', motivo: 'Passivo histórico acumulado (400+ OS)', dias: '> 90 dias', valor: 'Triagem separada', acao: 'Separar duplicadas vs. faturáveis' },
+        { os: 'Lote > 90 dias (Eloca)', cliente: 'Diversos clientes (histórico)', tipo: 'OS abertas antigas', motivo: 'Passivo histórico acumulado (400+ OS)', dias: '> 90 dias', valor: 'Triagem separada', acao: 'Separar duplicadas vs. faturáveis' },
         { os: 'OS 2400532', cliente: 'Registros legados RST', tipo: 'Manutenção / testes', motivo: 'Sem encerramento administrativo', dias: '> 120 dias', valor: 'Triagem separada', acao: 'Baixa em lote no Eloca' }
       ]
     };
@@ -1378,8 +1378,8 @@
         <div class="flex flex-wrap gap-2 mb-3">
           <button onclick="abrirDrawerFaturamento('CORRENTE', 'Fila recente: 41 OS concluídas sem nota')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'CORRENTE' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Fila recente (41 OS)</button>
           <button onclick="abrirDrawerFaturamento('LIBERADAS', 'Liberadas hoje: prontas para emissão de NF')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'LIBERADAS' ? 'bg-amber-400 text-[#0F2537] font-bold' : 'bg-amber-50 text-amber-800'}">Liberadas hoje (9 OS)</button>
-          <button onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas > 15 dias: pendência RDV / técnico')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'TRAVADAS' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Travadas > 15d (18 OS)</button>
-          <button onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo histórico Eloca: 400+ OS > 90 dias')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'HISTORICO' ? 'bg-rose-800 text-white font-bold' : 'bg-slate-100 text-slate-700'}">Passivo histórico (> 90d)</button>
+          <button onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas > 15 dias: pendência RDV / técnico')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'TRAVADAS' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Travadas > 15 dias (18 OS)</button>
+          <button onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo histórico Eloca: 400+ OS > 90 dias')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'HISTORICO' ? 'bg-rose-800 text-white font-bold' : 'bg-slate-100 text-slate-700'}">Passivo histórico (> 90 dias)</button>
         </div>
 
         <div class="md:hidden space-y-3">
