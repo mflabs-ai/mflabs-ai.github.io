@@ -4,13 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neotech | Inteligência Operacional</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- BLOQUEIO DE INDEXAÇÃO E RASTREAMENTO -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+
+  <!-- INIBIÇÃO DE CÓPIA ACIDENTAL E ATALHOS DE INSPEÇÃO -->
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #F4F7FA;
       color: #0F2537;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, select, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
     }
     .card-shadow {
       box-shadow: 0 2px 10px rgba(15, 37, 55, 0.05);
@@ -65,6 +80,20 @@
       scrollbar-width: none;
     }
   </style>
+  <script>
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase()))
+      ) {
+        e.preventDefault();
+      }
+    });
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
 
@@ -200,27 +229,28 @@
             </button>
 
             <div id="container-filtros-ef" class="hidden sm:flex sm:flex-wrap items-center gap-2 bg-white p-2.5 mt-2 sm:mt-0 rounded-xl border border-slate-200 card-shadow grid grid-cols-2">
-              <select id="filtro-tecnico" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+              <select id="filtro-tecnico" onchange="atualizarEficiencia(true, 'tecnico')" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
                 <option value="TODOS">Técnico: todos</option>
                 <option value="James Amorim">James Amorim</option>
                 <option value="Daniel Frias">Daniel Frias</option>
                 <option value="Filipe">Filipe</option>
               </select>
-              <select id="filtro-cidade" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+              <select id="filtro-cidade" onchange="atualizarEficiencia(true, 'cidade')" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
                 <option value="TODOS">Cidade: todas</option>
                 <option value="São Paulo">São Paulo</option>
                 <option value="Marília">Marília</option>
                 <option value="Tatuí">Tatuí</option>
                 <option value="Goiânia">Goiânia</option>
               </select>
-              <select id="filtro-estado" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+              <select id="filtro-estado" onchange="atualizarEficiencia(true, 'estado')" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
                 <option value="TODOS">Estado: todos</option>
                 <option value="SP">SP</option>
                 <option value="GO">GO</option>
               </select>
-              <select id="filtro-cliente-ef" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+              <select id="filtro-cliente-ef" onchange="atualizarEficiencia(true, 'cliente')" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
                 <option value="TODOS">Cliente: todos</option>
                 <option value="CDB Marselhesa">CDB Marselhesa</option>
+                <option value="CDB Mooca">CDB Mooca</option>
                 <option value="Medytech Goiânia">Medytech (GO)</option>
                 <option value="CMD Marília">CMD Marília</option>
                 <option value="Delboni Tatuapé">Delboni Tatuapé</option>
@@ -234,7 +264,7 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Hora técnica vs. deslocamento')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
+          <div onclick="abrirDrawerEficiencia('FILTRADOS', 'Hora técnica vs. deslocamento (recorte atual)')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
             <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Distribuição de horas</div>
             <div class="mt-2.5 sm:mt-3 flex items-baseline justify-center gap-4">
@@ -254,19 +284,19 @@
             </div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª visita (81%)')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
+          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª visita no recorte atual')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide text-left leading-tight">1ª visita</span>
               <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
             </div>
             <div class="my-2 sm:my-3 flex items-center justify-center gap-1.5">
-              <span id="kpi-ftf" class="text-2xl sm:text-4xl font-extrabold text-[#0F2537]">81%</span>
-              <span class="text-emerald-600 font-bold text-base sm:text-lg">↑</span>
+              <span id="kpi-ftf" class="text-2xl sm:text-4xl font-extrabold text-[#0F2537]">83%</span>
+              <span id="kpi-ftf-arrow" class="text-emerald-600 font-bold text-base sm:text-lg">↑</span>
             </div>
             <div class="text-[10px] sm:text-xs text-slate-400">Meta: &gt; 80%</div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Tempo médio de reparo por chamado')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
+          <div onclick="abrirDrawerEficiencia('FILTRADOS', 'Tempo médio de reparo no recorte atual')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide text-left leading-tight">Tempo médio</span>
               <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
@@ -280,8 +310,8 @@
           <div class="lg:col-span-7 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: hora técnica vs. deslocamento</h2>
-                <p class="text-xs text-slate-500">Série de 6 meses para acompanhar ganho de produtividade</p>
+                <h2 id="titulo-evolucao-ef" class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: hora técnica vs. deslocamento</h2>
+                <p id="subtitulo-evolucao-ef" class="text-xs text-slate-500">Série de 6 meses • Visão geral da operação</p>
               </div>
               <div class="flex items-center gap-3 text-xs">
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0F2537]"></span> Hora técnica</span>
@@ -297,53 +327,9 @@
           <div class="lg:col-span-5 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Alertas da operação</h2>
-              <span class="text-[11px] text-[#00A8E8] font-semibold">Clique para filtrar ↗</span>
+              <span id="badge-alertas-escopo" class="text-[11px] text-[#00A8E8] font-semibold">Clique para filtrar ↗</span>
             </div>
-
-            <div onclick="filtrarPorAlerta('cidade', 'São Paulo', 'Capital e Grande SP: alta eficiência')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
-              <div class="flex items-center gap-3">
-                <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                </div>
-                <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Capital e Grande SP: alta eficiência</div>
-                  <div class="text-slate-500 mt-0.5">Baixo deslocamento e alta resolução na 1ª visita.</div>
-                </div>
-              </div>
-              <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
-            </div>
-
-            <div onclick="filtrarPorAlerta('cidade', 'Goiânia', 'RST 0493/26: Medytech (Goiânia)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
-              <div class="flex items-center gap-3">
-                <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                </div>
-                <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">RST 0493/26: Medytech (Goiânia)</div>
-                  <div class="text-slate-500 mt-0.5">8h de viagem e aluguel de carro (distorção geográfica isolada).</div>
-                </div>
-              </div>
-              <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
-            </div>
-
-            <div onclick="filtrarPorAlerta('cliente', 'CDB Marselhesa', 'OS 260394: CDB Marselhesa (retrabalho em 4 visitas)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
-              <div class="flex items-center gap-3">
-                <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                </div>
-                <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">OS 260394: CDB Marselhesa (retrabalho)</div>
-                  <div class="text-slate-500 mt-0.5">4 visitas técnicas no mesmo mamógrafo (Selenia).</div>
-                </div>
-              </div>
-              <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
-            </div>
+            <div id="lista-alertas-eficiencia" class="space-y-3"></div>
           </div>
         </div>
 
@@ -947,7 +933,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- CARD 1: FASE 1 (DESTAQUE PRINCIPAL ESCURO / MARCADO) -->
+            <!-- CARD 1: FASE 1 -->
             <div class="p-5 rounded-2xl bg-[#0B192C] text-white border-2 border-[#00A8E8] ring-4 ring-sky-100 flex flex-col justify-between space-y-4 shadow-lg">
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -968,7 +954,7 @@
               </div>
             </div>
 
-            <!-- CARD 2: CONDIÇÕES DE PAGAMENTO (DESTAQUE VERDE) -->
+            <!-- CARD 2: CONDIÇÕES DE PAGAMENTO -->
             <div class="p-5 rounded-2xl bg-white border-2 border-emerald-500/70 flex flex-col justify-between space-y-4">
               <div>
                 <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">Condições de pagamento</span>
@@ -989,7 +975,7 @@
               </div>
             </div>
 
-            <!-- CARD 3: FASE 2 (CINZA NEUTRO E LEGÍVEL) -->
+            <!-- CARD 3: FASE 2 -->
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
               <div>
                 <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-slate-200 text-[#0F2537]">Fase 2 | A partir do 3º mês</span>
@@ -1044,16 +1030,16 @@
   <!-- ========================================================= -->
   <div id="drawer-wrapper" class="fixed inset-0 z-50 hidden">
     <div id="drawer-backdrop" onclick="fecharDrawer()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-[1px] opacity-0"></div>
-    <div id="drawer-panel" class="fixed inset-x-0 bottom-0 md:inset-y-0 md:left-auto md:right-0 max-h-[88vh] md:max-h-none md:max-w-3xl w-full bg-white rounded-t-2xl md:rounded-none shadow-2xl border-t md:border-t-0 md:border-l border-slate-200 flex flex-col translate-y-full md:translate-y-0 md:translate-x-full">
+    <div id="drawer-panel" class="fixed inset-x-0 bottom-0 md:inset-y-0 md:left-auto md:right-0 max-h-[90vh] md:max-h-none md:max-w-5xl w-full bg-white rounded-t-2xl md:rounded-none shadow-2xl border-t md:border-t-0 md:border-l border-slate-200 flex flex-col translate-y-full md:translate-y-0 md:translate-x-full">
       <div class="md:hidden w-full flex justify-center pt-2.5 pb-1 bg-[#0B192C] rounded-t-2xl">
         <span class="w-10 h-1 rounded-full bg-slate-600"></span>
       </div>
-      <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0B192C] text-white flex items-start sm:items-center justify-between gap-3">
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0B192C] text-white flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#00A8E8] font-bold">Detalhamento | Neotech</div>
-          <h3 id="drawer-title" class="text-sm sm:text-lg font-bold mt-0.5 leading-snug line-clamp-2">Detalhamento</h3>
+          <h3 id="drawer-title" class="text-sm sm:text-lg font-bold mt-0.5 leading-snug truncate">Detalhamento</h3>
         </div>
-        <button onclick="fecharDrawer()" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+        <button onclick="fecharDrawer()" class="shrink-0 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 border border-slate-700">
           <span>Fechar</span>
           <span class="text-base leading-none">×</span>
         </button>
@@ -1157,37 +1143,183 @@
     }
 
     const dadosEficiencia = [
-      { os: 'OS 260394', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 4, campo: '9h15', estrada: '2h40', custoHora: 'R$ 160,00', rdv: 'R$ 150,00', status: 'Retrabalho (4 visitas)', cor: 'rose' },
-      { os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '8h00', custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel de carro', cor: 'amber' },
-      { os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '12h00', custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + deslocamento', cor: 'amber' },
-      { os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 1, campo: '3h00', estrada: '1h20', custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta eficiência (local)', cor: 'emerald' },
-      { os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '2h30', estrada: '1h00', custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido na 1ª visita', cor: 'emerald' },
-      { os: 'CNT 0016-18', cliente: 'CRT Tatuí', cidade: 'Tatuí', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '3h30', estrada: '3h10', custoHora: 'R$ 190,00', rdv: 'R$ 240,00', status: 'Preventiva contratual', cor: 'emerald' }
+      {
+        os: 'OS 260394', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
+        visitas: 4, minTecnico: 555, minDesloc: 160, campo: '9h15', estrada: '2h40',
+        custoHora: 'R$ 160,00', rdv: 'R$ 150,00', status: 'Retrabalho (4 visitas)', cor: 'rose',
+        alertaTitulo: 'OS 260394: CDB Marselhesa (retrabalho)',
+        alertaDesc: '4 visitas técnicas no mesmo mamógrafo (Selenia).'
+      },
+      {
+        os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias',
+        visitas: 1, minTecnico: 240, minDesloc: 480, campo: '4h00', estrada: '8h00',
+        custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel de carro', cor: 'amber',
+        alertaTitulo: 'RST 0493/26: Medytech (Goiânia)',
+        alertaDesc: '8h de deslocamento e aluguel de carro (distorção geográfica).'
+      },
+      {
+        os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias',
+        visitas: 1, minTecnico: 240, minDesloc: 720, campo: '4h00', estrada: '12h00',
+        custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + deslocamento', cor: 'amber',
+        alertaTitulo: 'RDV 0490/26: CMD Marília (viagem longa)',
+        alertaDesc: '12h de deslocamento e pernoite no interior de SP.'
+      },
+      {
+        os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
+        visitas: 1, minTecnico: 180, minDesloc: 80, campo: '3h00', estrada: '1h20',
+        custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta eficiência (local)', cor: 'emerald',
+        alertaTitulo: 'Delboni Tatuapé: alta eficiência local',
+        alertaDesc: 'Baixo deslocamento e resolução na 1ª visita.'
+      },
+      {
+        os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe',
+        visitas: 1, minTecnico: 150, minDesloc: 60, campo: '2h30', estrada: '1h00',
+        custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
+        alertaTitulo: 'CDB Mooca: atendimento ágil na capital',
+        alertaDesc: '1h00 de deslocamento e encerramento rápido.'
+      },
+      {
+        os: 'CNT 0016-18', cliente: 'CRT Tatuí', cidade: 'Tatuí', uf: 'SP', tecnico: 'Filipe',
+        visitas: 1, minTecnico: 210, minDesloc: 190, campo: '3h30', estrada: '3h10',
+        custoHora: 'R$ 190,00', rdv: 'R$ 240,00', status: 'Preventiva contratual', cor: 'emerald',
+        alertaTitulo: 'CNT 0016-18: CRT Tatuí (preventiva)',
+        alertaDesc: 'Manutenção preventiva cumprida na 1ª visita.'
+      }
     ];
 
-    const historicoMensal = [
-      { mes: 'Jun', campo: 61, estrada: 39 },
-      { mes: 'Jul', campo: 63, estrada: 37 },
-      { mes: 'Ago', campo: 64, estrada: 36 },
-      { mes: 'Set', campo: 66, estrada: 34 },
-      { mes: 'Out', campo: 67, estrada: 33 },
-      { mes: 'Nov', campo: 68, estrada: 32 }
-    ];
+    function formatarMinutos(mins) {
+      const h = Math.floor(mins / 60);
+      const m = Math.round(mins % 60);
+      return h + 'h' + (m < 10 ? '0' + m : m);
+    }
 
-    function renderHistoricoCampo() {
+    function renderHistoricoCampo(pctNov, labelRecorte) {
       const container = document.getElementById('chart-historico-campo');
-      container.innerHTML = historicoMensal.map(item => `
+      const titulo = document.getElementById('titulo-evolucao-ef');
+      const subtitulo = document.getElementById('subtitulo-evolucao-ef');
+
+      if (titulo && subtitulo) {
+        subtitulo.innerText = labelRecorte ? 'Série de 6 meses • Filtro: ' + labelRecorte : 'Série de 6 meses • Visão geral da operação';
+      }
+
+      if (pctNov === null) {
+        container.innerHTML = '<div class="col-span-6 text-center text-xs text-slate-400 py-12">Sem histórico para esta combinação de filtros</div>';
+        return;
+      }
+
+      const deltas = [-7, -5, -4, -2, -1, 0];
+      const serie = deltas.map(d => {
+        const tec = Math.max(15, Math.min(92, pctNov + d));
+        return { campo: tec, estrada: 100 - tec };
+      });
+
+      container.innerHTML = serie.map(item => `
         <div class="flex flex-col items-center h-full justify-end gap-1">
           <span class="text-[9px] sm:text-[10px] font-bold text-[#0F2537]">${item.campo}%</span>
           <div class="w-full max-w-[28px] sm:max-w-[34px] rounded-t-md overflow-hidden flex flex-col justify-end bg-slate-100" style="height: 108px;">
-            <div class="bg-[#00A8E8] w-full transition-all" style="height: ${item.estrada}%;" title="Deslocamento: ${item.estrada}%"></div>
-            <div class="bg-[#0F2537] w-full transition-all" style="height: ${item.campo}%;" title="Hora técnica: ${item.campo}%"></div>
+            <div class="bg-[#00A8E8] w-full transition-all duration-300" style="height: ${item.estrada}%;" title="Deslocamento: ${item.estrada}%"></div>
+            <div class="bg-[#0F2537] w-full transition-all duration-300" style="height: ${item.campo}%;" title="Hora técnica: ${item.campo}%"></div>
           </div>
         </div>
       `).join('');
     }
 
+    function renderAlertasOperacao(filtrados, temFiltroAtivo) {
+      const box = document.getElementById('lista-alertas-eficiencia');
+      const badge = document.getElementById('badge-alertas-escopo');
+
+      if (filtrados.length === 0) {
+        badge.innerText = 'Nenhum registro';
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+            <div class="font-bold">Nenhum chamado encontrado para essa combinação</div>
+            <p class="text-amber-800">Os filtros selecionados não possuem registros cruzados entre si.</p>
+            <button onclick="resetarFiltrosEficiencia()" class="px-3 py-1.5 rounded-lg bg-[#0F2537] text-white font-semibold">Limpar todos os filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!temFiltroAtivo) {
+        badge.innerText = 'Clique para filtrar ↗';
+        box.innerHTML = `
+          <div onclick="filtrarPorAlerta('cidade', 'São Paulo', 'Capital e Grande SP: alta eficiência')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold text-[#0F2537]">Capital e Grande SP: alta eficiência</div>
+                <div class="text-slate-500 mt-0.5">Baixo deslocamento e alta resolução na 1ª visita.</div>
+              </div>
+            </div>
+            <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
+          </div>
+
+          <div onclick="filtrarPorAlerta('cidade', 'Goiânia', 'RST 0493/26: Medytech (Goiânia)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold text-[#0F2537]">RST 0493/26: Medytech (Goiânia)</div>
+                <div class="text-slate-500 mt-0.5">8h de viagem e aluguel de carro (distorção geográfica isolada).</div>
+              </div>
+            </div>
+            <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
+          </div>
+
+          <div onclick="filtrarPorAlerta('cliente', 'CDB Marselhesa', 'OS 260394: CDB Marselhesa (retrabalho em 4 visitas)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold text-[#0F2537]">OS 260394: CDB Marselhesa (retrabalho)</div>
+                <div class="text-slate-500 mt-0.5">4 visitas técnicas no mesmo mamógrafo (Selenia).</div>
+              </div>
+            </div>
+            <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
+          </div>
+        `;
+        return;
+      }
+
+      badge.innerText = 'Recorte filtrado (' + filtrados.length + ')';
+      const destaques = filtrados.slice(0, 3);
+      box.innerHTML = destaques.map(r => {
+        const dotGreen = r.cor === 'emerald' ? 'bg-emerald-400' : 'bg-slate-600';
+        const dotAmber = r.cor === 'amber' ? 'bg-amber-400' : 'bg-slate-600';
+        const dotRose = r.cor === 'rose' ? 'bg-rose-500' : 'bg-slate-600';
+        return `
+          <div onclick="abrirDrawerEficiencia('FILTRADOS', '${r.os} • ${r.cliente}')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full ${dotGreen}"></span>
+                <span class="w-2.5 h-2.5 rounded-full ${dotAmber}"></span>
+                <span class="w-2.5 h-2.5 rounded-full ${dotRose}"></span>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold text-[#0F2537]">${r.alertaTitulo}</div>
+                <div class="text-slate-500 mt-0.5">${r.alertaDesc} (${r.tecnico})</div>
+              </div>
+            </div>
+            <span class="text-[#00A8E8] font-bold text-sm shrink-0">↗</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function montarCardsMobileEficiencia(lista) {
+      if (lista.length === 0) {
+        return `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">Nenhum registro encontrado para os filtros selecionados.</div>`;
+      }
       return lista.map(r => {
         const badgeClass = r.cor === 'emerald' ? 'bg-emerald-50 text-emerald-700' :
                            r.cor === 'amber' ? 'bg-amber-50 text-amber-800' : 'bg-rose-50 text-rose-700';
@@ -1210,36 +1342,37 @@
     function montarTabelaEficienciaHTML(lista) {
       return `
         <div class="md:hidden space-y-3">${montarCardsMobileEficiencia(lista)}</div>
-        <div class="hidden md:block overflow-x-auto border border-slate-200 rounded-xl">
+        <div class="hidden md:block border border-slate-200 rounded-xl overflow-hidden">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-slate-50">
-              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
-                <th class="py-2.5 px-3">OS / RST</th>
-                <th class="py-2.5 px-3">Cliente</th>
-                <th class="py-2.5 px-3">Cidade / UF</th>
-                <th class="py-2.5 px-3">Técnico</th>
-                <th class="py-2.5 px-3">Hora técnica</th>
-                <th class="py-2.5 px-3">Deslocamento</th>
-                <th class="py-2.5 px-3">Hora trânsito</th>
-                <th class="py-2.5 px-3">RDV VExpenses</th>
-                <th class="py-2.5 px-3">Status</th>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+                <th class="py-3 px-3.5">OS / Cliente</th>
+                <th class="py-3 px-3">Técnico</th>
+                <th class="py-3 px-3 text-center">Hora técnica</th>
+                <th class="py-3 px-3 text-center">Deslocamento</th>
+                <th class="py-3 px-3 text-right">Trânsito (ilust.)</th>
+                <th class="py-3 px-3 text-right">RDV (ilust.)</th>
+                <th class="py-3 px-3.5">Diagnóstico</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${lista.map(r => {
-                const badgeClass = r.cor === 'emerald' ? 'bg-emerald-50 text-emerald-700' :
-                                   r.cor === 'amber' ? 'bg-amber-50 text-amber-800' : 'bg-rose-50 text-rose-700';
+              ${lista.length === 0 ? `
+                <tr><td colspan="7" class="py-6 px-3 text-center text-slate-500">Nenhum registro encontrado para essa combinação de filtros.</td></tr>
+              ` : lista.map(r => {
+                const badgeClass = r.cor === 'emerald' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' :
+                                   r.cor === 'amber' ? 'bg-amber-50 text-amber-800 border border-amber-200/70' : 'bg-rose-50 text-rose-700 border border-rose-200/70';
                 return `
-                  <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-3 font-bold text-[#0F2537]">${r.os}</td>
-                    <td class="py-2.5 px-3 font-medium">${r.cliente}</td>
-                    <td class="py-2.5 px-3 text-slate-600">${r.cidade} (${r.uf})</td>
-                    <td class="py-2.5 px-3 text-slate-600">${r.tecnico}</td>
-                    <td class="py-2.5 px-3 font-semibold text-[#0F2537]">${r.campo}</td>
-                    <td class="py-2.5 px-3 text-[#0077B6] font-semibold">${r.estrada}</td>
-                    <td class="py-2.5 px-3 font-semibold text-rose-700">${r.custoHora}</td>
-                    <td class="py-2.5 px-3 font-medium">${r.rdv}</td>
-                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-semibold ${badgeClass}">${r.status}</span></td>
+                  <tr class="hover:bg-slate-50/90">
+                    <td class="py-3 px-3.5">
+                      <div class="font-bold text-[#0F2537]">${r.os} • ${r.cliente}</div>
+                      <div class="text-[11px] text-slate-500">${r.cidade} (${r.uf})</div>
+                    </td>
+                    <td class="py-3 px-3 text-slate-700 font-medium whitespace-nowrap">${r.tecnico}</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0F2537] whitespace-nowrap">${r.campo}</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0077B6] whitespace-nowrap">${r.estrada}</td>
+                    <td class="py-3 px-3 text-right font-semibold text-rose-700 whitespace-nowrap">${r.custoHora}</td>
+                    <td class="py-3 px-3 text-right font-semibold text-slate-700 whitespace-nowrap">${r.rdv}</td>
+                    <td class="py-3 px-3.5 whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-md font-semibold text-[11px] ${badgeClass}">${r.status}</span></td>
                   </tr>
                 `;
               }).join('')}
@@ -1249,23 +1382,76 @@
       `;
     }
 
-    function atualizarEficiencia(comDestaque = false) {
+    function obterRegistrosFiltradosEficiencia() {
       const tec = document.getElementById('filtro-tecnico').value;
       const cid = document.getElementById('filtro-cidade').value;
       const uf = document.getElementById('filtro-estado').value;
       const cli = document.getElementById('filtro-cliente-ef').value;
 
-      const filtrados = dadosEficiencia.filter(d => {
+      return dadosEficiencia.filter(d => {
         return (tec === 'TODOS' || d.tecnico === tec) &&
                (cid === 'TODOS' || d.cidade === cid) &&
                (uf === 'TODOS' || d.uf === uf) &&
                (cli === 'TODOS' || d.cliente === cli);
       });
+    }
+
+    function sincronizarFiltrosCruzados(origem) {
+      const selTec = document.getElementById('filtro-tecnico');
+      const selCid = document.getElementById('filtro-cidade');
+      const selUf  = document.getElementById('filtro-estado');
+      const selCli = document.getElementById('filtro-cliente-ef');
+
+      if (origem === 'cliente' && selCli.value !== 'TODOS') {
+        const reg = dadosEficiencia.find(d => d.cliente === selCli.value);
+        if (reg) {
+          if (selCid.value !== 'TODOS' && selCid.value !== reg.cidade) selCid.value = 'TODOS';
+          if (selUf.value !== 'TODOS' && selUf.value !== reg.uf) selUf.value = 'TODOS';
+          if (selTec.value !== 'TODOS' && selTec.value !== reg.tecnico) selTec.value = 'TODOS';
+        }
+      } else if (origem === 'cidade' && selCid.value !== 'TODOS') {
+        const regsCidade = dadosEficiencia.filter(d => d.cidade === selCid.value);
+        if (regsCidade.length > 0) {
+          const ufCidade = regsCidade[0].uf;
+          if (selUf.value !== 'TODOS' && selUf.value !== ufCidade) selUf.value = 'TODOS';
+          if (selCli.value !== 'TODOS' && !regsCidade.some(r => r.cliente === selCli.value)) selCli.value = 'TODOS';
+          if (selTec.value !== 'TODOS' && !regsCidade.some(r => r.tecnico === selTec.value)) selTec.value = 'TODOS';
+        }
+      } else if (origem === 'estado' && selUf.value !== 'TODOS') {
+        const regsUf = dadosEficiencia.filter(d => d.uf === selUf.value);
+        if (selCid.value !== 'TODOS' && !regsUf.some(r => r.cidade === selCid.value)) selCid.value = 'TODOS';
+        if (selCli.value !== 'TODOS' && !regsUf.some(r => r.cliente === selCli.value)) selCli.value = 'TODOS';
+        if (selTec.value !== 'TODOS' && !regsUf.some(r => r.tecnico === selTec.value)) selTec.value = 'TODOS';
+      } else if (origem === 'tecnico' && selTec.value !== 'TODOS') {
+        const regsTec = dadosEficiencia.filter(d => d.tecnico === selTec.value);
+        if (selCid.value !== 'TODOS' && !regsTec.some(r => r.cidade === selCid.value)) selCid.value = 'TODOS';
+        if (selUf.value !== 'TODOS' && !regsTec.some(r => r.uf === selUf.value)) selUf.value = 'TODOS';
+        if (selCli.value !== 'TODOS' && !regsTec.some(r => r.cliente === selCli.value)) selCli.value = 'TODOS';
+      }
+    }
+
+    function atualizarEficiencia(comDestaque = false, origem = null) {
+      if (origem) sincronizarFiltrosCruzados(origem);
+
+      const tec = document.getElementById('filtro-tecnico').value;
+      const cid = document.getElementById('filtro-cidade').value;
+      const uf = document.getElementById('filtro-estado').value;
+      const cli = document.getElementById('filtro-cliente-ef').value;
+
+      const filtrados = obterRegistrosFiltradosEficiencia();
+      const ativo = [
+        tec !== 'TODOS' ? tec : null,
+        cid !== 'TODOS' ? cid : null,
+        uf !== 'TODOS' ? uf : null,
+        cli !== 'TODOS' ? cli : null
+      ].filter(Boolean);
 
       document.getElementById('mobile-cards-eficiencia').innerHTML = montarCardsMobileEficiencia(filtrados);
 
       const tbody = document.getElementById('tabela-eficiencia');
-      tbody.innerHTML = filtrados.map(r => {
+      tbody.innerHTML = filtrados.length === 0 ? `
+        <tr><td colspan="9" class="py-6 px-3 text-center text-slate-500">Nenhum registro encontrado para os filtros selecionados.</td></tr>
+      ` : filtrados.map(r => {
         const badgeClass = r.cor === 'emerald' ? 'bg-emerald-50 text-emerald-700' :
                            r.cor === 'amber' ? 'bg-amber-50 text-amber-800' : 'bg-rose-50 text-rose-700';
         return `
@@ -1283,33 +1469,56 @@
         `;
       }).join('');
 
-      let pctCampo = 68, pctEstrada = 32;
-      if (uf === 'GO' || cid === 'Goiânia' || cid === 'Marília') {
-        pctCampo = 29; pctEstrada = 71;
-        document.getElementById('kpi-mttr').innerText = '4h00';
-      } else if (cid === 'São Paulo') {
-        pctCampo = 79; pctEstrada = 21;
-        document.getElementById('kpi-mttr').innerText = '3h15';
+      let pctCampo = null, pctEstrada = null;
+      if (filtrados.length === 0) {
+        document.getElementById('kpi-campo').innerText = '--';
+        document.getElementById('kpi-estrada').innerText = '--';
+        document.getElementById('kpi-ftf').innerText = '--';
+        document.getElementById('kpi-mttr').innerText = '--';
+        const bCampo = document.getElementById('bar-kpi-campo');
+        const bEstrada = document.getElementById('bar-kpi-estrada');
+        if (bCampo && bEstrada) { bCampo.style.width = '0%'; bEstrada.style.width = '0%'; }
       } else {
-        pctCampo = 68; pctEstrada = 32;
-        document.getElementById('kpi-mttr').innerText = '3h40';
-      }
-      document.getElementById('kpi-campo').innerText = pctCampo + '%';
-      document.getElementById('kpi-estrada').innerText = pctEstrada + '%';
-      const bCampo = document.getElementById('bar-kpi-campo');
-      const bEstrada = document.getElementById('bar-kpi-estrada');
-      if (bCampo && bEstrada) {
-        bCampo.style.width = pctCampo + '%';
-        bEstrada.style.width = pctEstrada + '%';
+        const totalMinTec = filtrados.reduce((acc, r) => acc + r.minTecnico, 0);
+        const totalMinDes = filtrados.reduce((acc, r) => acc + r.minDesloc, 0);
+        const somaMin = totalMinTec + totalMinDes;
+
+        pctCampo = somaMin > 0 ? Math.round((totalMinTec / somaMin) * 100) : 0;
+        pctEstrada = 100 - pctCampo;
+
+        const primeiraVisitaCount = filtrados.filter(r => r.visitas === 1).length;
+        const pctFtf = Math.round((primeiraVisitaCount / filtrados.length) * 100);
+
+        const mediaMinReparo = Math.round(totalMinTec / filtrados.length);
+
+        document.getElementById('kpi-campo').innerText = pctCampo + '%';
+        document.getElementById('kpi-estrada').innerText = pctEstrada + '%';
+        document.getElementById('kpi-ftf').innerText = pctFtf + '%';
+        document.getElementById('kpi-mttr').innerText = formatarMinutos(mediaMinReparo);
+
+        const arrow = document.getElementById('kpi-ftf-arrow');
+        if (arrow) {
+          arrow.innerText = pctFtf >= 80 ? '↑' : '↓';
+          arrow.className = pctFtf >= 80 ? 'text-emerald-600 font-bold text-base sm:text-lg' : 'text-rose-600 font-bold text-base sm:text-lg';
+        }
+
+        const bCampo = document.getElementById('bar-kpi-campo');
+        const bEstrada = document.getElementById('bar-kpi-estrada');
+        if (bCampo && bEstrada) {
+          bCampo.style.width = pctCampo + '%';
+          bEstrada.style.width = pctEstrada + '%';
+        }
       }
 
-      const ativo = [tec !== 'TODOS' ? tec : null, cid !== 'TODOS' ? cid : null, uf !== 'TODOS' ? uf : null, cli !== 'TODOS' ? cli : null].filter(Boolean);
+      renderHistoricoCampo(pctCampo, ativo.join(' • '));
+      renderAlertasOperacao(filtrados, ativo.length > 0);
+
       const lblMobile = document.getElementById('label-filtro-mobile');
       if (lblMobile) {
         lblMobile.innerText = ativo.length ? 'Filtros ativos (' + ativo.length + '): ' + ativo.join(' • ') : 'Filtrar operação (todos)';
       }
       const badge = document.getElementById('badge-filtro-ativo');
-      badge.innerText = ativo.length ? 'Filtro ativo (' + filtrados.length + ' reg.): ' + ativo.join(' • ') : 'Exibindo todos os registros';
+      badge.innerText = ativo.length ? 'Filtro ativo (' + filtrados.length + ' reg.): ' + ativo.join(' • ') : 'Exibindo todos os registros (' + filtrados.length + ')';
       badge.className = ativo.length
         ? 'text-xs font-bold px-3 py-1 rounded bg-[#00A8E8] text-[#07101E]'
         : 'text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600';
@@ -1323,7 +1532,8 @@
     }
 
     function abrirDrawerEficiencia(modo, titulo) {
-      const lista = modo === '1VISITA' ? dadosEficiencia.filter(d => d.visitas === 1) : dadosEficiencia;
+      const base = obterRegistrosFiltradosEficiencia();
+      const lista = modo === '1VISITA' ? base.filter(d => d.visitas === 1) : base;
       abrirDrawer(
         titulo,
         'Cruzamento entre horário de execução do RST (Eloca) e deslocamento/reembolso (VExpenses)',
@@ -1335,12 +1545,12 @@
       resetarFiltrosEficiencia();
       if (tipo === 'cidade') document.getElementById('filtro-cidade').value = valor;
       if (tipo === 'cliente') document.getElementById('filtro-cliente-ef').value = valor;
-      atualizarEficiencia(true);
+      atualizarEficiencia(true, tipo);
 
-      const lista = dadosEficiencia.filter(d => tipo === 'cidade' ? d.cidade === valor : d.cliente === valor);
+      const lista = obterRegistrosFiltradosEficiencia();
       abrirDrawer(
         tituloDrawer,
-        'Filtro aplicado no painel principal e isolado abaixo para conferência',
+        'Filtro aplicado em todo o painel e isolado abaixo para conferência',
         montarTabelaEficienciaHTML(lista)
       );
     }
@@ -1350,7 +1560,7 @@
       document.getElementById('filtro-cidade').value = 'TODOS';
       document.getElementById('filtro-estado').value = 'TODOS';
       document.getElementById('filtro-cliente-ef').value = 'TODOS';
-      atualizarEficiencia(false);
+      atualizarEficiencia(false, null);
     }
 
     const dadosCobranca = [
@@ -1513,8 +1723,7 @@
       document.getElementById('sim-preco-final').innerText = final.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    renderHistoricoCampo();
-    atualizarEficiencia(false);
+    atualizarEficiencia(false, null);
     calcularSimulador();
   </script>
 </body>
