@@ -72,7 +72,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row">
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
 
   <!-- MENU LATERAL DESKTOP -->
   <aside class="hidden md:flex md:w-64 bg-[#0B192C] text-white flex-col justify-between shrink-0">
@@ -125,38 +125,47 @@
     </div>
   </aside>
 
-  <!-- CABEÇALHO MOBILE -->
-  <div class="md:hidden bg-[#0B192C] text-white sticky top-0 z-30 shadow-md">
-    <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800">
+  <!-- CABEÇALHO SUPERIOR MOBILE (LIMPO ESTILO APP) -->
+  <div class="md:hidden bg-[#0B192C] text-white sticky top-0 z-30 shadow-sm border-b border-slate-800/90">
+    <div class="px-4 py-2.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-sm">N</div>
-        <div>
-          <span class="font-bold text-sm tracking-tight">Neotech</span>
-          <span class="text-[11px] text-slate-400 ml-1">Inteligência Operacional</span>
+        <div class="w-7 h-7 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-sm shadow-sm">N</div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm tracking-tight">Neotech</div>
+          <div class="text-[10px] text-slate-400">Inteligência Operacional</div>
         </div>
       </div>
-      <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
+      <span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">
         Valores ilustrativos
       </span>
     </div>
-    <div class="px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('eficiencia')" id="mnav-eficiencia" class="mobile-tab active shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-700 text-slate-200 transition">
-        1. Eficiência
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR FIXA MOBILE (5 ABAS SEMPRE VISÍVEIS) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B192C]/95 backdrop-blur-md border-t border-slate-800 px-1 py-1.5 shadow-[0_-4px_20px_rgba(7,16,30,0.25)]">
+    <div class="grid grid-cols-5 gap-0.5 text-center">
+      <button onclick="switchTab('eficiencia')" id="mnav-eficiencia" class="mobile-bnav active flex flex-col items-center justify-center py-1 px-1 rounded-lg text-[#00A8E8] bg-slate-800/70 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span class="text-[10px] font-bold leading-none">Campo</span>
       </button>
-      <button onclick="switchTab('cobranca')" id="mnav-cobranca" class="mobile-tab shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-700 text-slate-200 transition">
-        2. Cobrança
+      <button onclick="switchTab('cobranca')" id="mnav-cobranca" class="mobile-bnav flex flex-col items-center justify-center py-1 px-1 rounded-lg text-slate-400 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-medium leading-none">Cobrança</span>
       </button>
-      <button onclick="switchTab('faturamento')" id="mnav-faturamento" class="mobile-tab shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-700 text-slate-200 transition">
-        3. Faturamento
+      <button onclick="switchTab('faturamento')" id="mnav-faturamento" class="mobile-bnav flex flex-col items-center justify-center py-1 px-1 rounded-lg text-slate-400 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="text-[10px] font-medium leading-none">Faturam.</span>
       </button>
-      <button onclick="switchTab('rentabilidade')" id="mnav-rentabilidade" class="mobile-tab shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-700 text-slate-200 transition">
-        4. Rentabilidade
+      <button onclick="switchTab('rentabilidade')" id="mnav-rentabilidade" class="mobile-bnav flex flex-col items-center justify-center py-1 px-1 rounded-lg text-slate-400 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        <span class="text-[10px] font-medium leading-none">Margem</span>
       </button>
-      <button onclick="switchTab('proposta')" id="mnav-proposta" class="mobile-tab shrink-0 px-3 py-1.5 rounded-full text-xs border border-sky-700 text-sky-300 transition">
-        5. Proposta
+      <button onclick="switchTab('proposta')" id="mnav-proposta" class="mobile-bnav flex flex-col items-center justify-center py-1 px-1 rounded-lg text-sky-300/80 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] font-medium leading-none">Proposta</span>
       </button>
     </div>
-  </div>
+  </nav>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 flex flex-col min-w-0">
@@ -180,78 +189,99 @@
       <!-- ========================================================= -->
       <!-- ABA 1: EFICIÊNCIA TÉCNICA E CAMPO                         -->
       <!-- ========================================================= -->
-      <section id="tab-eficiencia" class="space-y-5 sm:space-y-6">
+      <section id="tab-eficiencia" class="space-y-4 sm:space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Eficiência técnica e campo</h1>
+            <h1 class="text-lg sm:text-2xl font-bold text-[#0F2537]">Eficiência técnica e campo</h1>
             <p class="text-xs sm:text-sm text-slate-500">Cruzamento de horas em atendimento (Eloca), deslocamento e despesas de viagem (VExpenses)</p>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 card-shadow">
-            <select id="filtro-tecnico" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Técnico: todos</option>
-              <option value="James Amorim">James Amorim</option>
-              <option value="Daniel Frias">Daniel Frias</option>
-              <option value="Filipe">Filipe</option>
-            </select>
-            <select id="filtro-cidade" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Cidade: todas</option>
-              <option value="São Paulo">São Paulo</option>
-              <option value="Marília">Marília</option>
-              <option value="Tatuí">Tatuí</option>
-              <option value="Goiânia">Goiânia</option>
-            </select>
-            <select id="filtro-estado" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Estado: todos</option>
-              <option value="SP">SP</option>
-              <option value="GO">GO</option>
-            </select>
-            <select id="filtro-cliente-ef" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Cliente: todos</option>
-              <option value="CDB Marselhesa">CDB Marselhesa</option>
-              <option value="Medytech Goiânia">Medytech (GO)</option>
-              <option value="CMD Marília">CMD Marília</option>
-              <option value="Delboni Tatuapé">Delboni Tatuapé</option>
-              <option value="CRT Tatuí">CRT Tatuí</option>
-            </select>
-            <button onclick="resetarFiltrosEficiencia()" class="col-span-2 sm:col-span-1 min-h-[36px] text-xs text-[#0077B6] bg-sky-50 sm:bg-transparent rounded-lg hover:underline px-2.5 font-semibold">
-              Limpar filtros
+          <div class="w-full lg:w-auto">
+            <!-- Botão retrátil de filtros apenas no mobile -->
+            <button onclick="toggleFiltrosMobile()" class="sm:hidden w-full flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 card-shadow text-xs font-semibold text-[#0F2537]">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#00A8E8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                <span id="label-filtro-mobile">Filtrar operação (todos)</span>
+              </span>
+              <span id="chevron-filtro-mobile" class="text-slate-400 transition-transform">▾</span>
             </button>
+
+            <div id="container-filtros-ef" class="hidden sm:flex sm:flex-wrap items-center gap-2 bg-white p-2.5 mt-2 sm:mt-0 rounded-xl border border-slate-200 card-shadow grid grid-cols-2">
+              <select id="filtro-tecnico" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+                <option value="TODOS">Técnico: todos</option>
+                <option value="James Amorim">James Amorim</option>
+                <option value="Daniel Frias">Daniel Frias</option>
+                <option value="Filipe">Filipe</option>
+              </select>
+              <select id="filtro-cidade" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+                <option value="TODOS">Cidade: todas</option>
+                <option value="São Paulo">São Paulo</option>
+                <option value="Marília">Marília</option>
+                <option value="Tatuí">Tatuí</option>
+                <option value="Goiânia">Goiânia</option>
+              </select>
+              <select id="filtro-estado" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+                <option value="TODOS">Estado: todos</option>
+                <option value="SP">SP</option>
+                <option value="GO">GO</option>
+              </select>
+              <select id="filtro-cliente-ef" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
+                <option value="TODOS">Cliente: todos</option>
+                <option value="CDB Marselhesa">CDB Marselhesa</option>
+                <option value="Medytech Goiânia">Medytech (GO)</option>
+                <option value="CMD Marília">CMD Marília</option>
+                <option value="Delboni Tatuapé">Delboni Tatuapé</option>
+                <option value="CRT Tatuí">CRT Tatuí</option>
+              </select>
+              <button onclick="resetarFiltrosEficiencia()" class="col-span-2 sm:col-span-1 min-h-[36px] text-xs text-[#0077B6] bg-sky-50 sm:bg-transparent rounded-lg hover:underline px-2.5 font-semibold">
+                Limpar filtros
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Ocupação produtiva: campo vs. estrada')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
+        <!-- KPIs: Destaque principal no topo + 2 cards lado a lado no mobile -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+          <div onclick="abrirDrawerEficiencia('TODOS', 'Ocupação produtiva: campo vs. estrada')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ocupação produtiva</div>
-            <div class="mt-3 flex items-baseline justify-center gap-4">
+            <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Ocupação produtiva</div>
+            <div class="mt-2.5 sm:mt-3 flex items-baseline justify-center gap-4">
               <div class="text-center">
-                <div id="kpi-campo" class="text-3xl font-extrabold text-[#0F2537]">68%</div>
-                <div class="text-xs text-slate-500 font-medium mt-0.5">Campo</div>
+                <div id="kpi-campo" class="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">68%</div>
+                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Campo</div>
               </div>
-              <div class="text-slate-300 font-semibold text-sm">vs</div>
+              <div class="text-slate-300 font-semibold text-xs sm:text-sm">vs</div>
               <div class="text-center">
-                <div id="kpi-estrada" class="text-3xl font-extrabold text-[#00A8E8]">32%</div>
-                <div class="text-xs text-slate-500 font-medium mt-0.5">Estrada</div>
+                <div id="kpi-estrada" class="text-2xl sm:text-3xl font-extrabold text-[#00A8E8]">32%</div>
+                <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Estrada</div>
               </div>
+            </div>
+            <!-- Barra visual de proporção para leitura instantânea no mobile -->
+            <div class="mt-2.5 w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex">
+              <div id="bar-kpi-campo" class="bg-[#0F2537] h-full transition-all" style="width: 68%"></div>
+              <div id="bar-kpi-estrada" class="bg-[#00A8E8] h-full transition-all" style="width: 32%"></div>
             </div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª visita (81%)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Resolução na 1ª visita</div>
-            <div class="mt-3 flex items-center justify-center gap-2">
-              <span id="kpi-ftf" class="text-3xl sm:text-4xl font-extrabold text-[#0F2537]">81%</span>
-              <span class="text-emerald-600 font-bold text-lg">↑</span>
+          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª visita (81%)')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide text-left leading-tight">1ª visita</span>
+              <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
             </div>
-            <div class="text-xs text-slate-400 mt-1">Referência interna: acima de 80%</div>
+            <div class="my-2 sm:my-3 flex items-center justify-center gap-1.5">
+              <span id="kpi-ftf" class="text-2xl sm:text-4xl font-extrabold text-[#0F2537]">81%</span>
+              <span class="text-emerald-600 font-bold text-base sm:text-lg">↑</span>
+            </div>
+            <div class="text-[10px] sm:text-xs text-slate-400">Meta: &gt; 80%</div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Tempo médio de reparo por chamado')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Tempo médio de reparo</div>
-            <div id="kpi-mttr" class="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">3h40</div>
-            <div class="text-xs text-slate-400 mt-1">Apurado via abertura e fechamento RST</div>
+          <div onclick="abrirDrawerEficiencia('TODOS', 'Tempo médio de reparo por chamado')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide text-left leading-tight">Tempo médio</span>
+              <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
+            </div>
+            <div id="kpi-mttr" class="my-2 sm:my-3 text-2xl sm:text-4xl font-extrabold text-[#0F2537]">3h40</div>
+            <div class="text-[10px] sm:text-xs text-slate-400">Via RST Eloca</div>
           </div>
         </div>
 
@@ -364,7 +394,7 @@
       <section id="tab-cobranca" class="hidden space-y-5 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Régua de cobrança e prazos</h1>
+            <h1 class="text-lg sm:text-2xl font-bold text-[#0F2537]">Régua de cobrança e prazos</h1>
             <p class="text-xs sm:text-sm text-slate-500">Cruzamento do relatório de títulos em aberto (financeiro) com a carteira de clientes (Eloca)</p>
           </div>
           <span class="text-xs font-semibold text-[#0077B6] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg">
@@ -372,26 +402,24 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerCobranca('CURTO', 'A receber (próximos 30 dias): carteira regular')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">A receber (próximos 30 dias)</div>
-            <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 48.500,00</div>
-            <div class="text-xs text-slate-400 mt-1">Valor ilustrativo</div>
-          </div>
-
-          <div onclick="abrirDrawerCobranca('ATRASO', 'Vencidos (> 30 dias): R$ 19.200,00')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-rose-300 card-shadow text-center relative">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+          <div onclick="abrirDrawerCobranca('ATRASO', 'Vencidos (> 30 dias): R$ 19.200,00')" class="col-span-2 sm:col-span-1 sm:order-2 clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-rose-300 card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-600 text-white">Abrir ↗</span>
             <div class="text-xs font-semibold text-rose-600 uppercase">Vencidos (&gt; 30 dias)</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-rose-600">R$ 19.200,00</div>
             <div class="text-xs text-slate-500 mt-1 font-medium">Abre lista de inadimplentes e ação imediata</div>
           </div>
 
-          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo médio de recebimento: grandes redes (45 a 60 dias)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">Prazo médio de recebimento</div>
-            <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">42 dias</div>
-            <div class="text-xs text-slate-400 mt-1">Padrão 28 dias vs. Redes 45 a 60 dias</div>
+          <div onclick="abrirDrawerCobranca('CURTO', 'A receber (próximos 30 dias): carteira regular')" class="sm:order-1 clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase block">A receber (30d)</span>
+            <div class="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 48.500</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Valor ilustrativo</div>
+          </div>
+
+          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo médio de recebimento: grandes redes (45 a 60 dias)')" class="sm:order-3 clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase block">Prazo médio</span>
+            <div class="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-extrabold text-[#0F2537]">42 dias</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Redes: 45 a 60d</div>
           </div>
         </div>
 
@@ -486,7 +514,7 @@
       <section id="tab-faturamento" class="hidden space-y-5 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Esteira de faturamento retido</h1>
+            <h1 class="text-lg sm:text-2xl font-bold text-[#0F2537]">Esteira de faturamento retido</h1>
             <p class="text-xs sm:text-sm text-slate-500">Separação entre preventiva aprovada, janela técnica de estabilização (10 dias) e passivo Eloca</p>
           </div>
           <span class="text-xs font-semibold text-[#0077B6] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg">
@@ -494,29 +522,28 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerFaturamento('CORRENTE', '41 OS concluídas sem nota (operação recente)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow text-center relative">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+          <div onclick="abrirDrawerFaturamento('CORRENTE', '41 OS concluídas sem nota (operação recente)')" class="col-span-2 sm:col-span-1 clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#00A8E8] text-[#07101E]">Abrir ↗</span>
             <div class="text-xs font-semibold text-slate-500 uppercase">OS concluídas sem nota</div>
             <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">41</div>
             <div class="text-xs text-[#0077B6] font-medium mt-1">Clique para abrir as OS travadas</div>
           </div>
 
-          <div onclick="abrirDrawerFaturamento('CORRENTE', 'Valor retido na operação recente (R$ 64.800,00)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">Valor retido (operação recente)</div>
-            <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 64.800,00</div>
-            <div class="text-xs text-slate-400 mt-1">Valor ilustrativo</div>
+          <div onclick="abrirDrawerFaturamento('CORRENTE', 'Valor retido na operação recente (R$ 64.800,00)')" class="clickable-card bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Valor retido</div>
+            <div class="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 64.800</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Ilustrativo</div>
           </div>
 
-          <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Tempo médio para emissão de NF</div>
-            <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">18 dias</div>
-            <div class="text-xs text-slate-400 mt-1">Entre conclusão técnica e faturamento</div>
+          <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow text-center">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Tempo emissão NF</div>
+            <div class="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-extrabold text-[#0F2537]">18 dias</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Média atual</div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
           <div onclick="abrirDrawerFaturamento('TESTE', 'Janela técnica (1 a 10 dias): 14 OS em estabilização')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
             <div class="bg-emerald-600 text-white text-xs font-bold py-2 px-3 flex justify-between items-center">
               <span>Janela técnica (1 a 10 dias)</span>
@@ -567,25 +594,25 @@
       <!-- ========================================================= -->
       <section id="tab-rentabilidade" class="hidden space-y-5 sm:space-y-6">
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Rentabilidade, garantias e simulador comercial</h1>
+          <h1 class="text-lg sm:text-2xl font-bold text-[#0F2537]">Rentabilidade, garantias e simulador comercial</h1>
           <p class="text-xs sm:text-sm text-slate-500">Margem apurada por OS e contrato: receita faturada (-) hora técnica (-) despesas VExpenses (-) custo de peças</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+          <div class="col-span-2 sm:col-span-1 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
             <div class="text-xs font-semibold text-slate-500 uppercase">Escopo apurado (Fase 1)</div>
             <div class="mt-2 text-lg sm:text-xl font-extrabold text-[#0F2537] leading-snug">Serviços, Peças e Contratos</div>
             <div class="text-xs text-slate-400 mt-1.5">Venda de equipamentos entra na Fase 2</div>
           </div>
-          <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Margem média ilustrativa</div>
-            <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">31,4%</div>
-            <div class="text-xs text-emerald-600 font-medium mt-1">Receita OS (-) campo, RDV e peças lançadas</div>
+          <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Margem média</div>
+            <div class="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">31,4%</div>
+            <div class="text-[10px] sm:text-xs text-emerald-600 font-medium mt-1">Ilustrativa (Fase 1)</div>
           </div>
-          <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Atendimentos em garantia</div>
-            <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">18,2%</div>
-            <div class="text-xs text-slate-400 mt-1">Do total de OS (equipamentos em garantia de 2 a 3 anos)</div>
+          <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/80 card-shadow">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Em garantia</div>
+            <div class="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">18,2%</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 mt-1">Do total de OS</div>
           </div>
         </div>
 
@@ -692,7 +719,7 @@
         <div class="bg-[#0B192C] text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div class="text-[11px] uppercase tracking-wider font-bold text-[#00A8E8]">Synapse Business Consulting | Proposta de Trabalho</div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Validação nos clientes piloto e expansão contínua</h1>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-1">Validação nos clientes piloto e expansão contínua</h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">Desenho proposto em 4 etapas para construirmos juntos a inteligência de gestão da Neotech.</p>
           </div>
           <div class="shrink-0 flex items-center gap-2 text-xs bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-700">
@@ -703,32 +730,32 @@
 
         <!-- Navegação dos 4 Passos -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-          <button onclick="setPropostaStep(1)" id="step-btn-1" class="step-btn active p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
-            <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+          <button onclick="setPropostaStep(1)" id="step-btn-1" class="step-btn active p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-2.5 sm:gap-3 card-shadow">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
             <div class="min-w-0">
               <div class="text-[10px] uppercase font-bold opacity-75">Etapa 1</div>
               <div class="text-xs sm:text-sm font-bold truncate">Proposta de entrega</div>
             </div>
           </button>
 
-          <button onclick="setPropostaStep(2)" id="step-btn-2" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
-            <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+          <button onclick="setPropostaStep(2)" id="step-btn-2" class="step-btn p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-2.5 sm:gap-3 card-shadow">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
             <div class="min-w-0">
               <div class="text-[10px] uppercase font-bold opacity-75">Etapa 2</div>
               <div class="text-xs sm:text-sm font-bold truncate">Piloto (60 dias)</div>
             </div>
           </button>
 
-          <button onclick="setPropostaStep(3)" id="step-btn-3" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
-            <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+          <button onclick="setPropostaStep(3)" id="step-btn-3" class="step-btn p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-2.5 sm:gap-3 card-shadow">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
             <div class="min-w-0">
               <div class="text-[10px] uppercase font-bold opacity-75">Etapa 3</div>
               <div class="text-xs sm:text-sm font-bold truncate">Alinhamento e escopo</div>
             </div>
           </button>
 
-          <button onclick="setPropostaStep(4)" id="step-btn-4" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
-            <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+          <button onclick="setPropostaStep(4)" id="step-btn-4" class="step-btn p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-2.5 sm:gap-3 card-shadow">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
             <div class="min-w-0">
               <div class="text-[10px] uppercase font-bold opacity-75">Etapa 4</div>
               <div class="text-xs sm:text-sm font-bold truncate">Investimento e parceria</div>
@@ -1032,6 +1059,18 @@
       if (e.key === 'Escape') fecharDrawer();
     });
 
+    function toggleFiltrosMobile() {
+      const box = document.getElementById('container-filtros-ef');
+      const chev = document.getElementById('chevron-filtro-mobile');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      } else {
+        box.classList.add('hidden');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      }
+    }
+
     function abrirDrawer(titulo, subtitulo, htmlConteudo) {
       document.getElementById('drawer-title').innerText = titulo;
       document.getElementById('drawer-subtitle').innerText = subtitulo;
@@ -1070,7 +1109,10 @@
         }
         const mNav = document.getElementById('mnav-' + t);
         if (mNav) {
-          mNav.classList.remove('active');
+          mNav.classList.remove('text-[#00A8E8]', 'bg-slate-800/70');
+          mNav.classList.add(t === 'proposta' ? 'text-sky-300/80' : 'text-slate-400');
+          const lbl = mNav.querySelector('span');
+          if (lbl) { lbl.classList.remove('font-bold'); lbl.classList.add('font-medium'); }
         }
       });
       document.getElementById('tab-' + tabName).classList.remove('hidden');
@@ -1081,7 +1123,10 @@
       }
       const activeM = document.getElementById('mnav-' + tabName);
       if (activeM) {
-        activeM.classList.add('active');
+        activeM.classList.remove('text-slate-400', 'text-sky-300/80');
+        activeM.classList.add('text-[#00A8E8]', 'bg-slate-800/70');
+        const lbl = activeM.querySelector('span');
+        if (lbl) { lbl.classList.remove('font-medium'); lbl.classList.add('font-bold'); }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1222,21 +1267,31 @@
         `;
       }).join('');
 
+      let pctCampo = 68, pctEstrada = 32;
       if (uf === 'GO' || cid === 'Goiânia' || cid === 'Marília') {
-        document.getElementById('kpi-campo').innerText = '29%';
-        document.getElementById('kpi-estrada').innerText = '71%';
+        pctCampo = 29; pctEstrada = 71;
         document.getElementById('kpi-mttr').innerText = '4h00';
       } else if (cid === 'São Paulo') {
-        document.getElementById('kpi-campo').innerText = '79%';
-        document.getElementById('kpi-estrada').innerText = '21%';
+        pctCampo = 79; pctEstrada = 21;
         document.getElementById('kpi-mttr').innerText = '3h15';
       } else {
-        document.getElementById('kpi-campo').innerText = '68%';
-        document.getElementById('kpi-estrada').innerText = '32%';
+        pctCampo = 68; pctEstrada = 32;
         document.getElementById('kpi-mttr').innerText = '3h40';
+      }
+      document.getElementById('kpi-campo').innerText = pctCampo + '%';
+      document.getElementById('kpi-estrada').innerText = pctEstrada + '%';
+      const bCampo = document.getElementById('bar-kpi-campo');
+      const bEstrada = document.getElementById('bar-kpi-estrada');
+      if (bCampo && bEstrada) {
+        bCampo.style.width = pctCampo + '%';
+        bEstrada.style.width = pctEstrada + '%';
       }
 
       const ativo = [tec !== 'TODOS' ? tec : null, cid !== 'TODOS' ? cid : null, uf !== 'TODOS' ? uf : null, cli !== 'TODOS' ? cli : null].filter(Boolean);
+      const lblMobile = document.getElementById('label-filtro-mobile');
+      if (lblMobile) {
+        lblMobile.innerText = ativo.length ? 'Filtros ativos (' + ativo.length + '): ' + ativo.join(' • ') : 'Filtrar operação (todos)';
+      }
       const badge = document.getElementById('badge-filtro-ativo');
       badge.innerText = ativo.length ? 'Filtro ativo (' + filtrados.length + ' reg.): ' + ativo.join(' • ') : 'Exibindo todos os registros';
       badge.className = ativo.length
