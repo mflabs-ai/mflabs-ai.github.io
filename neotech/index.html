@@ -251,10 +251,12 @@
                 <option value="TODOS">Cliente: todos</option>
                 <option value="CDB Marselhesa">CDB Marselhesa</option>
                 <option value="CDB Mooca">CDB Mooca</option>
+                <option value="CDB Borba Gato">CDB Borba Gato</option>
+                <option value="Delboni Tatuapé">Delboni Tatuapé</option>
+                <option value="Presecor Freguesia do Ó">Presecor Freguesia do Ó</option>
+                <option value="CRT Tatuí">CRT Tatuí</option>
                 <option value="Medytech Goiânia">Medytech (GO)</option>
                 <option value="CMD Marília">CMD Marília</option>
-                <option value="Delboni Tatuapé">Delboni Tatuapé</option>
-                <option value="CRT Tatuí">CRT Tatuí</option>
               </select>
               <button onclick="resetarFiltrosEficiencia()" class="col-span-2 sm:col-span-1 min-h-[36px] text-xs text-[#0077B6] bg-sky-50 sm:bg-transparent rounded-lg hover:underline px-2.5 font-semibold">
                 Limpar filtros
@@ -269,18 +271,18 @@
             <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Distribuição de horas</div>
             <div class="mt-2.5 sm:mt-3 flex items-baseline justify-center gap-4">
               <div class="text-center">
-                <div id="kpi-campo" class="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">68%</div>
+                <div id="kpi-campo" class="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">74%</div>
                 <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Hora técnica</div>
               </div>
               <div class="text-slate-300 font-semibold text-xs sm:text-sm">vs</div>
               <div class="text-center">
-                <div id="kpi-estrada" class="text-2xl sm:text-3xl font-extrabold text-[#00A8E8]">32%</div>
+                <div id="kpi-estrada" class="text-2xl sm:text-3xl font-extrabold text-[#00A8E8]">26%</div>
                 <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Deslocamento</div>
               </div>
             </div>
             <div class="mt-2.5 w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex">
-              <div id="bar-kpi-campo" class="bg-[#0F2537] h-full transition-all" style="width: 68%"></div>
-              <div id="bar-kpi-estrada" class="bg-[#00A8E8] h-full transition-all" style="width: 32%"></div>
+              <div id="bar-kpi-campo" class="bg-[#0F2537] h-full transition-all" style="width: 74%"></div>
+              <div id="bar-kpi-estrada" class="bg-[#00A8E8] h-full transition-all" style="width: 26%"></div>
             </div>
           </div>
 
@@ -290,7 +292,7 @@
               <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
             </div>
             <div class="my-2 sm:my-3 flex items-center justify-center gap-1.5">
-              <span id="kpi-ftf" class="text-2xl sm:text-4xl font-extrabold text-[#0F2537]">83%</span>
+              <span id="kpi-ftf" class="text-2xl sm:text-4xl font-extrabold text-[#0F2537]">88%</span>
               <span id="kpi-ftf-arrow" class="text-emerald-600 font-bold text-base sm:text-lg">↑</span>
             </div>
             <div class="text-[10px] sm:text-xs text-slate-400">Meta: &gt; 80%</div>
@@ -301,7 +303,7 @@
               <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide text-left leading-tight">Tempo médio</span>
               <span class="text-[10px] font-bold text-[#0077B6]">↗</span>
             </div>
-            <div id="kpi-mttr" class="my-2 sm:my-3 text-2xl sm:text-4xl font-extrabold text-[#0F2537]">3h40</div>
+            <div id="kpi-mttr" class="my-2 sm:my-3 text-2xl sm:text-4xl font-extrabold text-[#0F2537]">3h18</div>
             <div class="text-[10px] sm:text-xs text-slate-400">Via RST Eloca</div>
           </div>
         </div>
@@ -1142,48 +1144,70 @@
       document.getElementById('step-btn-' + step).classList.add('active');
     }
 
+    // AMOSTRA CALIBRADA COM A REALIDADE OPERACIONAL DA NEOTECH (~74% HORA TÉCNICA VS 26% DESLOCAMENTO)
     const dadosEficiencia = [
       {
+        os: 'OS 260466', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
+        visitas: 1, minTecnico: 240, minDesloc: 50, campo: '4h00', estrada: '0h50',
+        custoHora: 'R$ 50,00', rdv: 'R$ 85,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
+        alertaTitulo: 'Capital e Grande SP: alta eficiência',
+        alertaDesc: 'Baixo deslocamento e alta resolução na 1ª visita.'
+      },
+      {
         os: 'OS 260394', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
-        visitas: 4, minTecnico: 555, minDesloc: 160, campo: '9h15', estrada: '2h40',
-        custoHora: 'R$ 160,00', rdv: 'R$ 150,00', status: 'Retrabalho (4 visitas)', cor: 'rose',
+        visitas: 4, minTecnico: 300, minDesloc: 90, campo: '5h00', estrada: '1h30',
+        custoHora: 'R$ 90,00', rdv: 'R$ 140,00', status: 'Retrabalho (4 visitas)', cor: 'rose',
         alertaTitulo: 'OS 260394: CDB Marselhesa (retrabalho)',
         alertaDesc: '4 visitas técnicas no mesmo mamógrafo (Selenia).'
       },
       {
-        os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias',
-        visitas: 1, minTecnico: 240, minDesloc: 480, campo: '4h00', estrada: '8h00',
-        custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel de carro', cor: 'amber',
-        alertaTitulo: 'RST 0493/26: Medytech (Goiânia)',
-        alertaDesc: '8h de deslocamento e aluguel de carro (distorção geográfica).'
-      },
-      {
-        os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias',
-        visitas: 1, minTecnico: 240, minDesloc: 720, campo: '4h00', estrada: '12h00',
-        custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + deslocamento', cor: 'amber',
-        alertaTitulo: 'RDV 0490/26: CMD Marília (viagem longa)',
-        alertaDesc: '12h de deslocamento e pernoite no interior de SP.'
-      },
-      {
         os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
-        visitas: 1, minTecnico: 180, minDesloc: 80, campo: '3h00', estrada: '1h20',
-        custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta eficiência (local)', cor: 'emerald',
+        visitas: 1, minTecnico: 180, minDesloc: 45, campo: '3h00', estrada: '0h45',
+        custoHora: 'R$ 45,00', rdv: 'R$ 75,00', status: 'Alta eficiência (local)', cor: 'emerald',
         alertaTitulo: 'Delboni Tatuapé: alta eficiência local',
         alertaDesc: 'Baixo deslocamento e resolução na 1ª visita.'
       },
       {
         os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe',
-        visitas: 1, minTecnico: 150, minDesloc: 60, campo: '2h30', estrada: '1h00',
-        custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
+        visitas: 1, minTecnico: 165, minDesloc: 40, campo: '2h45', estrada: '0h40',
+        custoHora: 'R$ 40,00', rdv: 'R$ 60,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
         alertaTitulo: 'CDB Mooca: atendimento ágil na capital',
-        alertaDesc: '1h00 de deslocamento e encerramento rápido.'
+        alertaDesc: '0h40 de deslocamento e encerramento rápido.'
+      },
+      {
+        os: 'OS 260462', cliente: 'CDB Borba Gato', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe',
+        visitas: 1, minTecnico: 210, minDesloc: 55, campo: '3h30', estrada: '0h55',
+        custoHora: 'R$ 55,00', rdv: 'R$ 90,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
+        alertaTitulo: 'CDB Borba Gato: corretiva concluída',
+        alertaDesc: 'Atendimento na zona sul dentro da meta.'
+      },
+      {
+        os: 'OS 260465', cliente: 'Presecor Freguesia do Ó', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim',
+        visitas: 1, minTecnico: 180, minDesloc: 45, campo: '3h00', estrada: '0h45',
+        custoHora: 'R$ 45,00', rdv: 'R$ 70,00', status: 'Resolvido na 1ª visita', cor: 'emerald',
+        alertaTitulo: 'Presecor Freguesia do Ó: em estabilização',
+        alertaDesc: 'Atendimento local concluído na 1ª visita.'
       },
       {
         os: 'CNT 0016-18', cliente: 'CRT Tatuí', cidade: 'Tatuí', uf: 'SP', tecnico: 'Filipe',
-        visitas: 1, minTecnico: 210, minDesloc: 190, campo: '3h30', estrada: '3h10',
-        custoHora: 'R$ 190,00', rdv: 'R$ 240,00', status: 'Preventiva contratual', cor: 'emerald',
+        visitas: 1, minTecnico: 210, minDesloc: 110, campo: '3h30', estrada: '1h50',
+        custoHora: 'R$ 110,00', rdv: 'R$ 190,00', status: 'Preventiva contratual', cor: 'emerald',
         alertaTitulo: 'CNT 0016-18: CRT Tatuí (preventiva)',
         alertaDesc: 'Manutenção preventiva cumprida na 1ª visita.'
+      },
+      {
+        os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias',
+        visitas: 1, minTecnico: 240, minDesloc: 360, campo: '4h00', estrada: '6h00',
+        custoHora: 'R$ 360,00', rdv: 'R$ 1.650,00', status: 'Viagem + aluguel de carro', cor: 'amber',
+        alertaTitulo: 'RST 0493/26: Medytech (Goiânia)',
+        alertaDesc: 'Deslocamento aéreo/carro (exceção geográfica isolada).'
+      },
+      {
+        os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias',
+        visitas: 1, minTecnico: 240, minDesloc: 420, campo: '4h00', estrada: '7h00',
+        custoHora: 'R$ 420,00', rdv: 'R$ 1.280,00', status: 'Pernoite + deslocamento', cor: 'amber',
+        alertaTitulo: 'RDV 0490/26: CMD Marília (viagem longa)',
+        alertaDesc: '7h de deslocamento e pernoite no interior de SP.'
       }
     ];
 
@@ -1207,7 +1231,7 @@
         return;
       }
 
-      const deltas = [-7, -5, -4, -2, -1, 0];
+      const deltas = [-6, -5, -3, -2, -1, 0];
       const serie = deltas.map(d => {
         const tec = Math.max(15, Math.min(92, pctNov + d));
         return { campo: tec, estrada: 100 - tec };
@@ -1267,7 +1291,7 @@
               </div>
               <div class="text-xs">
                 <div class="font-bold text-[#0F2537]">RST 0493/26: Medytech (Goiânia)</div>
-                <div class="text-slate-500 mt-0.5">8h de viagem e aluguel de carro (distorção geográfica isolada).</div>
+                <div class="text-slate-500 mt-0.5">Viagem fora do estado + aluguel de carro (exceção geográfica).</div>
               </div>
             </div>
             <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
