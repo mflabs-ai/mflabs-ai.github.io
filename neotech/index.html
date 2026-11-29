@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse BI | Protótipo Executivo e Proposta (Neotech)</title>
+  <title>Neotech | Inteligência Operacional</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -74,41 +74,41 @@
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
 
-  <!-- DESKTOP SIDEBAR -->
+  <!-- MENU LATERAL DESKTOP -->
   <aside class="hidden md:flex md:w-64 bg-[#0B192C] text-white flex-col justify-between shrink-0">
     <div>
       <div class="p-6 border-b border-slate-800 flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-lg">S</div>
+        <div class="w-8 h-8 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-lg">N</div>
         <div>
-          <div class="font-bold text-base tracking-tight leading-none">Synapse</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Business Consulting</div>
+          <div class="font-bold text-base tracking-tight leading-none">Neotech</div>
+          <div class="text-[11px] text-slate-400 mt-1">Inteligência Operacional</div>
         </div>
       </div>
 
       <nav class="p-4 space-y-1.5">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 mb-2">Painéis Executivos</div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 mb-2">Visão executiva</div>
         <button onclick="switchTab('eficiencia')" id="nav-eficiencia" class="sidebar-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-left transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          <span>1. Eficiência e Campo</span>
+          <span>1. Eficiência e campo</span>
         </button>
         <button onclick="switchTab('cobranca')" id="nav-cobranca" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-slate-200 text-left transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>2. Régua de Cobrança</span>
+          <span>2. Régua de cobrança</span>
         </button>
         <button onclick="switchTab('faturamento')" id="nav-faturamento" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-slate-200 text-left transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span>3. Faturamento Retido</span>
+          <span>3. Faturamento retido</span>
         </button>
         <button onclick="switchTab('rentabilidade')" id="nav-rentabilidade" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-slate-200 text-left transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-          <span>4. Rentabilidade e Prazo</span>
+          <span>4. Rentabilidade e prazo</span>
         </button>
 
         <div class="pt-4 mt-4 border-t border-slate-800">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 mb-2">Escopo e Fechamento</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 mb-2">Parceria</div>
           <button onclick="switchTab('proposta')" id="nav-proposta" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-sky-300 text-left transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span>5. Proposta e Sprints</span>
+            <span>5. Proposta de trabalho</span>
           </button>
         </div>
       </nav>
@@ -119,24 +119,24 @@
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span>Bases: Eloca + VExpenses</span>
       </div>
-      <div class="bg-slate-900/80 rounded p-2.5 text-[11px] text-slate-300 leading-relaxed">
-        <strong>Ambiente Piloto:</strong> Casos reais da operação com valores financeiros simbólicos.
+      <div class="text-[10px] text-slate-500 pt-1">
+        Synapse Business Consulting
       </div>
     </div>
   </aside>
 
-  <!-- MOBILE HEADER & HORIZONTAL PILL TABS -->
+  <!-- CABEÇALHO MOBILE -->
   <div class="md:hidden bg-[#0B192C] text-white sticky top-0 z-30 shadow-md">
     <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800">
       <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-sm">S</div>
+        <div class="w-7 h-7 rounded-lg bg-[#00A8E8] flex items-center justify-center font-extrabold text-[#0B192C] text-sm">N</div>
         <div>
-          <span class="font-bold text-sm tracking-tight">Synapse BI</span>
-          <span class="text-[11px] text-slate-400 ml-1.5">• Neotech</span>
+          <span class="font-bold text-sm tracking-tight">Neotech</span>
+          <span class="text-[11px] text-slate-400 ml-1">Inteligência Operacional</span>
         </div>
       </div>
       <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
-        Valores Simbólicos
+        Valores ilustrativos
       </span>
     </div>
     <div class="px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
@@ -158,61 +158,57 @@
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
+  <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 flex flex-col min-w-0">
 
-    <!-- DESKTOP TOP BAR -->
+    <!-- BARRA SUPERIOR DESKTOP -->
     <header class="hidden md:flex bg-white border-b border-slate-200 px-6 py-3 items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#0077B6] text-xs font-semibold border border-sky-200">
-          Neotech Sistemas Médicos
+          Neotech
         </span>
-        <span class="text-xs text-slate-500">Cruzamento por chave RST • Operação corrente (90d) separada do passivo histórico</span>
+        
       </div>
       <div class="flex items-center gap-2.5 text-xs">
         <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">
-          Valores em R$ simbólicos (Piloto)
+          Valores em R$ ilustrativos
         </span>
-        <button onclick="switchTab('proposta')" class="px-3 py-1.5 rounded-lg bg-[#0F2537] text-white font-semibold hover:bg-slate-800 transition">
-          Abrir Proposta Passo a Passo →
-        </button>
       </div>
     </header>
 
-    <!-- CONTENT CONTAINER -->
     <div class="p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5 sm:space-y-6">
 
       <!-- ========================================================= -->
-      <!-- TAB 1: EFICIÊNCIA TÉCNICA E CAMPO                         -->
+      <!-- ABA 1: EFICIÊNCIA TÉCNICA E CAMPO                         -->
       <!-- ========================================================= -->
       <section id="tab-eficiencia" class="space-y-5 sm:space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Eficiência Técnica e Campo | Neotech</h1>
-            <p class="text-xs sm:text-sm text-slate-500">Cruzamento de horas técnicas (Eloca), deslocamento e despesas de viagem (VExpenses)</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Eficiência técnica e campo</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Cruzamento de horas em atendimento (Eloca), deslocamento e despesas de viagem (VExpenses)</p>
           </div>
 
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 card-shadow">
             <select id="filtro-tecnico" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Técnico: Todos</option>
+              <option value="TODOS">Técnico: todos</option>
               <option value="James Amorim">James Amorim</option>
               <option value="Daniel Frias">Daniel Frias</option>
               <option value="Filipe">Filipe</option>
             </select>
             <select id="filtro-cidade" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Cidade: Todas</option>
+              <option value="TODOS">Cidade: todas</option>
               <option value="São Paulo">São Paulo</option>
               <option value="Marília">Marília</option>
               <option value="Tatuí">Tatuí</option>
               <option value="Goiânia">Goiânia</option>
             </select>
             <select id="filtro-estado" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">UF: Todas</option>
+              <option value="TODOS">Estado: todos</option>
               <option value="SP">SP</option>
               <option value="GO">GO</option>
             </select>
             <select id="filtro-cliente-ef" onchange="atualizarEficiencia(true)" class="w-full sm:w-auto min-h-[38px] text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#00A8E8]">
-              <option value="TODOS">Cliente: Todos</option>
+              <option value="TODOS">Cliente: todos</option>
               <option value="CDB Marselhesa">CDB Marselhesa</option>
               <option value="Medytech Goiânia">Medytech (GO)</option>
               <option value="CMD Marília">CMD Marília</option>
@@ -220,15 +216,15 @@
               <option value="CRT Tatuí">CRT Tatuí</option>
             </select>
             <button onclick="resetarFiltrosEficiencia()" class="col-span-2 sm:col-span-1 min-h-[36px] text-xs text-[#0077B6] bg-sky-50 sm:bg-transparent rounded-lg hover:underline px-2.5 font-semibold">
-              Limpar Filtros
+              Limpar filtros
             </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Ocupação Produtiva (Campo vs. Estrada)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Detalhar ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ocupação Produtiva</div>
+          <div onclick="abrirDrawerEficiencia('TODOS', 'Ocupação produtiva: campo vs. estrada')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow relative">
+            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ocupação produtiva</div>
             <div class="mt-3 flex items-baseline justify-center gap-4">
               <div class="text-center">
                 <div id="kpi-campo" class="text-3xl font-extrabold text-[#0F2537]">68%</div>
@@ -242,19 +238,19 @@
             </div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª Visita (FTF 81%)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Detalhar ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Resolução 1ª Visita (FTF)</div>
+          <div onclick="abrirDrawerEficiencia('1VISITA', 'Resolução na 1ª visita (81%)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Resolução na 1ª visita</div>
             <div class="mt-3 flex items-center justify-center gap-2">
               <span id="kpi-ftf" class="text-3xl sm:text-4xl font-extrabold text-[#0F2537]">81%</span>
               <span class="text-emerald-600 font-bold text-lg">↑</span>
             </div>
-            <div class="text-xs text-slate-400 mt-1">Meta operacional: acima de 80%</div>
+            <div class="text-xs text-slate-400 mt-1">Referência interna: acima de 80%</div>
           </div>
 
-          <div onclick="abrirDrawerEficiencia('TODOS', 'Tempo Médio de Reparo por Chamado (MTTR)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
-            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Detalhar ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Tempo Médio Reparo (MTTR)</div>
+          <div onclick="abrirDrawerEficiencia('TODOS', 'Tempo médio de reparo por chamado')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide text-left">Tempo médio de reparo</div>
             <div id="kpi-mttr" class="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">3h40</div>
             <div class="text-xs text-slate-400 mt-1">Apurado via abertura e fechamento RST</div>
           </div>
@@ -264,7 +260,7 @@
           <div class="lg:col-span-7 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução Histórica Mensal (Campo vs. Estrada)</h2>
+                <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: campo vs. estrada</h2>
                 <p class="text-xs text-slate-500">Série de 6 meses para acompanhar ganho de produtividade</p>
               </div>
               <div class="flex items-center gap-3 text-xs">
@@ -280,11 +276,11 @@
 
           <div class="lg:col-span-5 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Status e Alertas de Operações</h2>
-              <span class="text-[11px] text-[#00A8E8] font-semibold">Clique para abrir ↗</span>
+              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Alertas da operação</h2>
+              <span class="text-[11px] text-[#00A8E8] font-semibold">Clique para filtrar ↗</span>
             </div>
 
-            <div onclick="filtrarPorAlerta('cidade', 'São Paulo', 'Capital e Grande SP (Alta Eficiência)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="filtrarPorAlerta('cidade', 'São Paulo', 'Capital e Grande SP: alta eficiência')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -292,14 +288,14 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Capital e Grande SP: Alta Eficiência</div>
+                  <div class="font-bold text-[#0F2537]">Capital e Grande SP: alta eficiência</div>
                   <div class="text-slate-500 mt-0.5">Baixo deslocamento e alta resolução na 1ª visita.</div>
                 </div>
               </div>
               <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
             </div>
 
-            <div onclick="filtrarPorAlerta('cidade', 'Goiânia', 'RST 0493/26: Medytech (Goiânia - GO)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="filtrarPorAlerta('cidade', 'Goiânia', 'RST 0493/26: Medytech (Goiânia)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
@@ -308,13 +304,13 @@
                 </div>
                 <div class="text-xs">
                   <div class="font-bold text-[#0F2537]">RST 0493/26: Medytech (Goiânia)</div>
-                  <div class="text-slate-500 mt-0.5">8h viagem + aluguel carro (distorção geográfica isolada).</div>
+                  <div class="text-slate-500 mt-0.5">8h de viagem e aluguel de carro (distorção geográfica isolada).</div>
                 </div>
               </div>
               <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
             </div>
 
-            <div onclick="filtrarPorAlerta('cliente', 'CDB Marselhesa', 'OS 260394: CDB Marselhesa (Retrabalho 4 Visitas)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="filtrarPorAlerta('cliente', 'CDB Marselhesa', 'OS 260394: CDB Marselhesa (retrabalho em 4 visitas)')" class="clickable-card flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
@@ -322,7 +318,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">OS 260394: CDB Marselhesa (Retrabalho)</div>
+                  <div class="font-bold text-[#0F2537]">OS 260394: CDB Marselhesa (retrabalho)</div>
                   <div class="text-slate-500 mt-0.5">4 visitas técnicas no mesmo mamógrafo (Selenia).</div>
                 </div>
               </div>
@@ -334,10 +330,10 @@
         <div id="box-tabela-eficiencia" class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h3 class="text-sm font-bold text-[#0F2537]">Detalhamento por Chamado, Técnico e Localidade</h3>
-              <p class="text-xs text-slate-500">Hora improdutiva em trânsito + reembolso VExpenses (valores em R$ simbólicos)</p>
+              <h3 class="text-sm font-bold text-[#0F2537]">Detalhamento por chamado, técnico e localidade</h3>
+              <p class="text-xs text-slate-500">Hora improdutiva em trânsito e reembolso VExpenses (valores em R$ ilustrativos)</p>
             </div>
-            <span id="badge-filtro-ativo" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">Exibindo todos os registros piloto</span>
+            <span id="badge-filtro-ativo" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">Exibindo todos os registros</span>
           </div>
 
           <div id="mobile-cards-eficiencia" class="md:hidden space-y-3"></div>
@@ -350,10 +346,10 @@
                   <th class="py-2.5 px-3">Cliente</th>
                   <th class="py-2.5 px-3">Cidade / UF</th>
                   <th class="py-2.5 px-3">Técnico</th>
-                  <th class="py-2.5 px-3">Horas Campo</th>
-                  <th class="py-2.5 px-3">Horas Estrada</th>
-                  <th class="py-2.5 px-3">Hora Trânsito (Simb.)</th>
-                  <th class="py-2.5 px-3">RDV VExpenses (Simb.)</th>
+                  <th class="py-2.5 px-3">Horas campo</th>
+                  <th class="py-2.5 px-3">Horas estrada</th>
+                  <th class="py-2.5 px-3">Hora trânsito (ilust.)</th>
+                  <th class="py-2.5 px-3">RDV VExpenses (ilust.)</th>
                   <th class="py-2.5 px-3">Diagnóstico</th>
                 </tr>
               </thead>
@@ -364,12 +360,12 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 2: RÉGUA DE COBRANÇA E PRAZOS                         -->
+      <!-- ABA 2: RÉGUA DE COBRANÇA E PRAZOS                         -->
       <!-- ========================================================= -->
       <section id="tab-cobranca" class="hidden space-y-5 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Régua de Cobrança e Prazos | Neotech</h1>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Régua de cobrança e prazos</h1>
             <p class="text-xs sm:text-sm text-slate-500">Acompanhamento de vencidos, janelas fechadas de grandes redes e bloqueio pré-pago</p>
           </div>
           <span class="text-xs font-semibold text-[#0077B6] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg">
@@ -378,11 +374,11 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerCobranca('CURTO', 'A Receber (Próximos 30 dias): Carteira Regular')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+          <div onclick="abrirDrawerCobranca('CURTO', 'A receber (próximos 30 dias): carteira regular')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">A Receber (Próximos 30 dias)</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">A receber (próximos 30 dias)</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 48.500,00</div>
-            <div class="text-xs text-slate-400 mt-1">Valor simbólico ilustrativo</div>
+            <div class="text-xs text-slate-400 mt-1">Valor ilustrativo</div>
           </div>
 
           <div onclick="abrirDrawerCobranca('ATRASO', 'Vencidos (> 30 dias): R$ 19.200,00')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-rose-300 card-shadow text-center relative">
@@ -392,9 +388,9 @@
             <div class="text-xs text-slate-500 mt-1 font-medium">Abre lista de inadimplentes e ação imediata</div>
           </div>
 
-          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo Médio (PMR): Grandes Redes 45 a 60 Dias')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+          <div onclick="abrirDrawerCobranca('JANELA', 'Prazo médio (PMR): grandes redes 45 a 60 dias')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">Prazo Médio Recebimento (PMR)</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Prazo médio de recebimento</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">42 dias</div>
             <div class="text-xs text-slate-400 mt-1">Padrão 28d vs. Redes 45 a 60d</div>
           </div>
@@ -403,8 +399,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-6 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow flex flex-col justify-between">
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução Horizontal: Vencidos &gt; 30 Dias</h2>
-              <p class="text-xs text-slate-500">Monitoramento mensal para validar eficácia da régua (R$ simbólicos)</p>
+              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Evolução mensal: vencidos acima de 30 dias</h2>
+              <p class="text-xs text-slate-500">Acompanhamento para validar eficácia da régua (R$ ilustrativos)</p>
             </div>
             <div class="space-y-3 my-4 text-xs">
               <div>
@@ -433,11 +429,11 @@
 
           <div class="lg:col-span-6 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Classificação de Carteira e Régua de Ação</h2>
+              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Classificação de carteira e ação</h2>
               <span class="text-[11px] text-[#00A8E8] font-semibold">Clique para abrir ↗</span>
             </div>
 
-            <div onclick="abrirDrawerCobranca('CURTO', 'Carteira: Curto Prazo / À Vista (Liquidez Imediata)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="abrirDrawerCobranca('CURTO', 'Carteira: curto prazo / à vista (liquidez imediata)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -445,14 +441,14 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Curto Prazo / À Vista (28 dias): Liquidez Imediata</div>
+                  <div class="font-bold text-[#0F2537]">Curto prazo / à vista (28 dias): liquidez imediata</div>
                   <div class="text-slate-500 mt-0.5">Clientes adimplentes em dia; atendimento técnico liberado.</div>
                 </div>
               </div>
               <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
             </div>
 
-            <div onclick="abrirDrawerCobranca('JANELA', 'Carteira: Janela Fechada (Dia 20-25 / 45-60 Dias)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="abrirDrawerCobranca('JANELA', 'Carteira: janela fechada (dia 20 a 25 / 45 a 60 dias)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
@@ -460,14 +456,14 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Janela Fechada (Dia 20 a 25 / 45 a 60d): Custo Embutido</div>
+                  <div class="font-bold text-[#0F2537]">Janela fechada (dia 20 a 25 / 45 a 60d): custo embutido</div>
                   <div class="text-slate-500 mt-0.5">Grandes redes (ex.: DASA); repasse financeiro aplicado na tabela.</div>
                 </div>
               </div>
               <span class="text-[#00A8E8] font-bold text-sm shrink-0">→</span>
             </div>
 
-            <div onclick="abrirDrawerCobranca('ATRASO', 'Carteira: Alerta de Atraso (Bloqueio Pré-Pago)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
+            <div onclick="abrirDrawerCobranca('ATRASO', 'Carteira: alerta de atraso (bloqueio pré-pago)')" class="clickable-card flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200/70">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-12 rounded-full bg-slate-800 flex flex-col items-center justify-around py-1 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
@@ -475,7 +471,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                 </div>
                 <div class="text-xs">
-                  <div class="font-bold text-[#0F2537]">Alerta de Atraso: Bloqueio para Atendimento Pré-Pago</div>
+                  <div class="font-bold text-[#0F2537]">Alerta de atraso: bloqueio para atendimento pré-pago</div>
                   <div class="text-slate-500 mt-0.5">Atraso recorrente; exige cobrança imediata e taxa extra na renovação.</div>
                 </div>
               </div>
@@ -486,13 +482,13 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 3: ESTEIRA DE FATURAMENTO RETIDO                      -->
+      <!-- ABA 3: ESTEIRA DE FATURAMENTO RETIDO                      -->
       <!-- ========================================================= -->
       <section id="tab-faturamento" class="hidden space-y-5 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Esteira de Faturamento Retido | Neotech</h1>
-            <p class="text-xs sm:text-sm text-slate-500">Separação entre preventiva aprovada, janela técnica de estabilização (10d) e passivo Eloca</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Esteira de faturamento retido</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Separação entre preventiva aprovada, janela técnica de estabilização (10 dias) e passivo Eloca</p>
           </div>
           <span class="text-xs font-semibold text-[#0077B6] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg">
             Clique nos cards para abrir as OS
@@ -500,31 +496,31 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerFaturamento('CORRENTE', '41 OS Concluídas sem Nota (Operação Corrente)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow text-center relative">
+          <div onclick="abrirDrawerFaturamento('CORRENTE', '41 OS concluídas sem nota (operação recente)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#00A8E8] text-[#07101E]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">OS Concluídas sem Nota</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">OS concluídas sem nota</div>
             <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">41</div>
             <div class="text-xs text-[#0077B6] font-medium mt-1">Clique para abrir as OS travadas</div>
           </div>
 
-          <div onclick="abrirDrawerFaturamento('CORRENTE', 'Valor Retido na Operação Recente (R$ 64.800,00)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
+          <div onclick="abrirDrawerFaturamento('CORRENTE', 'Valor retido na operação recente (R$ 64.800,00)')" class="clickable-card bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center relative">
             <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#0077B6]">Abrir ↗</span>
-            <div class="text-xs font-semibold text-slate-500 uppercase">Valor Retido (Operação Recente)</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Valor retido (operação recente)</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">R$ 64.800,00</div>
-            <div class="text-xs text-slate-400 mt-1">Valor simbólico ilustrativo</div>
+            <div class="text-xs text-slate-400 mt-1">Valor ilustrativo</div>
           </div>
 
           <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">SLA Médio Liberação NF</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Tempo médio para emissão de NF</div>
             <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F2537]">18 dias</div>
             <div class="text-xs text-slate-400 mt-1">Entre conclusão técnica e faturamento</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          <div onclick="abrirDrawerFaturamento('TESTE', 'Janela Técnica (1 a 10 dias): 14 OS em Estabilização')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
+          <div onclick="abrirDrawerFaturamento('TESTE', 'Janela técnica (1 a 10 dias): 14 OS em estabilização')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
             <div class="bg-emerald-600 text-white text-xs font-bold py-2 px-3 flex justify-between items-center">
-              <span>Janela Técnica (1 a 10 dias)</span>
+              <span>Janela técnica (1 a 10 dias)</span>
               <span>↗</span>
             </div>
             <div class="p-4 sm:p-5">
@@ -533,9 +529,9 @@
             </div>
           </div>
 
-          <div onclick="abrirDrawerFaturamento('LIBERADAS', 'Liberadas Hoje (Dia 10 / Aprovadas): 9 OS Prontas p/ NF')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
+          <div onclick="abrirDrawerFaturamento('LIBERADAS', 'Liberadas hoje (dia 10 ou aprovadas): 9 OS prontas para NF')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
             <div class="bg-amber-400 text-[#0F2537] text-xs font-bold py-2 px-3 flex justify-between items-center">
-              <span>Liberadas Hoje (Dia 10 / Aprovadas)</span>
+              <span>Liberadas hoje (dia 10 / aprovadas)</span>
               <span>↗</span>
             </div>
             <div class="p-4 sm:p-5">
@@ -544,23 +540,23 @@
             </div>
           </div>
 
-          <div onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas (> 15 dias): 18 OS Aguardando RDV / OK')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
+          <div onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas (> 15 dias): 18 OS aguardando RDV ou encerramento')" class="clickable-card bg-white rounded-xl overflow-hidden border border-slate-200 card-shadow text-center">
             <div class="bg-rose-600 text-white text-xs font-bold py-2 px-3 flex justify-between items-center">
               <span>Travadas (&gt; 15 dias)</span>
               <span>↗</span>
             </div>
             <div class="p-4 sm:p-5">
               <div class="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">18 OS</div>
-              <div class="text-xs text-slate-500 mt-1">Aguardando RDV VExpenses ou OK</div>
+              <div class="text-xs text-slate-500 mt-1">Aguardando RDV VExpenses ou encerramento</div>
             </div>
           </div>
         </div>
 
-        <div onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo Histórico Eloca: 400+ OS em Aberto > 90 Dias')" class="clickable-card bg-rose-50 border-2 border-rose-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo histórico Eloca: 400+ OS em aberto > 90 dias')" class="clickable-card bg-rose-50 border-2 border-rose-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold text-sm shrink-0">!</span>
             <div class="text-xs sm:text-sm font-bold text-rose-800">
-              Passivo Histórico Eloca: <span class="font-normal">400+ OS em aberto &gt; 90 dias (identificado no painel Eloca)</span>
+              Passivo histórico Eloca: <span class="font-normal">400+ OS em aberto há mais de 90 dias (identificado no painel Eloca)</span>
             </div>
           </div>
           <span class="text-xs font-bold text-rose-700 bg-white px-3 py-1.5 rounded-lg border border-rose-200">Abrir passivo histórico ↗</span>
@@ -568,27 +564,27 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 4: RENTABILIDADE, GARANTIAS E SIMULADOR DE PRAZO      -->
+      <!-- ABA 4: RENTABILIDADE, GARANTIAS E SIMULADOR DE PRAZO      -->
       <!-- ========================================================= -->
       <section id="tab-rentabilidade" class="hidden space-y-5 sm:space-y-6">
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Rentabilidade, Garantias e Simulador Comercial</h1>
-          <p class="text-xs sm:text-sm text-slate-500">Apuração de margem por OS/contrato, sinistralidade de garantias/licitações e simulador de prazo</p>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#0F2537]">Rentabilidade, garantias e simulador comercial</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Apuração de margem por OS e contrato, sinistralidade de garantias e simulador de prazo</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Mix de Receita</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Mix de receita</div>
             <div class="mt-2 text-xl sm:text-2xl font-extrabold text-[#0F2537]">50% Serviços | 50% Venda</div>
-            <div class="text-xs text-slate-400 mt-1">Visão segmentada por frente</div>
+            <div class="text-xs text-slate-400 mt-1">Visão separada por frente</div>
           </div>
           <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Margem Média Simbólica</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Margem média ilustrativa</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">31,4%</div>
             <div class="text-xs text-emerald-600 font-medium mt-1">Após cruzamento de campo e peças</div>
           </div>
           <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Sinistralidade Garantias / Bid</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Sinistralidade de garantias</div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F2537]">18,2%</div>
             <div class="text-xs text-slate-400 mt-1">Chamados em garantia (2 a 3 anos) vs. orçado</div>
           </div>
@@ -596,14 +592,14 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 card-shadow space-y-3">
-            <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Apuração por Caso Piloto (Valores Simbólicos)</h2>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Apuração por caso real (valores ilustrativos)</h2>
             <div class="space-y-2.5 text-xs">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-slate-50 border border-slate-200">
                 <div class="flex items-start sm:items-center gap-3">
                   <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0 mt-1 sm:mt-0"></span>
                   <div>
                     <div class="font-bold text-[#0F2537]">OS 260466: CDB Marselhesa | Tubo RX</div>
-                    <div class="text-slate-500">Receita Simb. R$ 55.000,00 | Condição À Vista</div>
+                    <div class="text-slate-500">Receita ilustrativa R$ 55.000,00 | Condição à vista</div>
                   </div>
                 </div>
                 <span class="self-start sm:self-center font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">Margem +38,4%</span>
@@ -624,7 +620,7 @@
                 <div class="flex items-start sm:items-center gap-3">
                   <span class="w-3 h-3 rounded-full bg-sky-500 shrink-0 mt-1 sm:mt-0"></span>
                   <div>
-                    <div class="font-bold text-[#0F2537]">Carteira Garantia / Licitações (2 a 3 anos)</div>
+                    <div class="font-bold text-[#0F2537]">Carteira garantia e licitações (2 a 3 anos)</div>
                     <div class="text-slate-500">4 visitas realizadas no ano vs. 2 orçadas (base para próximos bids)</div>
                   </div>
                 </div>
@@ -635,8 +631,8 @@
                 <div class="flex items-start sm:items-center gap-3">
                   <span class="w-3 h-3 rounded-full bg-rose-500 shrink-0 mt-1 sm:mt-0"></span>
                   <div>
-                    <div class="font-bold text-[#0F2537]">RDV 0490/26: CMD Marília | Viagem Longa</div>
-                    <div class="text-slate-500">Despesas viagem + 12h deslocamento</div>
+                    <div class="font-bold text-[#0F2537]">RDV 0490/26: CMD Marília | Viagem longa</div>
+                    <div class="text-slate-500">Despesas de viagem + 12h de deslocamento</div>
                   </div>
                 </div>
                 <span class="self-start sm:self-center font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Margem +6,2%</span>
@@ -646,30 +642,30 @@
 
           <div class="lg:col-span-5 bg-white rounded-xl p-4 sm:p-5 border-2 border-[#00A8E8] card-shadow space-y-4">
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Simulador Comercial de Prazo e Tabela</h2>
+              <h2 class="text-sm sm:text-base font-bold text-[#0F2537]">Simulador comercial de prazo e tabela</h2>
               <p class="text-xs text-slate-500">Calcule o repasse financeiro antes de enviar o orçamento</p>
             </div>
 
             <div class="space-y-3 text-xs">
               <div>
-                <label class="block font-semibold text-slate-600 mb-1">Valor Base da Proposta (Simbólico)</label>
+                <label class="block font-semibold text-slate-600 mb-1">Valor base da proposta (ilustrativo)</label>
                 <input id="sim-valor" type="number" value="20000" oninput="calcularSimulador()" class="w-full min-h-[40px] border border-slate-300 rounded-lg px-3 py-2 font-semibold text-[#0F2537]" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Prazo de Pagamento</label>
+                  <label class="block font-semibold text-slate-600 mb-1">Prazo de pagamento</label>
                   <select id="sim-prazo" onchange="calcularSimulador()" class="w-full min-h-[40px] border border-slate-300 rounded-lg px-3 py-2 font-semibold text-[#0F2537]">
-                    <option value="0">À Vista (0 dias)</option>
-                    <option value="28">28 Dias (Padrão)</option>
-                    <option value="60" selected>60 Dias (Grandes Redes)</option>
+                    <option value="0">À vista (0 dias)</option>
+                    <option value="28">28 dias (padrão)</option>
+                    <option value="60" selected>60 dias (grandes redes)</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Perfil do Cliente</label>
+                  <label class="block font-semibold text-slate-600 mb-1">Perfil do cliente</label>
                   <select id="sim-atraso" onchange="calcularSimulador()" class="w-full min-h-[40px] border border-slate-300 rounded-lg px-3 py-2 font-semibold text-[#0F2537]">
-                    <option value="0">Pagador Pontual</option>
-                    <option value="2.5">Atraso Recorrente (+2,5%)</option>
+                    <option value="0">Pagador pontual</option>
+                    <option value="2.5">Atraso recorrente (+2,5%)</option>
                   </select>
                 </div>
               </div>
@@ -677,11 +673,11 @@
 
             <div class="bg-[#0F2537] text-white rounded-xl p-4 space-y-1.5">
               <div class="flex justify-between text-xs text-slate-300">
-                <span>Ajuste Financeiro Recomendado:</span>
+                <span>Ajuste financeiro recomendado:</span>
                 <span id="sim-ajuste-pct" class="font-bold text-[#00A8E8]">+4,0%</span>
               </div>
               <div class="flex justify-between items-baseline pt-1 border-t border-slate-700">
-                <span class="text-xs font-medium text-slate-300">Preço Final Blindado:</span>
+                <span class="text-xs font-medium text-slate-300">Preço final protegido:</span>
                 <span id="sim-preco-final" class="text-lg sm:text-xl font-extrabold text-white">R$ 20.800,00</span>
               </div>
             </div>
@@ -690,329 +686,307 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 5: PROPOSTA VISUAL PASSO A PASSO (STEPPER INTERATIVO) -->
+      <!-- ABA 5: PROPOSTA DE TRABALHO (CONSTRUÇÃO A QUATRO MÃOS)    -->
       <!-- ========================================================= -->
       <section id="tab-proposta" class="hidden space-y-6">
 
-        <!-- Cabeçalho da Proposta -->
         <div class="bg-[#0B192C] text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div class="text-[11px] uppercase tracking-wider font-bold text-[#00A8E8]">Proposta Executiva | Synapse Business Consulting</div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Plano de Implantação e Governança (Neotech)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">Navegue pelos 4 passos abaixo para acompanhar o desenho completo da entrega.</p>
+            <div class="text-[11px] uppercase tracking-wider font-bold text-[#00A8E8]">Synapse Business Consulting | Proposta de Trabalho</div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Validação nos clientes piloto e expansão contínua</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Desenho proposto em 4 etapas para construirmos juntos a inteligência de gestão da Neotech.</p>
           </div>
           <div class="shrink-0 flex items-center gap-2 text-xs bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-700">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#00A8E8]"></span>
-            <span>Sem troca de ERP (100% sobre Eloca + VExpenses)</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Roda nas bases atuais e acompanha evolução de ERP</span>
           </div>
         </div>
 
-        <!-- Stepper Navigation (4 Passos Clicáveis) -->
+        <!-- Navegação dos 4 Passos -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           <button onclick="setPropostaStep(1)" id="step-btn-1" class="step-btn active p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
             <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-bold opacity-75">Passo 1</div>
-              <div class="text-xs sm:text-sm font-bold truncate">Arquitetura BI</div>
+              <div class="text-[10px] uppercase font-bold opacity-75">Etapa 1</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Proposta de entrega</div>
             </div>
           </button>
 
           <button onclick="setPropostaStep(2)" id="step-btn-2" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
             <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-bold opacity-75">Passo 2</div>
-              <div class="text-xs sm:text-sm font-bold truncate">Sprints (60 Dias)</div>
+              <div class="text-[10px] uppercase font-bold opacity-75">Etapa 2</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Piloto (60 dias)</div>
             </div>
           </button>
 
           <button onclick="setPropostaStep(3)" id="step-btn-3" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
             <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-bold opacity-75">Passo 3</div>
-              <div class="text-xs sm:text-sm font-bold truncate">Regras e Escopo</div>
+              <div class="text-[10px] uppercase font-bold opacity-75">Etapa 3</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Alinhamento e escopo</div>
             </div>
           </button>
 
           <button onclick="setPropostaStep(4)" id="step-btn-4" class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white text-left transition flex items-center gap-3 card-shadow">
             <span class="step-num w-7 h-7 rounded-lg bg-slate-100 text-[#0F2537] font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-bold opacity-75">Passo 4</div>
-              <div class="text-xs sm:text-sm font-bold truncate">Investimento</div>
+              <div class="text-[10px] uppercase font-bold opacity-75">Etapa 4</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Investimento e parceria</div>
             </div>
           </button>
         </div>
 
-        <!-- PASSO 1: ARQUITETURA VISUAL (3 CAMADAS EM FLUXO) -->
+        <!-- ETAPA 1: O QUE PROPOMOS CONSTRUIR -->
         <div id="step-content-1" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 card-shadow space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
-              <span class="text-xs font-bold uppercase text-[#0077B6]">Passo 01 de 04</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">O Que Entregamos: Preparação das Bases + BI + 4 Telas</h2>
+              <span class="text-xs font-bold uppercase text-[#0077B6]">Etapa 01 de 04 | Proposta de Escopo</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">O que propomos construir juntos nos primeiros 60 dias</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Validamos as regras nos clientes piloto selecionados com a diretoria antes de expandir para toda a base.</p>
             </div>
             <button onclick="setPropostaStep(2)" class="px-4 py-2 rounded-lg bg-[#00A8E8] text-[#07101E] text-xs font-bold hover:brightness-105 transition">
-              Avançar para Passo 2: Sprints →
+              Ver etapas dos 60 dias →
             </button>
           </div>
 
-          <!-- Fluxo Visual Horizontal em 3 Blocos Conectados -->
-          <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
-            <!-- Bloco 1 -->
-            <div class="lg:col-span-3 p-5 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between space-y-3">
-              <div>
-                <div class="w-9 h-9 rounded-lg bg-[#0F2537] text-white font-bold text-sm flex items-center justify-center mb-3">1</div>
-                <div class="text-[11px] font-bold uppercase text-[#0077B6]">Camada de Dados (ETL)</div>
-                <h3 class="text-base font-extrabold text-[#0F2537] mt-0.5">Preparação das Bases</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Leitura automatizada das exportações padrão em Excel do <strong>Eloca</strong> e do <strong>VExpenses</strong>, sem depender de TI do fornecedor.
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-[#0F2537] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</div>
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0F2537]">Integração das bases atuais (Eloca + VExpenses)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Propomos estruturar a leitura automática das exportações em Excel dos sistemas atuais cruzando cada chamado pela <strong>chave RST</strong>, preservando a inteligência histórica caso vocês decidam evoluir ou migrar de ERP no futuro.
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-200 text-[11px] font-semibold text-slate-700 space-y-1">
-                <div>• Ligação automática pela chave RST</div>
-                <div>• Separação de operação corrente (90d) vs. passivo</div>
-              </div>
             </div>
 
-            <!-- Seta -->
-            <div class="lg:col-span-1 flex items-center justify-center text-[#00A8E8] font-extrabold text-2xl py-1">
-              <span class="hidden lg:inline">→</span>
-              <span class="lg:hidden">↓</span>
-            </div>
-
-            <!-- Bloco 2 -->
-            <div class="lg:col-span-3 p-5 rounded-xl bg-slate-50 border-2 border-[#00A8E8] flex flex-col justify-between space-y-3">
-              <div>
-                <div class="w-9 h-9 rounded-lg bg-[#00A8E8] text-[#07101E] font-bold text-sm flex items-center justify-center mb-3">2</div>
-                <div class="text-[11px] font-bold uppercase text-[#0077B6]">Camada Analítica</div>
-                <h3 class="text-base font-extrabold text-[#0F2537] mt-0.5">Motor de Regras (BI)</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Cálculo automático de horas produtivas vs. deslocamento, sinistralidade de garantias e régua de cobrança parametrizada.
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-[#0F2537] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</div>
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0F2537]">4 painéis executivos validados nos clientes piloto</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Colocamos no ar (desktop e celular) as visões de <strong>Eficiência e Campo</strong>, <strong>Régua de Cobrança</strong>, <strong>Faturamento Retido</strong> e <strong>Rentabilidade com Simulador de Prazo</strong> calibradas nos clientes piloto definidos na largada.
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-200 text-[11px] font-semibold text-slate-700 space-y-1">
-                <div>• Atualização rápida pela Bianca e Lucas</div>
-                <div>• Fim do retrabalho manual em planilhas</div>
-              </div>
             </div>
 
-            <!-- Seta -->
-            <div class="lg:col-span-1 flex items-center justify-center text-[#00A8E8] font-extrabold text-2xl py-1">
-              <span class="hidden lg:inline">→</span>
-              <span class="lg:hidden">↓</span>
-            </div>
-
-            <!-- Bloco 3 -->
-            <div class="lg:col-span-3 p-5 rounded-xl bg-[#0B192C] text-white flex flex-col justify-between space-y-3">
-              <div>
-                <div class="w-9 h-9 rounded-lg bg-emerald-400 text-[#07101E] font-bold text-sm flex items-center justify-center mb-3">3</div>
-                <div class="text-[11px] font-bold uppercase text-[#00A8E8]">Camada Executiva</div>
-                <h3 class="text-base font-extrabold text-white mt-0.5">4 Painéis + Playbook</h3>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Painéis interativos (Desktop e Celular) com drill-downs por técnico, cidade e cliente, mais o guia prático de ação diária.
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-[#00A8E8] text-[#07101E] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</div>
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0F2537]">Rotina prática para Bianca e Lucas</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Desenhamos junto com o back-office um fluxo simples de atualização semanal e o <strong>guia prático de acompanhamento</strong> (janela técnica de 10 dias, régua de cobrança e encerramento de OS).
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-700 text-[11px] font-semibold text-sky-300 space-y-1">
-                <div>• Decisão na hora pela diretoria</div>
-                <div>• Rotina clara de cobrança e faturamento</div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-[#00A8E8] text-[#07101E] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</div>
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0F2537]">Separação do passivo histórico (&gt; 90 dias)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Isolamos as mais de 400 OS antigas em aberto em uma visão separada para saneamento gradual, evitando que o histórico antigo contamine os indicadores da operação atual.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- PASSO 2: CRONOGRAMA VISUAL EM 2 SPRINTS DE 30 DIAS -->
+        <!-- ETAPA 2: CRONOGRAMA DO PILOTO (60 DIAS) -->
         <div id="step-content-2" class="hidden bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 card-shadow space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
-              <span class="text-xs font-bold uppercase text-[#0077B6]">Passo 02 de 04</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Cronograma em 2 Sprints de 30 Dias (60 Dias Total)</h2>
+              <span class="text-xs font-bold uppercase text-[#0077B6]">Etapa 02 de 04 | Proposta de Cronograma</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Implantação nos clientes piloto: 2 ciclos de 30 dias</h2>
             </div>
             <div class="flex gap-2">
               <button onclick="setPropostaStep(1)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">← Anterior</button>
-              <button onclick="setPropostaStep(3)" class="px-4 py-2 rounded-lg bg-[#00A8E8] text-[#07101E] text-xs font-bold">Avançar para Passo 3: Regras →</button>
+              <button onclick="setPropostaStep(3)" class="px-4 py-2 rounded-lg bg-[#00A8E8] text-[#07101E] text-xs font-bold">Ver alinhamento e escopo →</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Sprint 01 -->
             <div class="rounded-2xl border-2 border-[#00A8E8] overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="bg-sky-50 px-5 py-3.5 border-b border-sky-100 flex items-center justify-between">
-                  <span class="text-xs font-extrabold uppercase text-[#0077B6]">Sprint 01 • Dias 1 a 30</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#00A8E8] text-[#07101E] text-[11px] font-bold">Entrega Dia 30</span>
+                  <span class="text-xs font-extrabold uppercase text-[#0077B6]">Ciclo 01 | Dias 1 a 30</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#00A8E8] text-[#07101E] text-[11px] font-bold">Validação dia 30</span>
                 </div>
                 <div class="p-5 space-y-3">
-                  <h3 class="text-lg font-extrabold text-[#0F2537]">Bases, Eficiência de Campo e Margem</h3>
+                  <h3 class="text-lg font-extrabold text-[#0F2537]">Bases piloto, eficiência de campo e margem</h3>
                   <div class="space-y-2.5 text-xs text-slate-600">
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">1. Motor ETL no ar:</strong> cruzamento automatizado Eloca + VExpenses pela chave RST (últimos 90 dias + operação corrente).
+                      <strong class="text-[#0F2537]">1. Base integrada dos clientes piloto:</strong> leitura automatizada dos relatórios Eloca e VExpenses pela chave RST (últimos 90 dias).
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">2. Painel 01 (Eficiência e Campo):</strong> série histórica, semáforo de viagens/retrabalho e filtros por técnico, cidade, UF e cliente.
+                      <strong class="text-[#0F2537]">2. Painel de Eficiência e Campo:</strong> horas produtivas vs. estrada, alertas de deslocamento/retrabalho e filtros por técnico, cidade e cliente.
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">3. Painel 04 (Rentabilidade e Simulador):</strong> margem por OS/contrato, sinistralidade de garantias e simulador de prazo (28d vs. 60d).
+                      <strong class="text-[#0F2537]">3. Painel de Rentabilidade e Simulador:</strong> margem por OS e contrato, sinistralidade de garantias e simulador de prazo (28d vs. 60d).
                     </div>
                   </div>
                 </div>
               </div>
               <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs font-semibold text-[#0077B6]">
-                Marco 1: Diretoria já pilota campo, viagens e precificação no Dia 30.
+                Objetivo no dia 30: regras de campo e margem testadas na prática nos clientes piloto.
               </div>
             </div>
 
-            <!-- Sprint 02 -->
             <div class="rounded-2xl border-2 border-[#0F2537] overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="bg-slate-100 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                  <span class="text-xs font-extrabold uppercase text-[#0F2537]">Sprint 02 • Dias 31 a 60</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#0F2537] text-white text-[11px] font-bold">Entrega Dia 60</span>
+                  <span class="text-xs font-extrabold uppercase text-[#0F2537]">Ciclo 02 | Dias 31 a 60</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#0F2537] text-white text-[11px] font-bold">Validação dia 60</span>
                 </div>
                 <div class="p-5 space-y-3">
-                  <h3 class="text-lg font-extrabold text-[#0F2537]">Caixa, Faturamento Retido e Playbook</h3>
+                  <h3 class="text-lg font-extrabold text-[#0F2537]">Caixa, faturamento retido e rotina do time</h3>
                   <div class="space-y-2.5 text-xs text-slate-600">
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">1. Painel 02 (Régua de Cobrança):</strong> evolução horizontal de vencidos acima de 30d e abertura por regra (janela fechada vs. bloqueio pré-pago).
+                      <strong class="text-[#0F2537]">1. Painel de Régua de Cobrança:</strong> acompanhamento de vencidos acima de 30 dias e carteira separada por regra (janela fechada vs. pré-pago).
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">2. Painel 03 (Faturamento Retido):</strong> preventiva aprovada (fatura imediata) vs. janela técnica de 10 dias vs. pendência de RDV.
+                      <strong class="text-[#0F2537]">2. Painel de Faturamento Retido:</strong> preventiva aprovada vs. janela técnica de 10 dias vs. pendência de RDV.
                     </div>
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                      <strong class="text-[#0F2537]">3. Playbook do Back-Office:</strong> procedimento prático para Bianca e Lucas manterem os dados redondos e cobrarem no prazo.
+                      <strong class="text-[#0F2537]">3. Guia prático e preparação para expansão:</strong> alinhamento operacional com Bianca e Lucas e plano de virada para toda a carteira no 3º mês.
                     </div>
                   </div>
                 </div>
               </div>
               <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs font-semibold text-[#0F2537]">
-                Marco 2: Operação completa homologada e transição para governança mensal.
+                Objetivo no dia 60: modelo validado no piloto e pronto para escalar para 100% da base.
               </div>
             </div>
           </div>
         </div>
 
-        <!-- PASSO 3: DEPENDÊNCIAS E BLINDAGEM DE ESCOPO -->
+        <!-- ETAPA 3: ALINHAMENTO DE TRABALHO E FLEXIBILIDADE -->
         <div id="step-content-3" class="hidden bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 card-shadow space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
-              <span class="text-xs font-bold uppercase text-[#0077B6]">Passo 03 de 04</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Combinado de Execução: Dependências e Proteção de Escopo</h2>
+              <span class="text-xs font-bold uppercase text-[#0077B6]">Etapa 03 de 04 | Forma de Trabalho</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Alinhamento de rotina e flexibilidade durante o projeto</h2>
             </div>
             <div class="flex gap-2">
               <button onclick="setPropostaStep(2)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">← Anterior</button>
-              <button onclick="setPropostaStep(4)" class="px-4 py-2 rounded-lg bg-[#00A8E8] text-[#07101E] text-xs font-bold">Avançar para Passo 4: Investimento →</button>
+              <button onclick="setPropostaStep(4)" class="px-4 py-2 rounded-lg bg-[#00A8E8] text-[#07101E] text-xs font-bold">Ver investimento e parceria →</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Coluna Neotech -->
             <div class="p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-4">
               <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center">!</span>
+                <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center">1</span>
                 <div>
-                  <div class="text-[11px] font-bold uppercase text-amber-800">Contrapartida Neotech</div>
-                  <h3 class="text-base font-extrabold text-[#0F2537]">O Que Precisamos para Não Travar o Prazo</h3>
+                  <div class="text-[11px] font-bold uppercase text-amber-800">Construção conjunta</div>
+                  <h3 class="text-base font-extrabold text-[#0F2537]">O que alinhamos com o time da Neotech</h3>
                 </div>
               </div>
               <div class="space-y-2.5 text-xs text-slate-700">
                 <div class="p-3 rounded-xl bg-white border border-amber-200/80">
-                  <strong>1. Exportação inicial em 3 dias úteis:</strong> envio dos relatórios padrão em Excel do Eloca e VExpenses (últimos 90 dias). O relógio de 30 dias do Sprint 01 inicia na entrega desse pacote.
+                  <strong>1. Seleção dos clientes piloto e bases iniciais:</strong> definição conjunta dos clientes piloto e envio das exportações padrão em Excel (Eloca e VExpenses) em até 3 dias úteis após o aceite.
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-amber-200/80">
-                  <strong>2. Chave RST preenchida:</strong> garantir o número da RST nos chamados e relatórios de viagem para cruzamento automático.
+                  <strong>2. Uso da chave RST:</strong> manter o número da RST preenchido nos chamados e relatórios de despesa dos clientes piloto para o cruzamento automático.
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-amber-200/80">
-                  <strong>3. Alinhamento rápido (1h na Semana 5):</strong> reunião com Ygor e Flávio para classificar clientes da régua e homologar cada Sprint em até 48h.
+                  <strong>3. Reuniões curtas de calibração:</strong> encontros objetivos com Ygor e Flávio para validar regras de negócio e aprovar cada entrega ao final dos ciclos de 30 dias.
                 </div>
               </div>
             </div>
 
-            <!-- Coluna Synapse -->
             <div class="p-5 rounded-2xl bg-sky-50/60 border-2 border-sky-200 space-y-4">
               <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-[#00A8E8] text-[#07101E] font-extrabold text-sm flex items-center justify-center">✓</span>
+                <span class="w-8 h-8 rounded-lg bg-[#00A8E8] text-[#07101E] font-extrabold text-sm flex items-center justify-center">2</span>
                 <div>
-                  <div class="text-[11px] font-bold uppercase text-[#0077B6]">Garantia Synapse</div>
-                  <h3 class="text-base font-extrabold text-[#0F2537]">Blindagem Contra Surpresa de Escopo</h3>
+                  <div class="text-[11px] font-bold uppercase text-[#0077B6]">Previsibilidade</div>
+                  <h3 class="text-base font-extrabold text-[#0F2537]">Como evitamos surpresas de escopo</h3>
                 </div>
               </div>
               <div class="space-y-2.5 text-xs text-slate-700">
                 <div class="p-3 rounded-xl bg-white border border-sky-200/80">
-                  <strong>1. Troca de Backlog sem custo extra:</strong> se surgir ideia de ajustar um gráfico ou trocar um indicador por outro equivalente dentro do Sprint, fazemos sem cobrar aditivo.
+                  <strong>1. Ajuste de indicadores sem custo adicional:</strong> se durante os ciclos de 30 dias vocês quiserem trocar um indicador por outro equivalente, ajustamos dentro do próprio ciclo sem aditivo.
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-sky-200/80">
-                  <strong>2. Passivo antigo isolado (&gt; 90 dias):</strong> as 400+ OS antigas do Eloca ficam separadas em aba própria para saneamento interno, sem atrasar a operação do dia a dia.
+                  <strong>2. Independência na escolha do ERP:</strong> como a inteligência fica estruturada fora do ERP, se vocês decidirem trocar de sistema no futuro, basta apontar a nova exportação sem perder o histórico.
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-sky-200/80">
-                  <strong>3. Evoluções maiores organizadas na Fase 2:</strong> APIs customizadas, DRE contábil e Reforma Tributária (2027) seguem na governança mensal, sem susto de orçamento.
+                  <strong>3. Expansão organizada na Fase 2:</strong> a abertura para 100% da carteira de clientes, DRE gerencial e cenários tributários (2027) seguem na etapa mensal contínua.
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- PASSO 4: INVESTIMENTO E FECHAMENTO -->
+        <!-- ETAPA 4: INVESTIMENTO E PARCERIA CONTÍNUA -->
         <div id="step-content-4" class="hidden bg-white rounded-2xl p-5 sm:p-7 border-2 border-[#0F2537] card-shadow space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
-              <span class="text-xs font-bold uppercase text-[#0077B6]">Passo 04 de 04</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Investimento, Fluxo de Pagamento e Governança</h2>
+              <span class="text-xs font-bold uppercase text-[#0077B6]">Etapa 04 de 04 | Proposta Comercial</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2537]">Investimento, fluxo de pagamento e parceria de evolução</h2>
             </div>
             <button onclick="setPropostaStep(3)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">← Anterior</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Card Fase 1 -->
-            <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between space-y-4">
+            <!-- CARD 1: FASE 1 (DESTAQUE PRINCIPAL ESCURO / MARCADO) -->
+            <div class="p-5 rounded-2xl bg-[#0B192C] text-white border-2 border-[#00A8E8] ring-4 ring-sky-100 flex flex-col justify-between space-y-4 shadow-lg">
               <div>
-                <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-sky-100 text-[#0077B6]">Fase 1 • 60 Dias (2 Sprints)</span>
-                <div class="mt-4 text-3xl font-extrabold text-[#0F2537]">R$ 24.000,00</div>
-                <div class="text-xs text-slate-500 mt-1">Escopo fechado homologado por Sprint</div>
-                <ul class="mt-4 text-xs text-slate-700 space-y-2 border-t border-slate-200 pt-3">
-                  <li>✓ Preparação das bases (Eloca + VExpenses)</li>
-                  <li>✓ Modelagem BI e regras de negócio</li>
-                  <li>✓ 4 painéis executivos (Desktop + Mobile)</li>
-                  <li>✓ Playbook operacional do back-office</li>
-                </ul>
-              </div>
-              <div class="text-[11px] font-semibold text-slate-500">
-                Início combinado (imediato ou 02/01)
-              </div>
-            </div>
-
-            <!-- Card Pagamento -->
-            <div class="p-5 rounded-2xl bg-slate-50 border-2 border-[#00A8E8] flex flex-col justify-between space-y-4">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-[#00A8E8] text-[#07101E]">Condições de Pagamento</span>
-                <div class="mt-4 text-xl font-extrabold text-[#0F2537]">Duas Opções de Fluxo</div>
-                <div class="mt-3 space-y-3 text-xs text-slate-700">
-                  <div class="p-3 rounded-xl bg-white border border-slate-200">
-                    <div class="font-bold text-[#0F2537]">Opção A: Por Entrega de Sprint</div>
-                    <div class="mt-1 text-slate-600">• <strong>R$ 6.000,00</strong> no aceite (kick-off)<br/>• <strong>R$ 9.000,00</strong> no Dia 30 (Sprint 01)<br/>• <strong>R$ 9.000,00</strong> no Dia 60 (Sprint 02)</div>
-                  </div>
-                  <div class="p-3 rounded-xl bg-white border border-slate-200">
-                    <div class="font-bold text-[#0F2537]">Opção B: Parcelamento Linear</div>
-                    <div class="mt-1 text-slate-600">• <strong>3 parcelas fixas de R$ 8.000,00</strong> (Aceite, 30 e 60 dias).</div>
-                  </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-[#00A8E8] text-[#07101E]">Fase 1 | Piloto (60 dias)</span>
+                  <span class="text-[10px] font-bold uppercase text-sky-300">Etapa inicial</span>
                 </div>
-              </div>
-              <div class="text-[11px] font-semibold text-[#0077B6]">
-                Pagamento atrelado às entregas validadas
-              </div>
-            </div>
-
-            <!-- Card Fase 2 -->
-            <div class="p-5 rounded-2xl bg-[#0B192C] text-white flex flex-col justify-between space-y-4">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-emerald-400 text-[#07101E]">Fase 2 • A partir do 3º Mês</span>
-                <div class="mt-4 text-3xl font-extrabold text-white">R$ 4.500,00 <span class="text-sm font-normal text-slate-300">/ mês</span></div>
-                <div class="text-xs text-slate-400 mt-1">Governança mensal sem multa de fidelidade</div>
+                <div class="mt-4 text-3xl font-extrabold text-white">R$ 24.000,00</div>
+                <div class="text-xs text-slate-300 mt-1">Estruturação inicial para controle, gestão e decisões orientadas a dados</div>
                 <ul class="mt-4 text-xs text-slate-200 space-y-2 border-t border-slate-700 pt-3">
-                  <li>✓ Auditoria mensal dos indicadores</li>
-                  <li>✓ Reunião executiva com a diretoria</li>
-                  <li>✓ Ajustes finos de precificação e margem</li>
-                  <li>✓ Evolução para DRE e Reforma (2027)</li>
+                  <li>✓ Base integrada Eloca + VExpenses</li>
+                  <li>✓ Regras calibradas nos clientes piloto</li>
+                  <li>✓ 4 painéis executivos (desktop e celular)</li>
+                  <li>✓ Guia operacional para Bianca e Lucas</li>
                 </ul>
               </div>
               <div class="text-[11px] font-semibold text-sky-300">
-                Continuidade simples enquanto gerar valor
+                Base pronta para iniciar a consultoria parceira
+              </div>
+            </div>
+
+            <!-- CARD 2: CONDIÇÕES DE PAGAMENTO (DESTAQUE VERDE) -->
+            <div class="p-5 rounded-2xl bg-white border-2 border-emerald-500/70 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">Condições de pagamento</span>
+                <div class="mt-4 text-xl font-extrabold text-[#0F2537]">Duas opções de fluxo</div>
+                <div class="mt-3 space-y-3 text-xs text-slate-700">
+                  <div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200/80">
+                    <div class="font-bold text-[#0F2537]">Opção A: por ciclo validado</div>
+                    <div class="mt-1 text-slate-600">• <strong>R$ 6.000,00</strong> no aceite (início)<br/>• <strong>R$ 9.000,00</strong> no dia 30 (Ciclo 01)<br/>• <strong>R$ 9.000,00</strong> no dia 60 (Ciclo 02)</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200/80">
+                    <div class="font-bold text-[#0F2537]">Opção B: parcelamento linear</div>
+                    <div class="mt-1 text-slate-600">• <strong>3 parcelas fixas de R$ 8.000,00</strong> (aceite, 30 e 60 dias).</div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-[11px] font-bold text-emerald-700">
+                Pagamento vinculado às etapas entregues
+              </div>
+            </div>
+
+            <!-- CARD 3: FASE 2 (CINZA NEUTRO E LEGÍVEL) -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded bg-slate-200 text-[#0F2537]">Fase 2 | A partir do 3º mês</span>
+                <div class="mt-4 text-3xl font-extrabold text-[#0F2537]">R$ 4.500,00 <span class="text-sm font-normal text-slate-500">/ mês</span></div>
+                <div class="text-xs text-slate-600 mt-1">Consultoria parceira Synapse Consulting focada em controle, gestão e resultados (sem multa)</div>
+                <ul class="mt-4 text-xs text-slate-700 space-y-2 border-t border-slate-200 pt-3">
+                  <li>✓ Expansão gradual para 100% da carteira</li>
+                  <li>✓ Reunião mensal de diretoria orientada a dados</li>
+                  <li>✓ Apoio na tomada de decisão (margem, preço e comercial)</li>
+                  <li>✓ Evolução para DRE e preparação tributária (2027)</li>
+                </ul>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500">
+                Evolução contínua ao lado da diretoria
               </div>
             </div>
           </div>
@@ -1024,7 +998,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- RESPONSIVE DRILL-DOWN DRAWER                              -->
+  <!-- GAVETA DE DETALHAMENTO RESPONSIVA                         -->
   <!-- ========================================================= -->
   <div id="drawer-wrapper" class="fixed inset-0 z-50 hidden">
     <div id="drawer-backdrop" onclick="fecharDrawer()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-[1px] opacity-0"></div>
@@ -1034,7 +1008,7 @@
       </div>
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0B192C] text-white flex items-start sm:items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#00A8E8] font-bold">Detalhamento • Synapse BI</div>
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#00A8E8] font-bold">Detalhamento | Neotech</div>
           <h3 id="drawer-title" class="text-sm sm:text-lg font-bold mt-0.5 leading-snug line-clamp-2">Detalhamento</h3>
         </div>
         <button onclick="fecharDrawer()" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
@@ -1044,12 +1018,12 @@
       </div>
       <div class="px-4 sm:px-6 py-2.5 bg-sky-50 border-b border-sky-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="drawer-subtitle" class="text-[#0F2537] font-medium">Abertura por chamado e regra operacional</span>
-        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[11px]">Valores simbólicos</span>
+        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[11px]">Valores ilustrativos</span>
       </div>
       <div id="drawer-body" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4"></div>
       <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
-        <span class="hidden sm:inline">Dados piloto para validação de regra de negócio</span>
-        <button onclick="fecharDrawer()" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-lg bg-[#0F2537] text-white font-semibold hover:bg-slate-800">Voltar ao Painel</button>
+        <span class="hidden sm:inline">Dados para validação das regras de negócio</span>
+        <button onclick="fecharDrawer()" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-lg bg-[#0F2537] text-white font-semibold hover:bg-slate-800">Voltar ao painel</button>
       </div>
     </div>
   </div>
@@ -1124,11 +1098,11 @@
 
     const dadosEficiencia = [
       { os: 'OS 260394', cliente: 'CDB Marselhesa', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 4, campo: '9h15', estrada: '2h40', custoHora: 'R$ 160,00', rdv: 'R$ 150,00', status: 'Retrabalho (4 visitas)', cor: 'rose' },
-      { os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '8h00', custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Alerta Viagem + Carro', cor: 'amber' },
-      { os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '12h00', custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + Deslocamento', cor: 'amber' },
-      { os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 1, campo: '3h00', estrada: '1h20', custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta Eficiência (Local)', cor: 'emerald' },
-      { os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '2h30', estrada: '1h00', custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido 1ª Visita', cor: 'emerald' },
-      { os: 'CNT 0016-18', cliente: 'CRT Tatuí', cidade: 'Tatuí', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '3h30', estrada: '3h10', custoHora: 'R$ 190,00', rdv: 'R$ 240,00', status: 'Preventiva Contratual', cor: 'emerald' }
+      { os: 'RST 0493/26', cliente: 'Medytech Goiânia', cidade: 'Goiânia', uf: 'GO', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '8h00', custoHora: 'R$ 480,00', rdv: 'R$ 1.850,00', status: 'Viagem + aluguel carro', cor: 'amber' },
+      { os: 'RDV 0490/26', cliente: 'CMD Marília', cidade: 'Marília', uf: 'SP', tecnico: 'Daniel Frias', visitas: 1, campo: '4h00', estrada: '12h00', custoHora: 'R$ 720,00', rdv: 'R$ 1.450,00', status: 'Pernoite + deslocamento', cor: 'amber' },
+      { os: 'RDV 0446/26', cliente: 'Delboni Tatuapé', cidade: 'São Paulo', uf: 'SP', tecnico: 'James Amorim', visitas: 1, campo: '3h00', estrada: '1h20', custoHora: 'R$ 80,00', rdv: 'R$ 110,00', status: 'Alta eficiência (local)', cor: 'emerald' },
+      { os: 'OS 260479', cliente: 'CDB Mooca', cidade: 'São Paulo', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '2h30', estrada: '1h00', custoHora: 'R$ 60,00', rdv: 'R$ 65,00', status: 'Resolvido na 1ª visita', cor: 'emerald' },
+      { os: 'CNT 0016-18', cliente: 'CRT Tatuí', cidade: 'Tatuí', uf: 'SP', tecnico: 'Filipe', visitas: 1, campo: '3h30', estrada: '3h10', custoHora: 'R$ 190,00', rdv: 'R$ 240,00', status: 'Preventiva contratual', cor: 'emerald' }
     ];
 
     const historicoMensal = [
@@ -1186,7 +1160,7 @@
                 <th class="py-2.5 px-3">Técnico</th>
                 <th class="py-2.5 px-3">Campo</th>
                 <th class="py-2.5 px-3">Estrada</th>
-                <th class="py-2.5 px-3">Hora Trânsito</th>
+                <th class="py-2.5 px-3">Hora trânsito</th>
                 <th class="py-2.5 px-3">RDV VExpenses</th>
                 <th class="py-2.5 px-3">Status</th>
               </tr>
@@ -1265,7 +1239,7 @@
 
       const ativo = [tec !== 'TODOS' ? tec : null, cid !== 'TODOS' ? cid : null, uf !== 'TODOS' ? uf : null, cli !== 'TODOS' ? cli : null].filter(Boolean);
       const badge = document.getElementById('badge-filtro-ativo');
-      badge.innerText = ativo.length ? 'Filtro ativo (' + filtrados.length + ' reg.): ' + ativo.join(' • ') : 'Exibindo todos os registros piloto';
+      badge.innerText = ativo.length ? 'Filtro ativo (' + filtrados.length + ' reg.): ' + ativo.join(' • ') : 'Exibindo todos os registros';
       badge.className = ativo.length
         ? 'text-xs font-bold px-3 py-1 rounded bg-[#00A8E8] text-[#07101E]'
         : 'text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600';
@@ -1296,7 +1270,7 @@
       const lista = dadosEficiencia.filter(d => tipo === 'cidade' ? d.cidade === valor : d.cliente === valor);
       abrirDrawer(
         tituloDrawer,
-        'Filtro aplicado no painel principal e isolado abaixo para inspeção',
+        'Filtro aplicado no painel principal e isolado abaixo para conferência',
         montarTabelaEficienciaHTML(lista)
       );
     }
@@ -1310,21 +1284,21 @@
     }
 
     const dadosCobranca = [
-      { cliente: 'Rede Hospitalar RJ (Unidades)', tipo: 'ATRASO', prazo: 'Contrato Mensal', atraso: '65 dias', valor: 'R$ 9.400,00', acao: 'Bloqueio Pré-Pago + Cobrança Imediata', cor: 'rose' },
-      { cliente: 'Clínica Imagem Sul', tipo: 'ATRASO', prazo: '28 dias', atraso: '42 dias', valor: 'R$ 5.800,00', acao: 'Aplicar Taxa Financeira na Renovação', cor: 'rose' },
-      { cliente: 'Centro Diagnóstico Interior', tipo: 'ATRASO', prazo: '28 dias', atraso: '34 dias', valor: 'R$ 4.000,00', acao: 'Régua D+5 Acionada (Contato Direto)', cor: 'rose' },
-      { cliente: 'DASA / Grandes Redes', tipo: 'JANELA', prazo: 'Janela Dia 20 a 25 (60d)', atraso: 'No Prazo (A vencer)', valor: 'R$ 32.000,00', acao: 'Custo de 60d Embutido na Tabela', cor: 'amber' },
-      { cliente: 'Clínicas Médias (Carteira Geral)', tipo: 'CURTO', prazo: 'À Vista / 28 dias', atraso: 'Em Dia', valor: 'R$ 16.500,00', acao: 'Atendimento Regular Liberado', cor: 'emerald' }
+      { cliente: 'Rede Hospitalar RJ (Unidades)', tipo: 'ATRASO', prazo: 'Contrato mensal', atraso: '65 dias', valor: 'R$ 9.400,00', acao: 'Bloqueio pré-pago + cobrança imediata', cor: 'rose' },
+      { cliente: 'Clínica Imagem Sul', tipo: 'ATRASO', prazo: '28 dias', atraso: '42 dias', valor: 'R$ 5.800,00', acao: 'Aplicar taxa financeira na renovação', cor: 'rose' },
+      { cliente: 'Centro Diagnóstico Interior', tipo: 'ATRASO', prazo: '28 dias', atraso: '34 dias', valor: 'R$ 4.000,00', acao: 'Régua D+5 acionada (contato direto)', cor: 'rose' },
+      { cliente: 'DASA / Grandes Redes', tipo: 'JANELA', prazo: 'Janela dia 20 a 25 (60d)', atraso: 'No prazo (a vencer)', valor: 'R$ 32.000,00', acao: 'Custo de 60d embutido na tabela', cor: 'amber' },
+      { cliente: 'Clínicas Médias (Carteira Geral)', tipo: 'CURTO', prazo: 'À vista / 28 dias', atraso: 'Em dia', valor: 'R$ 16.500,00', acao: 'Atendimento regular liberado', cor: 'emerald' }
     ];
 
     function abrirDrawerCobranca(filtro, titulo) {
       const lista = filtro === 'TODOS' ? dadosCobranca : dadosCobranca.filter(c => c.tipo === filtro);
       const html = `
         <div class="flex flex-wrap gap-2 mb-3">
-          <button onclick="abrirDrawerCobranca('TODOS', 'Carteira Completa: Todas as Regras')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'TODOS' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Todos (5)</button>
-          <button onclick="abrirDrawerCobranca('ATRASO', 'Vencidos > 30 Dias: Bloqueio Pré-Pago e Cobrança')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'ATRASO' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Somente Vencidos (3)</button>
-          <button onclick="abrirDrawerCobranca('JANELA', 'Janela Fechada (45 a 60 Dias): Grandes Redes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'JANELA' ? 'bg-amber-500 text-white font-bold' : 'bg-amber-50 text-amber-800'}">Janela Fechada 60d</button>
-          <button onclick="abrirDrawerCobranca('CURTO', 'Curto Prazo / Adimplentes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'CURTO' ? 'bg-emerald-600 text-white font-bold' : 'bg-emerald-50 text-emerald-700'}">Em Dia</button>
+          <button onclick="abrirDrawerCobranca('TODOS', 'Carteira completa: todas as regras')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'TODOS' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Todos (5)</button>
+          <button onclick="abrirDrawerCobranca('ATRASO', 'Vencidos > 30 dias: bloqueio pré-pago e cobrança')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'ATRASO' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Somente vencidos (3)</button>
+          <button onclick="abrirDrawerCobranca('JANELA', 'Janela fechada (45 a 60 dias): grandes redes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'JANELA' ? 'bg-amber-500 text-white font-bold' : 'bg-amber-50 text-amber-800'}">Janela fechada 60d</button>
+          <button onclick="abrirDrawerCobranca('CURTO', 'Curto prazo / adimplentes')" class="text-xs px-3 py-1.5 rounded-lg border ${filtro === 'CURTO' ? 'bg-emerald-600 text-white font-bold' : 'bg-emerald-50 text-emerald-700'}">Em dia</button>
         </div>
 
         <div class="md:hidden space-y-3">
@@ -1351,8 +1325,8 @@
                 <th class="py-2.5 px-3">Cliente / Grupo</th>
                 <th class="py-2.5 px-3">Regra / Prazo</th>
                 <th class="py-2.5 px-3">Situação</th>
-                <th class="py-2.5 px-3">Valor (Simbólico)</th>
-                <th class="py-2.5 px-3">Ação Definida</th>
+                <th class="py-2.5 px-3">Valor (ilustrativo)</th>
+                <th class="py-2.5 px-3">Ação definida</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -1378,15 +1352,15 @@
 
     const dadosFaturamento = {
       CORRENTE: [
-        { os: 'OS 260472', cliente: 'CMD Marília', cat: 'LIBERADAS', tipo: 'Preventiva Aprovada', motivo: 'Fatura Imediata (Sem bloqueio técnico)', dias: '12 dias', valor: 'R$ 3.200,00', acao: 'Emitir NF imediatamente (Preventiva)' },
-        { os: 'OS 260462', cliente: 'CDB Borba Gato', cat: 'TRAVADAS', tipo: 'Corretiva + Peça', motivo: 'Aguardando RDV VExpenses', dias: '16 dias', valor: 'R$ 12.400,00', acao: 'Cobrar fechamento do RDV técnico' },
-        { os: 'OS 260463', cliente: 'Multimagem Araraquara', cat: 'LIBERADAS', tipo: 'Corretiva', motivo: 'Janela 10d concluída', dias: '10 dias', valor: 'R$ 4.800,00', acao: 'Alarme Dia 10 (Liberada para NF)' },
-        { os: 'OS 260465', cliente: 'Presecor Freguesia do Ó', cat: 'TESTE', tipo: 'Corretiva', motivo: 'Janela Técnica (Dia 7/10)', dias: '7 dias', valor: 'R$ 3.550,00', acao: 'Aguardar estabilização (Dia 10)' },
+        { os: 'OS 260472', cliente: 'CMD Marília', cat: 'LIBERADAS', tipo: 'Preventiva aprovada', motivo: 'Fatura imediata (sem bloqueio técnico)', dias: '12 dias', valor: 'R$ 3.200,00', acao: 'Emitir NF imediatamente' },
+        { os: 'OS 260462', cliente: 'CDB Borba Gato', cat: 'TRAVADAS', tipo: 'Corretiva + peça', motivo: 'Aguardando RDV VExpenses', dias: '16 dias', valor: 'R$ 12.400,00', acao: 'Cobrar fechamento do RDV técnico' },
+        { os: 'OS 260463', cliente: 'Multimagem Araraquara', cat: 'LIBERADAS', tipo: 'Corretiva', motivo: 'Janela de 10d concluída', dias: '10 dias', valor: 'R$ 4.800,00', acao: 'Alarme dia 10 (liberada para NF)' },
+        { os: 'OS 260465', cliente: 'Presecor Freguesia do Ó', cat: 'TESTE', tipo: 'Corretiva', motivo: 'Janela técnica (dia 7/10)', dias: '7 dias', valor: 'R$ 3.550,00', acao: 'Aguardar estabilização (dia 10)' },
         { os: 'OS 260491', cliente: 'Unimagem Bragança', cat: 'TRAVADAS', tipo: 'Corretiva HD', motivo: 'Sem hora final na OS', dias: '19 dias', valor: 'R$ 6.200,00', acao: 'Solicitar encerramento técnico' }
       ],
       HISTORICO: [
-        { os: 'Lote > 90d (Eloca)', cliente: 'Diversos Clientes (Histórico)', tipo: 'OS Abertas Antigas', motivo: 'Passivo Histórico Acumulado (400+ OS)', dias: '> 90 dias', valor: 'Saneamento Onda 1', acao: 'Triagem: cancelar duplicadas vs. faturar' },
-        { os: 'OS 2400532', cliente: 'Registros Legados RST', tipo: 'Manutenção / Testes', motivo: 'Sem encerramento administrativo', dias: '> 120 dias', valor: 'Saneamento Onda 1', acao: 'Baixa em lote no Eloca' }
+        { os: 'Lote > 90d (Eloca)', cliente: 'Diversos clientes (histórico)', tipo: 'OS abertas antigas', motivo: 'Passivo histórico acumulado (400+ OS)', dias: '> 90 dias', valor: 'Triagem separada', acao: 'Separar duplicadas vs. faturáveis' },
+        { os: 'OS 2400532', cliente: 'Registros legados RST', tipo: 'Manutenção / testes', motivo: 'Sem encerramento administrativo', dias: '> 120 dias', valor: 'Triagem separada', acao: 'Baixa em lote no Eloca' }
       ]
     };
 
@@ -1402,10 +1376,10 @@
 
       const html = `
         <div class="flex flex-wrap gap-2 mb-3">
-          <button onclick="abrirDrawerFaturamento('CORRENTE', 'Fila Corrente: 41 OS Concluídas sem Nota')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'CORRENTE' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Fila Corrente (41 OS)</button>
-          <button onclick="abrirDrawerFaturamento('LIBERADAS', 'Liberadas Hoje: Prontas para Emissão de NF')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'LIBERADAS' ? 'bg-amber-400 text-[#0F2537] font-bold' : 'bg-amber-50 text-amber-800'}">Liberadas Hoje (9 OS)</button>
-          <button onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas > 15 Dias: Pendência RDV / Técnico')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'TRAVADAS' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Travadas > 15d (18 OS)</button>
-          <button onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo Histórico Eloca: 400+ OS > 90 Dias')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'HISTORICO' ? 'bg-rose-800 text-white font-bold' : 'bg-slate-100 text-slate-700'}">Passivo Histórico (> 90d)</button>
+          <button onclick="abrirDrawerFaturamento('CORRENTE', 'Fila recente: 41 OS concluídas sem nota')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'CORRENTE' ? 'bg-[#0F2537] text-white font-bold' : 'bg-white text-slate-700'}">Fila recente (41 OS)</button>
+          <button onclick="abrirDrawerFaturamento('LIBERADAS', 'Liberadas hoje: prontas para emissão de NF')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'LIBERADAS' ? 'bg-amber-400 text-[#0F2537] font-bold' : 'bg-amber-50 text-amber-800'}">Liberadas hoje (9 OS)</button>
+          <button onclick="abrirDrawerFaturamento('TRAVADAS', 'Travadas > 15 dias: pendência RDV / técnico')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'TRAVADAS' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 text-rose-700'}">Travadas > 15d (18 OS)</button>
+          <button onclick="abrirDrawerFaturamento('HISTORICO', 'Passivo histórico Eloca: 400+ OS > 90 dias')" class="text-xs px-3 py-1.5 rounded-lg border ${modo === 'HISTORICO' ? 'bg-rose-800 text-white font-bold' : 'bg-slate-100 text-slate-700'}">Passivo histórico (> 90d)</button>
         </div>
 
         <div class="md:hidden space-y-3">
@@ -1431,10 +1405,10 @@
                 <th class="py-2.5 px-3">OS / RST</th>
                 <th class="py-2.5 px-3">Cliente</th>
                 <th class="py-2.5 px-3">Tipo</th>
-                <th class="py-2.5 px-3">Motivo da Retenção</th>
+                <th class="py-2.5 px-3">Motivo da retenção</th>
                 <th class="py-2.5 px-3">Espera</th>
-                <th class="py-2.5 px-3">Valor Est.</th>
-                <th class="py-2.5 px-3">Ação Recomendada</th>
+                <th class="py-2.5 px-3">Valor est.</th>
+                <th class="py-2.5 px-3">Ação recomendada</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -1453,7 +1427,7 @@
           </table>
         </div>
       `;
-      abrirDrawer(titulo, 'Separação entre preventiva aprovada, janela de 10 dias e saneamento de passivo', html);
+      abrirDrawer(titulo, 'Separação entre preventiva aprovada, janela de 10 dias e passivo histórico', html);
     }
 
     function calcularSimulador() {
