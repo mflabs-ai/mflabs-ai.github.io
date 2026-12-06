@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapse Business Consulting // Proposta Comercial Neotech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deck: #0A0E14;
+    --bg-panel: #101620;
+    --bg-elevated: #141C28;
+    --ink-primary: #F1F5F9;
+    --ink-secondary: #94A3B8;
+    --ink-muted: #64748B;
+    --cyan: #38BDF8;
+    --cyan-dim: rgba(56, 189, 248, 0.12);
+    --teal: #2DD4BF;
+    --teal-dim: rgba(45, 212, 191, 0.12);
+    --amber: #FBBF24;
+    --amber-dim: rgba(251, 191, 36, 0.12);
+    --line: rgba(148, 163, 184, 0.16);
+    --line-strong: rgba(148, 163, 184, 0.32);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-deck);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .deck-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 1.5rem 2.75rem 2rem;
+  }
+
+  /* Top Brand Bar + 4-Step Sequence Rail */
+  .deck-top {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+    margin-bottom: 2.15rem;
+  }
+
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand-id {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .client-id {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .sequence-rail {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .seq-step {
+    background: transparent;
+    border: none;
+    border-top: 2px solid var(--line);
+    padding: 0.55rem 0.25rem 0.25rem 0;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .seq-step:hover {
+    border-top-color: var(--ink-secondary);
+  }
+
+  .seq-step.done {
+    border-top-color: rgba(56, 189, 248, 0.45);
+  }
+
+  .seq-step.active {
+    border-top-color: var(--cyan);
+  }
+
+  .seq-num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+
+  .seq-step.active .seq-num {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .seq-label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .seq-step.active .seq-label {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  /* Slide Body */
+  .slide {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeSlide 0.22s ease;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .slide-title {
+    font-size: clamp(1.75rem, 3.3vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    max-width: 1080px;
+    margin-bottom: 0.85rem;
+  }
+
+  .slide-title .hl {
+    color: var(--cyan);
+  }
+
+  .slide-subtitle {
+    font-size: 1.02rem;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+    max-width: 940px;
+    margin-bottom: 2.25rem;
+    font-weight: 400;
+  }
+
+  /* =========================================================
+     ETAPA 01: 4 PAIRED COLUMNS (O QUE OUVIMOS -> ALAVANCA SUGERIDA)
+     ========================================================= */
+  .paired-matrix {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+
+  .pair-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--line);
+    padding-right: 1.5rem;
+  }
+
+  .pair-col:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .pair-heard {
+    padding-bottom: 1.15rem;
+  }
+
+  .col-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .col-kicker.teal { color: var(--teal); }
+  .col-kicker.amber { color: var(--amber); }
+
+  .pair-heard h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.55rem;
+    line-height: 1.3;
+  }
+
+  .pair-heard p {
+    font-size: 0.89rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .lever-drawer-btn {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .lever-drawer-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  .lever-drawer {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.85rem 0.95rem;
+    background: var(--bg-panel);
+    border-left: 2px solid var(--teal);
+  }
+
+  .lever-drawer.open {
+    display: block;
+    animation: fadeSlide 0.18s ease;
+  }
+
+  .lever-label {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .lever-drawer p {
+    font-size: 0.86rem;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+
+  /* Three Pillars Architecture */
+  .pillars-architecture {
+    display: grid;
+    grid-template-columns: 1.18fr 0.91fr 0.91fr;
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+
+  .pillar-stage {
+    position: relative;
+    background: linear-gradient(180deg, rgba(20, 28, 40, 0.92) 0%, rgba(16, 22, 32, 0.65) 100%);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--cyan);
+    padding: 1.75rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pillar-stage.active-scope {
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(16, 22, 32, 0.95) 100%);
+    border-color: rgba(56, 189, 248, 0.35);
+    border-top-width: 4px;
+  }
+
+  .pillar-stage.stage-2 {
+    border-top-color: var(--teal);
+  }
+
+  .pillar-stage.stage-3 {
+    border-top-color: var(--amber);
+  }
+
+  .pillar-watermark {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 3.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.045);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pillar-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.6rem;
+    display: inline-block;
+    margin-bottom: 0.95rem;
+  }
+
+  .active-scope .pillar-badge {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+  }
+
+  .stage-2 .pillar-badge {
+    background: var(--teal-dim);
+    color: var(--teal);
+  }
+
+  .stage-3 .pillar-badge {
+    background: var(--amber-dim);
+    color: var(--amber);
+  }
+
+  .pillar-stage h3 {
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-primary);
+    margin-bottom: 0.65rem;
+    padding-right: 2.5rem;
+  }
+
+  .pillar-lead {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    margin-bottom: 1.15rem;
+  }
+
+  .pillar-items {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pillar-items li {
+    font-size: 0.88rem;
+    color: var(--ink-primary);
+    padding: 0.48rem 0 0.48rem 1.05rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .pillar-items li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .stage-2 .pillar-items li::before { color: var(--teal); }
+  .stage-3 .pillar-items li::before { color: var(--amber); }
+
+  .pillar-dependency {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.85rem;
+    display: block;
+  }
+
+  .drill-toggle {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .drill-toggle:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  .drill-drawer {
+    display: none;
+    margin-top: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    background: var(--bg-deck);
+    border-left: 2px solid var(--cyan);
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .drill-drawer.open {
+    display: block;
+  }
+
+  .drill-drawer p {
+    margin-bottom: 0.45rem;
+  }
+
+  .drill-drawer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Etapa 03: Fase 1 + Painéis Executivos */
+  .phase1-hero-split {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .deck-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .deck-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .deck-table td {
+    padding: 0.78rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .deck-table td strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .poc-box {
+    background: linear-gradient(160deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 22, 32, 0.98) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-top: 4px solid var(--cyan);
+    padding: 1.85rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .poc-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    padding: 0.3rem 0.65rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .poc-box h3 {
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .poc-box p {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .poc-bullets {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .poc-bullets li {
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    padding: 0.38rem 0 0.38rem 1rem;
+    position: relative;
+  }
+
+  .poc-bullets li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .launch-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--cyan);
+    color: #061019;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .launch-link:hover {
+    background: #7DD3FC;
+    transform: translateY(-1px);
+  }
+
+  .portal-url {
+    display: block;
+    margin-top: 0.75rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
+  .support-rule {
+    margin-top: 1.35rem;
+    padding: 1rem 1.35rem;
+    background: var(--bg-panel);
+    border-left: 3px solid var(--teal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .support-rule p {
+    font-size: 0.89rem;
+    color: var(--ink-secondary);
+    max-width: 880px;
+  }
+
+  .support-rule strong {
+    color: var(--ink-primary);
+  }
+
+  /* Etapa 04: Monthly Investment Focus */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.4fr;
+    gap: 3rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.75rem;
+  }
+
+  .price-block {
+    border-left: 3px solid var(--cyan);
+    padding-left: 1.65rem;
+  }
+
+  .monthly-hero {
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .monthly-entry {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .monthly-installment {
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--cyan);
+    line-height: 1.1;
+    display: block;
+  }
+
+  .monthly-installment small {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    letter-spacing: 0;
+  }
+
+  .total-discreet {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+    display: block;
+  }
+
+  .price-terms {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin-top: 1.15rem;
+  }
+
+  .price-terms strong {
+    color: var(--ink-primary);
+  }
+
+  .team-strip {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .team-item small {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .team-item strong {
+    font-size: 0.94rem;
+    color: var(--ink-primary);
+    display: block;
+  }
+
+  .team-item span {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  /* Bottom Navigation */
+  .deck-footer {
+    margin-top: 2.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .progress-indicator {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .arrow-controls {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .ctrl-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.1rem;
+    cursor: pointer;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--cyan);
+  }
+
+  .ctrl-btn.next {
+    background: var(--cyan);
+    color: #061019;
+    border-color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .ctrl-btn.next:hover {
+    background: #7DD3FC;
+  }
+
+  /* =========================================================
+     RESPONSIVE BREAKPOINTS (TABLET & MOBILE HARDENING)
+     ========================================================= */
+  @media (max-width: 1024px) {
+    .paired-matrix {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .pair-col:nth-child(2n) {
+      border-right: none;
+      padding-right: 0;
+    }
+    .pillars-architecture {
+      grid-template-columns: 1fr;
+    }
+    .phase1-hero-split {
+      grid-template-columns: 1fr;
+    }
+    .poc-box {
+      order: -1;
+    }
+    .invest-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .deck-shell {
+      padding: 1.15rem 1.15rem 1.75rem;
+    }
+
+    .sequence-rail {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .paired-matrix,
+    .team-strip {
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    .pair-col {
+      border-right: none;
+      padding-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.25rem;
+    }
+
+    .pair-col:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pillar-watermark {
+      font-size: 2.35rem;
+      top: 0.85rem;
+      right: 0.9rem;
+    }
+
+    .monthly-installment {
+      font-size: 2.15rem;
+    }
+
+    /* Mobile Stacked Table Layout */
+    .deck-table thead {
+      display: none;
+    }
+
+    .deck-table,
+    .deck-table tbody,
+    .deck-table tr,
+    .deck-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .deck-table tr {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .deck-table td {
+      border-bottom: none;
+      padding: 0.2rem 0;
+    }
+
+    .deck-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 0.15rem;
+    }
+
+    .deck-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.85rem;
+    }
+
+    .arrow-controls {
+      width: 100%;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem 0.75rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck-shell">
+
+  <header class="deck-top">
+    <div class="brand-row">
+      <span class="brand-id">SYNAPSE BUSINESS CONSULTING</span>
+      <span class="client-id">NEOTECH // PROPOSTA COMERCIAL</span>
+    </div>
+    <nav class="sequence-rail" aria-label="Sequência da Apresentação">
+      <button class="seq-step active" data-step="0" onclick="goSlide(0)">
+        <span class="seq-num">ETAPA 01</span>
+        <span class="seq-label">Alavancas Sugeridas</span>
+      </button>
+      <button class="seq-step" data-step="1" onclick="goSlide(1)">
+        <span class="seq-num">ETAPA 02</span>
+        <span class="seq-label">Os 3 Pilares</span>
+      </button>
+      <button class="seq-step" data-step="2" onclick="goSlide(2)">
+        <span class="seq-num">ETAPA 03</span>
+        <span class="seq-label">Fase 1 e Painéis</span>
+      </button>
+      <button class="seq-step" data-step="3" onclick="goSlide(3)">
+        <span class="seq-num">ETAPA 04</span>
+        <span class="seq-label">Investimento</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       ETAPA 01: O QUE OUVIMOS -> ALAVANCAS SUGERIDAS (4 PARES)
+       ========================================================= -->
+  <section class="slide active" data-slide="0">
+    <div>
+      <span class="slide-kicker">01 // ALINHAMENTO INICIAL E ALAVANCAS SUGERIDAS</span>
+      <h1 class="slide-title">
+        O que ouvimos de vocês: <span class="hl">validar os pontos críticos</span> e alinhar prioridades.
+      </h1>
+      <p class="slide-subtitle">
+        Partimos do que vocês relataram no dia a dia da operação para sugerir onde atuar primeiro, validando cada prioridade em conjunto.
+      </p>
+
+      <div class="paired-matrix">
+        <!-- PAR 1 -->
+        <article class="pair-col">
+          <div class="pair-heard">
+            <span class="col-kicker">01 // GARANTIAS E LICITAÇÕES</span>
+            <h3>Dobro de visitas do que foi orçado</h3>
+            <p>Em contratos de garantia de até 3 anos, calcularam 2 viagens por ano e realizam em média 4, sem acompanhamento por contrato.</p>
+          </div>
+          <div>
+            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-1')">
+              <span>Alavanca sugerida · Margem</span>
+              <span>+</span>
+            </button>
+            <div id="lv-1" class="lever-drawer">
+              <span class="lever-label">↳ Alavanca sugerida · Margem</span>
+              <p>Rastrear motivo e custo de retorno por chamado e equipamento para agir na causa raiz e calibrar novas propostas.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAR 2 -->
+        <article class="pair-col">
+          <div class="pair-heard">
+            <span class="col-kicker">02 // ESTEIRA DE FATURAMENTO</span>
+            <h3>Até um mês para emitir a nota fiscal</h3>
+            <p>OS concluídas aguardam cerca de 10 dias de estabilização da máquina ou fechamento de RDV e acabam retidas por esquecimento ou janela fechada.</p>
+          </div>
+          <div>
+            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-2')">
+              <span>Alavanca sugerida · Caixa</span>
+              <span>+</span>
+            </button>
+            <div id="lv-2" class="lever-drawer">
+              <span class="lever-label">↳ Alavanca sugerida · Caixa</span>
+              <p>Alerta automático no 10º dia após a conclusão técnica para acelerar a emissão da nota sem precisar vender um real a mais.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAR 3 -->
+        <article class="pair-col">
+          <div class="pair-heard">
+            <span class="col-kicker">03 // CAMPO E DESLOCAMENTO</span>
+            <h3>Custo real invisível dentro do chamado</h3>
+            <p>Hora do técnico parado na estrada, hotel, pedágio e despesas do VExpenses hoje ficam separados do valor cobrado no Eloca.</p>
+          </div>
+          <div>
+            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-3')">
+              <span>Alavanca sugerida · Custo Real</span>
+              <span>+</span>
+            </button>
+            <div id="lv-3" class="lever-drawer">
+              <span class="lever-label">↳ Alavanca sugerida · Custo Real</span>
+              <p>Cruzar as bases pelo número do chamado (RST) e colocar o custo total ao lado do valor faturado em cada OS.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAR 4 -->
+        <article class="pair-col">
+          <div class="pair-heard">
+            <span class="col-kicker">04 // VISIBILIDADE E ROTINA</span>
+            <h3>Número chega dois ou três dias depois</h3>
+            <p>A diretoria decide sem painel diário na mão e o acompanhamento de prazos e conferência depende de controle manual.</p>
+          </div>
+          <div>
+            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-4')">
+              <span>Alavanca sugerida · Escala</span>
+              <span>+</span>
+            </button>
+            <div id="lv-4" class="lever-drawer">
+              <span class="lever-label">↳ Alavanca sugerida · Escala</span>
+              <p>Painel web e celular atualizado em rotina semanal desenhada junto com Bianca e Lucas sobre as exportações atuais.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="deck-footer">
+      <span class="progress-indicator">Etapa 01 de 04 · Diagnóstico e Alavancas Sugeridas</span>
+      <div class="arrow-controls">
+        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 02. Os 3 Pilares →</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       ETAPA 02: OS 3 PILARES
+       ========================================================= -->
+  <section class="slide" data-slide="1">
+    <div>
+      <span class="slide-kicker">02 // ESTRUTURA DE EVOLUÇÃO EM TRÊS PILARES</span>
+      <h1 class="slide-title">
+        Uma estrutura em <span class="hl">três pilares</span> para evoluir sem perder foco operacional.
+      </h1>
+      <p class="slide-subtitle">
+        Vocês trouxeram frentes que vão do custo de deslocamento até reforma tributária, estoque e valuation de 5 anos. Nossa sugestão é sequenciar esse caminho em três pilares interdependentes, validando cada etapa junto com vocês.
+      </p>
+
+      <div class="pillars-architecture">
+        <article class="pillar-stage active-scope">
+          <span class="pillar-watermark">01</span>
+          <div>
+            <span class="pillar-badge">Pilar 1 · Escopo Imediato (12 Semanas)</span>
+            <h3>Operação e Custos Reais</h3>
+            <p class="pillar-lead">
+              Medir a operação atual com os dados do Eloca e VExpenses, começando por 3 a 4 casos reais escolhidos juntos.
+            </p>
+            <ul class="pillar-items">
+              <li>Avaliação escrita do Eloca e VExpenses (aproveitar ou migrar com critério)</li>
+              <li>Custo da hora técnica em campo versus parado na estrada</li>
+              <li>Custo consolidado por chamado (hora, hotel, pedágio e VExpenses)</li>
+              <li>Tempos da operação, retorno de visita e alerta da janela de 10 dias</li>
+              <li>Custo ao lado do valor faturado + painel web e celular</li>
+              <li>Rotina semanal com Bianca e Lucas, insights do back office e playbooks</li>
+            </ul>
+          </div>
+          <div>
+            <span class="pillar-dependency">Base obrigatória para liberar os Pilares 2 e 3</span>
+            <button class="drill-toggle" onclick="toggleDrawer('dr-p1')">
+              <span>Detalhar critérios do Pilar 1</span>
+              <span>+</span>
+            </button>
+            <div id="dr-p1" class="drill-drawer">
+              <p><strong>Piloto controlado:</strong> Iniciamos por 3 a 4 casos reais (clientes, contratos ou chamados) definidos com Igor e Flávio antes de escalar para toda a carteira.</p>
+              <p><strong>Back office objetivo:</strong> Levantamos oportunidades de fluxo administrativo reveladas pelos números, sem auditar pessoas individualmente.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-stage stage-2">
+          <span class="pillar-watermark">02</span>
+          <div>
+            <span class="pillar-badge">Pilar 2 · Próxima Demanda</span>
+            <h3>Reforma Tributária e Estoque</h3>
+            <p class="pillar-lead">
+              Blindar a operação mista (venda e manutenção) para 2027 e dar visibilidade ao capital empatado.
+            </p>
+            <ul class="pillar-items">
+              <li>Simulação financeira de IBS e CBS em 2027 na venda e na manutenção</li>
+              <li>Mapeamento de fornecedores por regime tributário para créditos</li>
+              <li>Minuta de cláusula de revisão tributária para contratos de manutenção</li>
+              <li>Custo de carregamento e oportunidade do estoque parado</li>
+            </ul>
+          </div>
+          <div>
+            <span class="pillar-dependency">Escopado após validação do Pilar 1</span>
+            <button class="drill-toggle" onclick="toggleDrawer('dr-p2')">
+              <span>Por que sequenciar no Pilar 2</span>
+              <span>+</span>
+            </button>
+            <div id="dr-p2" class="drill-drawer" style="border-left-color: var(--teal);">
+              <p><strong>Tributário com contabilidade:</strong> Cláusula contratual e projeção IBS/CBS construídas junto com a contabilidade após consolidar a base operacional.</p>
+              <p><strong>Estoque sem travar o início:</strong> Exige inventário atualizado; deixá-lo no Pilar 2 garante velocidade nos indicadores de campo.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-stage stage-3">
+          <span class="pillar-watermark">03</span>
+          <div>
+            <span class="pillar-badge">Pilar 3 · Etapa Avançada</span>
+            <h3>Precificação, DRE e Valuation</h3>
+            <p class="pillar-lead">
+              Transformar os custos reais medidos no Pilar 1 em regra comercial, lucro por cliente e governança.
+            </p>
+            <ul class="pillar-items">
+              <li>Precificação baseada em custos reais e prazo (à vista a 60 dias)</li>
+              <li>Regras de reajuste contratual fundamentadas em custo efetivo</li>
+              <li>DRE gerencial com resultado líquido por contrato e cliente</li>
+              <li>Cálculo de LTV e histórico de 5 anos para auditoria e valuation</li>
+            </ul>
+          </div>
+          <div>
+            <span class="pillar-dependency">Depende dos custos reais apurados no Pilar 1</span>
+            <button class="drill-toggle" onclick="toggleDrawer('dr-p3')">
+              <span>Por que precificação entra no Pilar 3</span>
+              <span>+</span>
+            </button>
+            <div id="dr-p3" class="drill-drawer" style="border-left-color: var(--amber);">
+              <p><strong>Custo antes do preço:</strong> Para calibrar tabela de prazos (60d) ou contratos de garantia, precisamos primeiro das horas reais e despesas medidos no Pilar 1.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="deck-footer">
+      <span class="progress-indicator">Etapa 02 de 04 · Arquitetura em 3 Pilares</span>
+      <div class="arrow-controls">
+        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
+        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 03. Fase 1 e Painéis →</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       ETAPA 03: ESCOPO FASE 1 + PAINÉIS EXECUTIVOS
+       ========================================================= -->
+  <section class="slide" data-slide="2">
+    <div>
+      <span class="slide-kicker">03 // FASE 1 (12 SEMANAS) · ESCOPO E PAINÉIS</span>
+      <h1 class="slide-title">
+        Fase 1: indicadores operacionais e de custo em <span class="hl">doze semanas</span>.
+      </h1>
+
+      <div class="phase1-hero-split">
+        <!-- ESQUERDA: AS 9 ENTREGAS E CRONOGRAMA ENXUTO -->
+        <div>
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 18%;">Etapa</th>
+                <th style="width: 36%;">Entregáveis (9 Itens)</th>
+                <th style="width: 46%;">Resultado Prático</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Semana 1</strong></td>
+                <td><strong>1. Avaliação Eloca e VExpenses</strong></td>
+                <td>Inventário de exportações, teste pela chave RST e parecer escrito entre aproveitar ou migrar.</td>
+              </tr>
+              <tr>
+                <td><strong>Semanas 2 a 5</strong></td>
+                <td><strong>2. Hora Técnica e Estrada</strong><br><strong>3. Custo por Chamado e Viagem</strong></td>
+                <td>Custo-base por hora e consolidação de deslocamento, hotel, pedágio e VExpenses por OS.</td>
+              </tr>
+              <tr>
+                <td><strong>Semanas 6 a 9</strong></td>
+                <td><strong>4. Tempos da Operação</strong><br><strong>5. Alerta Faturamento (10d)</strong><br><strong>6. Custo x Valor Faturado</strong><br><strong>7. Painel Web e Celular</strong></td>
+                <td>Retorno de visita, OS sem nota após 10 dias, semáforo de margem e painel responsivo validado.</td>
+              </tr>
+              <tr>
+                <td><strong>Semanas 10 a 12</strong></td>
+                <td><strong>8. Insights do Back Office</strong><br><strong>9. Playbooks + Rotina Semanal</strong></td>
+                <td>Oportunidades administrativas e rotina implantada com Bianca e Lucas sem digitação dupla.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="support-rule">
+            <p>
+              <strong>Sustentação incluída:</strong> Após a Semana 12, garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de diretoria + suporte ao escopo entregue). <strong>Novos projetos e funcionalidades serão discutidos como novas demandas.</strong>
+            </p>
+            <button class="drill-toggle" style="width: auto;" onclick="toggleDrawer('dr-cond')">
+              <span>Premissas e condições +</span>
+            </button>
+          </div>
+
+          <div id="dr-cond" class="drill-drawer">
+            <p><strong>Casos piloto e RST:</strong> Início com 3 a 4 casos reais escolhidos com Igor e Flávio, envio das exportações em até 3 dias úteis após o aceite e chave RST preenchida nos chamados e RDVs do piloto.</p>
+            <p><strong>Terceiros e ajustes:</strong> Eventual cobrança da Eloca ou VExpenses por relatório ou integração é da Neotech e consultada antes. Troca de indicadores equivalentes na mesma etapa sem custo adicional.</p>
+          </div>
+        </div>
+
+        <!-- DIREITA: PROVA DE CONCEITO EXECUTIVA -->
+        <aside class="poc-box">
+          <div>
+            <span class="poc-tag">Prova de Conceito · Web e Mobile</span>
+            <h3>Painéis Executivos da Fase 1</h3>
+            <p>
+              Ambiente interativo demonstrando a consolidação das exportações do Eloca e do VExpenses pela chave RST no computador e no celular.
+            </p>
+            <ul class="poc-bullets">
+              <li>Eficiência técnica, deslocamento e garantias</li>
+              <li>Esteira de faturamento retido (janela de 10 dias)</li>
+              <li>Custo real ao lado do valor faturado por OS</li>
+              <li>Dados ilustrativos para calibração nos casos reais</li>
+            </ul>
+          </div>
+          <div>
+            <a href="https://mflabs-ai.github.io/neotech/" target="_blank" rel="noopener noreferrer" class="launch-link">
+              <span>Acessar Painéis Interativos</span>
+              <span>↗</span>
+            </a>
+            <span class="portal-url">https://mflabs-ai.github.io/neotech/</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="deck-footer">
+      <span class="progress-indicator">Etapa 03 de 04 · Escopo Fase 1 e Demonstração</span>
+      <div class="arrow-controls">
+        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
+        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 04. Investimento →</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       ETAPA 04: INVESTIMENTO E EQUIPE DEDICADA
+       ========================================================= -->
+  <section class="slide" data-slide="3">
+    <div>
+      <span class="slide-kicker">04 // INVESTIMENTO, CONDIÇÕES E EQUIPE</span>
+      <h1 class="slide-title">
+        Investimento, <span class="hl">cronograma financeiro</span> e equipe dedicada.
+      </h1>
+
+      <div class="invest-grid">
+        <div class="price-block">
+          <span class="col-kicker">FASE 1 · 12 SEMANAS + 3 MESES SUSTENTAÇÃO</span>
+          <div class="monthly-hero">
+            <span class="monthly-entry">Entrada de R$ 4.500,00 no aceite</span>
+            <span class="monthly-installment">+ 3x de R$ 7.500,00 <small>/ mês</small></span>
+            <span class="total-discreet">Valor global do pacote de 12 semanas + 3 meses de sustentação: R$ 27.000,00</span>
+          </div>
+          <p class="price-terms">
+            Inclui <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> após a entrega final (1 reunião mensal de diretoria e suporte à rotina implantada). <strong>Novos projetos e funcionalidades serão discutidos como novas demandas.</strong>
+          </p>
+        </div>
+
+        <div>
+          <table class="deck-table" style="margin-top: 0;">
+            <thead>
+              <tr>
+                <th>Parcela</th>
+                <th>Vencimento</th>
+                <th>Valor Mensal</th>
+                <th>Critério de Entrega</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sinal</strong></td>
+                <td>No aceite</td>
+                <td><strong>R$ 4.500,00</strong></td>
+                <td>Proposta aceita e escolha conjunta dos 3 ou 4 casos piloto.</td>
+              </tr>
+              <tr>
+                <td><strong>Mês 1</strong></td>
+                <td>30 dias</td>
+                <td><strong>R$ 7.500,00</strong></td>
+                <td>Avaliação escrita do Eloca/VExpenses entregue + custo hora técnica e deslocamento calibrados.</td>
+              </tr>
+              <tr>
+                <td><strong>Mês 2</strong></td>
+                <td>60 dias</td>
+                <td><strong>R$ 7.500,00</strong></td>
+                <td>Painel web/celular, tempos da operação, alerta de faturamento (10d) e semáforo validados.</td>
+              </tr>
+              <tr>
+                <td><strong>Mês 3</strong></td>
+                <td>90 dias (Sem. 12)</td>
+                <td><strong>R$ 7.500,00</strong></td>
+                <td>Playbooks curtos, rotina com Bianca e Lucas rodando, insights do back office e relatório final.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="team-strip">
+        <div class="team-item">
+          <small>Liderança e Modelagem</small>
+          <strong>Frederico Faccioli</strong>
+          <span>Margens, governança de prazos e matemática financeira</span>
+        </div>
+        <div class="team-item">
+          <small>Arquitetura e Dados</small>
+          <strong>Alexandre Moreno</strong>
+          <span>Diagnóstico de ERP, chave RST e inteligência operacional</span>
+        </div>
+        <div class="team-item">
+          <small>Conselho Metodológico</small>
+          <strong>Prof. André Saab (FGV)</strong>
+          <span>Governança analítica e lógica de indicadores</span>
+        </div>
+        <div class="team-item">
+          <small>Conselho de Custeio</small>
+          <strong>José Canedo Jr.</strong>
+          <span>Custeio operacional, centros de custos e controladoria</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="deck-footer">
+      <span class="progress-indicator">Etapa 04 de 04 · Fechamento</span>
+      <div class="arrow-controls">
+        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
+        <button class="ctrl-btn next" onclick="goSlide(0)">Voltar ao Início ↺</button>
+      </div>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const seqSteps = document.querySelectorAll('.seq-step');
+
+  function goSlide(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    currentSlide = idx;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    seqSteps.forEach((st, i) => {
+      st.classList.toggle('active', i === idx);
+      st.classList.toggle('done', i < idx);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextSlide() {
+    goSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    goSlide(currentSlide - 1);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  function toggleDrawer(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
