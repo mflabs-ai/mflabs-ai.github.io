@@ -189,118 +189,61 @@
     font-size: 1.02rem;
     color: var(--ink-secondary);
     line-height: 1.58;
-    max-width: 940px;
-    margin-bottom: 2.25rem;
+    max-width: 960px;
+    margin-bottom: 2rem;
     font-weight: 400;
   }
 
   /* =========================================================
-     ETAPA 01: 4 PAIRED COLUMNS (O QUE OUVIMOS -> ALAVANCA SUGERIDA)
+     ETAPA 01: 8 PONTOS CRÍTICOS IDENTIFICADOS (GRID 4x2 LIMPO)
      ========================================================= */
-  .paired-matrix {
+  .pains-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.75rem;
+    gap: 1.4rem 1.5rem;
     border-top: 1px solid var(--line);
     padding-top: 1.5rem;
   }
 
-  .pair-col {
+  .pain-item {
+    border-left: 2px solid var(--line-strong);
+    padding-left: 1.15rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-right: 1px solid var(--line);
-    padding-right: 1.5rem;
+    transition: border-color 0.2s ease;
   }
 
-  .pair-col:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .pair-heard {
-    padding-bottom: 1.15rem;
+  .pain-item:hover {
+    border-left-color: var(--cyan);
   }
 
   .col-kicker {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--cyan);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
     display: block;
   }
 
   .col-kicker.teal { color: var(--teal); }
   .col-kicker.amber { color: var(--amber); }
 
-  .pair-heard h3 {
-    font-size: 1.12rem;
+  .pain-item h3 {
+    font-size: 1.08rem;
     font-weight: 600;
     color: var(--ink-primary);
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.45rem;
     line-height: 1.3;
   }
 
-  .pair-heard p {
-    font-size: 0.89rem;
+  .pain-item p {
+    font-size: 0.88rem;
     color: var(--ink-secondary);
     line-height: 1.55;
-  }
-
-  .lever-drawer-btn {
-    background: transparent;
-    border: 1px solid var(--line-strong);
-    color: var(--teal);
-    font-family: var(--font-mono);
-    font-size: 0.69rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.55rem 0.75rem;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .lever-drawer-btn:hover {
-    border-color: var(--teal);
-    background: var(--teal-dim);
-  }
-
-  .lever-drawer {
-    display: none;
-    margin-top: 0.75rem;
-    padding: 0.85rem 0.95rem;
-    background: var(--bg-panel);
-    border-left: 2px solid var(--teal);
-  }
-
-  .lever-drawer.open {
-    display: block;
-    animation: fadeSlide 0.18s ease;
-  }
-
-  .lever-label {
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--teal);
-    display: block;
-    margin-bottom: 0.35rem;
-  }
-
-  .lever-drawer p {
-    font-size: 0.86rem;
-    color: var(--ink-primary);
-    line-height: 1.5;
   }
 
   /* Three Pillars Architecture */
@@ -399,24 +342,80 @@
   }
 
   .pillar-items li {
-    font-size: 0.88rem;
-    color: var(--ink-primary);
-    padding: 0.48rem 0 0.48rem 1.05rem;
     border-bottom: 1px solid var(--line);
-    position: relative;
-    line-height: 1.45;
   }
 
-  .pillar-items li::before {
+  .pain-drill-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    text-align: left;
+    padding: 0.55rem 0 0.55rem 1.05rem;
+    position: relative;
+    line-height: 1.42;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem;
+    transition: color 0.15s ease;
+  }
+
+  .pain-drill-btn::before {
     content: "›";
     position: absolute;
     left: 0;
+    top: 0.52rem;
     font-weight: 700;
     color: var(--cyan);
   }
 
-  .stage-2 .pillar-items li::before { color: var(--teal); }
-  .stage-3 .pillar-items li::before { color: var(--amber); }
+  .stage-2 .pain-drill-btn::before { color: var(--teal); }
+  .stage-3 .pain-drill-btn::before { color: var(--amber); }
+
+  .pain-drill-btn:hover {
+    color: var(--cyan);
+  }
+
+  .stage-2 .pain-drill-btn:hover { color: var(--teal); }
+  .stage-3 .pain-drill-btn:hover { color: var(--amber); }
+
+  .pain-drill-icon {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .pain-drill-btn[aria-expanded="true"] .pain-drill-icon {
+    color: var(--cyan);
+  }
+
+  .stage-2 .pain-drill-btn[aria-expanded="true"] .pain-drill-icon { color: var(--teal); }
+  .stage-3 .pain-drill-btn[aria-expanded="true"] .pain-drill-icon { color: var(--amber); }
+
+  .pain-drill-body {
+    display: none;
+    padding: 0.45rem 0.65rem 0.7rem 1.05rem;
+    font-size: 0.81rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+    background: rgba(10, 14, 20, 0.45);
+    margin-bottom: 0.45rem;
+    border-left: 2px solid var(--cyan);
+  }
+
+  .stage-2 .pain-drill-body { border-left-color: var(--teal); }
+  .stage-3 .pain-drill-body { border-left-color: var(--amber); }
+
+  .pain-drill-body.open {
+    display: block;
+  }
 
   .pillar-dependency {
     font-family: var(--font-mono);
@@ -775,13 +774,9 @@
      RESPONSIVE BREAKPOINTS (TABLET & MOBILE HARDENING)
      ========================================================= */
   @media (max-width: 1024px) {
-    .paired-matrix {
+    .pains-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-    .pair-col:nth-child(2n) {
-      border-right: none;
-      padding-right: 0;
+      gap: 1.5rem;
     }
     .pillars-architecture {
       grid-template-columns: 1fr;
@@ -808,22 +803,10 @@
       gap: 0.5rem;
     }
 
-    .paired-matrix,
+    .pains-grid,
     .team-strip {
       grid-template-columns: 1fr;
-      gap: 1.35rem;
-    }
-
-    .pair-col {
-      border-right: none;
-      padding-right: 0;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 1.25rem;
-    }
-
-    .pair-col:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+      gap: 1.25rem;
     }
 
     .pillar-watermark {
@@ -898,7 +881,7 @@
     <nav class="sequence-rail" aria-label="Sequência da Apresentação">
       <button class="seq-step active" data-step="0" onclick="goSlide(0)">
         <span class="seq-num">ETAPA 01</span>
-        <span class="seq-label">Alavancas Sugeridas</span>
+        <span class="seq-label">Riscos e Dores</span>
       </button>
       <button class="seq-step" data-step="1" onclick="goSlide(1)">
         <span class="seq-num">ETAPA 02</span>
@@ -916,99 +899,95 @@
   </header>
 
   <!-- =========================================================
-       ETAPA 01: O QUE OUVIMOS -> ALAVANCAS SUGERIDAS (4 PARES)
+       ETAPA 01: ONDE HOJE EXISTEM RISCOS DE MARGEM, CAIXA E PREVISIBILIDADE
        ========================================================= -->
   <section class="slide active" data-slide="0">
     <div>
-      <span class="slide-kicker">01 // ALINHAMENTO INICIAL E ALAVANCAS SUGERIDAS</span>
+      <span class="slide-kicker">01 // DIAGNÓSTICO CONSOLIDADO</span>
       <h1 class="slide-title">
-        O que ouvimos de vocês: <span class="hl">validar os pontos críticos</span> e alinhar prioridades.
+        Onde hoje existem riscos de <span class="hl">margem, caixa e previsibilidade</span>.
       </h1>
       <p class="slide-subtitle">
-        Partimos do que vocês relataram no dia a dia da operação para sugerir onde atuar primeiro, validando cada prioridade em conjunto.
+        Síntese das frentes levantadas nas conversas e nos documentos enviados pela Neotech.
       </p>
 
-      <div class="paired-matrix">
-        <!-- PAR 1 -->
-        <article class="pair-col">
-          <div class="pair-heard">
+      <div class="pains-grid">
+        <!-- DOR 1 (PILAR 1 - AZUL) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
+          <div>
             <span class="col-kicker">01 // GARANTIAS E LICITAÇÕES</span>
-            <h3>Dobro de visitas do que foi orçado</h3>
-            <p>Em contratos de garantia de até 3 anos, calcularam 2 viagens por ano e realizam em média 4, sem acompanhamento por contrato.</p>
-          </div>
-          <div>
-            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-1')">
-              <span>Alavanca sugerida · Margem</span>
-              <span>+</span>
-            </button>
-            <div id="lv-1" class="lever-drawer">
-              <span class="lever-label">↳ Alavanca sugerida · Margem</span>
-              <p>Rastrear motivo e custo de retorno por chamado e equipamento para agir na causa raiz e calibrar novas propostas.</p>
-            </div>
+            <h3>Número de visitas diferente do orçado</h3>
+            <p>Em contratos com garantia estendida ou prazos longos, a estimativa de viagens não é confrontada com o realizado, sem acompanhamento do custo detalhado por contrato.</p>
           </div>
         </article>
 
-        <!-- PAR 2 -->
-        <article class="pair-col">
-          <div class="pair-heard">
-            <span class="col-kicker">02 // ESTEIRA DE FATURAMENTO</span>
-            <h3>Até um mês para emitir a nota fiscal</h3>
-            <p>OS concluídas aguardam cerca de 10 dias de estabilização da máquina ou fechamento de RDV e acabam retidas por esquecimento ou janela fechada.</p>
-          </div>
+        <!-- DOR 2 (PILAR 1 - AZUL) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
-            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-2')">
-              <span>Alavanca sugerida · Caixa</span>
-              <span>+</span>
-            </button>
-            <div id="lv-2" class="lever-drawer">
-              <span class="lever-label">↳ Alavanca sugerida · Caixa</span>
-              <p>Alerta automático no 10º dia após a conclusão técnica para acelerar a emissão da nota sem precisar vender um real a mais.</p>
-            </div>
+            <span class="col-kicker">02 // CAMPO E DESLOCAMENTO</span>
+            <h3>Tempo ocioso em deslocamento e custo realizado de viagem</h3>
+            <p>Horas do técnico dirigindo em viagens longas não entram no custo do chamado, e os gastos reais lançados no VExpenses não são cruzados automaticamente com o que foi faturado no Eloca.</p>
           </div>
         </article>
 
-        <!-- PAR 3 -->
-        <article class="pair-col">
-          <div class="pair-heard">
-            <span class="col-kicker">03 // CAMPO E DESLOCAMENTO</span>
-            <h3>Custo real invisível dentro do chamado</h3>
-            <p>Hora do técnico parado na estrada, hotel, pedágio e despesas do VExpenses hoje ficam separados do valor cobrado no Eloca.</p>
-          </div>
+        <!-- DOR 3 (PILAR 1 - AZUL) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
-            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-3')">
-              <span>Alavanca sugerida · Custo Real</span>
-              <span>+</span>
-            </button>
-            <div id="lv-3" class="lever-drawer">
-              <span class="lever-label">↳ Alavanca sugerida · Custo Real</span>
-              <p>Cruzar as bases pelo número do chamado (RST) e colocar o custo total ao lado do valor faturado em cada OS.</p>
-            </div>
+            <span class="col-kicker">03 // ESTEIRA DE FATURAMENTO</span>
+            <h3>Tempo de emissão de nota fiscal maior que o necessário</h3>
+            <p>Preventivas aprovadas e corretivas que já cumpriram a janela técnica de ~10 dias de estabilização chegam a levar até um mês para serem faturadas por falta de alerta de prazo.</p>
           </div>
         </article>
 
-        <!-- PAR 4 -->
-        <article class="pair-col">
-          <div class="pair-heard">
-            <span class="col-kicker">04 // VISIBILIDADE E ROTINA</span>
-            <h3>Número chega dois ou três dias depois</h3>
-            <p>A diretoria decide sem painel diário na mão e o acompanhamento de prazos e conferência depende de controle manual.</p>
-          </div>
+        <!-- DOR 4 (PILAR 1 - AZUL) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
-            <button class="lever-drawer-btn" onclick="toggleDrawer('lv-4')">
-              <span>Alavanca sugerida · Escala</span>
-              <span>+</span>
-            </button>
-            <div id="lv-4" class="lever-drawer">
-              <span class="lever-label">↳ Alavanca sugerida · Escala</span>
-              <p>Painel web e celular atualizado diretamente a partir das exportações atuais(fase 1), eliminando controles paralelos na retaguarda.</p>
-            </div>
+            <span class="col-kicker">04 // COBRANÇA E PRAZOS</span>
+            <h3>Janelas fechadas de 45 a 60 dias e cobrança sem régua</h3>
+            <p>Grandes redes operam com datas fixas e prazos longos sem tabela diferenciada, enquanto títulos em aberto e pedidos de prorrogação dependem de cobrança manual sem régua definida.</p>
+          </div>
+        </article>
+
+        <!-- DOR 5 (PILAR 1 - AZUL) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
+          <div>
+            <span class="col-kicker">05 // SISTEMAS E DECISÃO</span>
+            <h3>Bases desconectadas e decisão sem dados na hora</h3>
+            <p>Eloca, VExpenses e financeiro não se cruzam automaticamente, obrigando vocês a esperar dias por levantamentos manuais para decidir.</p>
+          </div>
+        </article>
+
+        <!-- DOR 6 (PILAR 2 - VERDE) -->
+        <article class="pain-item" style="border-left-color: var(--teal);">
+          <div>
+            <span class="col-kicker teal">06 // REFORMA TRIBUTÁRIA (2027)</span>
+            <h3>Exposição fiscal de IBS e CBS na operação mista</h3>
+            <p>Falta visibilidade do impacto tributário na venda e na manutenção e ausência de cláusula de revisão nos contratos de longo prazo.</p>
+          </div>
+        </article>
+
+        <!-- DOR 7 (PILAR 2 - VERDE) -->
+        <article class="pain-item" style="border-left-color: var(--teal);">
+          <div>
+            <span class="col-kicker teal">07 // ESTOQUE E CAPITAL DE GIRO</span>
+            <h3>Capital parado em peças de alto valor</h3>
+            <p>Sem leitura do custo de carregamento de peças importadas de baixo giro no estoque nem parâmetros claros de reposição.</p>
+          </div>
+        </article>
+
+        <!-- DOR 8 (PILAR 3 - ÂMBAR) -->
+        <article class="pain-item" style="border-left-color: var(--amber);">
+          <div>
+            <span class="col-kicker amber">08 // PRECIFICAÇÃO, PEÇAS E DRE</span>
+            <h3>Precificação estimada e custo de peças reparadas</h3>
+            <p>Orçamentos montados sem histórico consolidado, peças usinadas ou reparadas por terceiros sem custo efetivo apurado e falta de base para decidir até onde ceder numa renovação ou disputa com concorrente.</p>
           </div>
         </article>
       </div>
     </div>
 
     <footer class="deck-footer">
-      <span class="progress-indicator">Etapa 01 de 04 · Diagnóstico e Alavancas Sugeridas</span>
+      <span class="progress-indicator">Etapa 01 de 04 · Diagnóstico Consolidado</span>
       <div class="arrow-controls">
         <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 02. Os 3 Pilares →</button>
       </div>
@@ -1016,45 +995,84 @@
   </section>
 
   <!-- =========================================================
-       ETAPA 02: OS 3 PILARES
+       ETAPA 02: OS 3 PILARES (CONEXÃO DIRETA COM AS DORES)
        ========================================================= -->
   <section class="slide" data-slide="1">
     <div>
       <span class="slide-kicker">02 // ESTRUTURA DE EVOLUÇÃO EM TRÊS PILARES</span>
       <h1 class="slide-title">
-        Uma estrutura em <span class="hl">três pilares</span> para evoluir sem perder foco operacional.
+        Priorização em <span class="hl">três pilares</span>: dados na mão e ação imediata.
       </h1>
       <p class="slide-subtitle">
-        Vocês trouxeram frentes que vão do custo de deslocamento até reforma tributária, estoque e valuation de 5 anos. Nossa sugestão é sequenciar esse caminho em três pilares interdependentes, validando cada etapa junto com vocês.
+        Cada etapa ataca uma frente direta de margem e caixa, começando pelos números que hoje faltam para vocês decidirem com segurança.
       </p>
 
       <div class="pillars-architecture">
         <article class="pillar-stage active-scope">
           <span class="pillar-watermark">01</span>
           <div>
-            <span class="pillar-badge">Pilar 1 · Escopo Imediato (12 Semanas)</span>
-            <h3>Operação e Custos Reais</h3>
+            <span class="pillar-badge">Pilar 1 · Escopo imediato (12 semanas)</span>
+            <h3>Controle de custos reais, margem e caixa</h3>
             <p class="pillar-lead">
-              Medir a operação atual com os dados do Eloca e VExpenses, começando por 3 a 4 casos reais escolhidos juntos.
+              Conectar as bases atuais em 3 a 4 casos piloto para medir margem real por chamado, estancar visitas não orçadas e destravar notas retidas.
             </p>
             <ul class="pillar-items">
-              <li>Avaliação escrita do Eloca e VExpenses (aproveitar ou migrar com critério)</li>
-              <li>Custo da hora técnica em campo versus parado na estrada</li>
-              <li>Custo consolidado por chamado (hora, hotel, pedágio e VExpenses)</li>
-              <li>Tempos da operação, retorno de visita e alerta da janela de 10 dias</li>
-              <li>Custo ao lado do valor faturado + painel web e celular</li>
-              <li>Rotina semanal com Bianca e Lucas, insights do back office e playbooks</li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-1')">
+                  <span>Visitas diferentes do orçado nas garantias</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-1" class="pain-drill-body">
+                  Em contratos com garantia estendida ou prazos longos, a estimativa de viagens não é confrontada com o realizado, sem acompanhamento do custo detalhado por contrato.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-2')">
+                  <span>Tempo ocioso e custo realizado de viagem</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-2" class="pain-drill-body">
+                  Horas do técnico dirigindo em viagens longas não entram no custo do chamado, e os gastos reais lançados no VExpenses não são cruzados automaticamente com o que foi faturado no Eloca.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-3')">
+                  <span>Notas fiscais retidas após a janela técnica</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-3" class="pain-drill-body">
+                  Preventivas aprovadas e corretivas que já cumpriram a janela técnica de ~10 dias de estabilização chegam a levar até um mês para serem faturadas por falta de alerta de prazo.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-4')">
+                  <span>Janelas fechadas (45–60d) e cobrança sem régua</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-4" class="pain-drill-body">
+                  Grandes redes operam com datas fixas e prazos longos sem tabela diferenciada, enquanto títulos em aberto e pedidos de prorrogação dependem de cobrança manual sem régua definida.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-5')">
+                  <span>Bases desconectadas e decisão sem dados na hora</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-5" class="pain-drill-body">
+                  Eloca, VExpenses e financeiro não se cruzam automaticamente, obrigando vocês a esperar dias por levantamentos manuais para decidir.
+                </div>
+              </li>
             </ul>
           </div>
           <div>
-            <span class="pillar-dependency">Base obrigatória para liberar os Pilares 2 e 3</span>
+            <span class="pillar-dependency">Base de dados reais para liberar os Pilares 2 e 3</span>
             <button class="drill-toggle" onclick="toggleDrawer('dr-p1')">
-              <span>Detalhar critérios do Pilar 1</span>
+              <span>Como estruturamos o Pilar 1</span>
               <span>+</span>
             </button>
             <div id="dr-p1" class="drill-drawer">
-              <p><strong>Piloto controlado:</strong> Iniciamos por 3 a 4 casos reais (clientes, contratos ou chamados) definidos com Igor e Flávio antes de escalar para toda a carteira.</p>
-              <p><strong>Back office objetivo:</strong> Levantamos oportunidades de fluxo administrativo reveladas pelos números, sem auditar pessoas individualmente.</p>
+              <p><strong>Piloto em 3 a 4 casos reais:</strong> Validamos o cruzamento das bases (Eloca, VExpenses e financeiro) pela chave RST em 3 a 4 clientes ou contratos escolhidos com vocês antes de escalar para toda a carteira.</p>
+              <p><strong>Fluxo de faturamento e painéis no ar:</strong> Mapeamos os tempos entre conclusão técnica, nota fiscal e recebimento, entregando os indicadores em painéis web e celular para acompanhamento diário.</p>
             </div>
           </div>
         </article>
@@ -1062,16 +1080,30 @@
         <article class="pillar-stage stage-2">
           <span class="pillar-watermark">02</span>
           <div>
-            <span class="pillar-badge">Pilar 2 · Próxima Demanda</span>
-            <h3>Reforma Tributária e Estoque</h3>
+            <span class="pillar-badge">Pilar 2 · Próxima etapa</span>
+            <h3>Blindagem tributária e gestão de estoque</h3>
             <p class="pillar-lead">
-              Blindar a operação mista (venda e manutenção) para 2027 e dar visibilidade ao capital empatado.
+              Preparar a operação mista para a virada tributária de 2027 e dar controle ao capital empatado no almoxarifado.
             </p>
             <ul class="pillar-items">
-              <li>Simulação financeira de IBS e CBS em 2027 na venda e na manutenção</li>
-              <li>Mapeamento de fornecedores por regime tributário para créditos</li>
-              <li>Minuta de cláusula de revisão tributária para contratos de manutenção</li>
-              <li>Custo de carregamento e oportunidade do estoque parado</li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-6')">
+                  <span>Exposição fiscal de IBS e CBS (2027)</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-6" class="pain-drill-body">
+                  Falta visibilidade do impacto tributário na venda e na manutenção e ausência de cláusula de revisão nos contratos de longo prazo.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-7')">
+                  <span>Capital parado em peças de alto valor</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-7" class="pain-drill-body">
+                  Sem leitura do custo de carregamento de peças importadas de baixo giro no estoque nem parâmetros claros de reposição.
+                </div>
+              </li>
             </ul>
           </div>
           <div>
@@ -1082,7 +1114,7 @@
             </button>
             <div id="dr-p2" class="drill-drawer" style="border-left-color: var(--teal);">
               <p><strong>Tributário com contabilidade:</strong> Cláusula contratual e projeção IBS/CBS construídas junto com a contabilidade após consolidar a base operacional.</p>
-              <p><strong>Estoque sem travar o início:</strong> Exige inventário atualizado; deixá-lo no Pilar 2 garante velocidade nos indicadores de campo.</p>
+              <p><strong>Estoque sem travar o início:</strong> Exige inventário atualizado; deixá-lo no Pilar 2 garante velocidade nos indicadores de campo e caixa.</p>
             </div>
           </div>
         </article>
@@ -1090,16 +1122,30 @@
         <article class="pillar-stage stage-3">
           <span class="pillar-watermark">03</span>
           <div>
-            <span class="pillar-badge">Pilar 3 · Etapa Avançada</span>
-            <h3>Precificação, DRE e Valuation</h3>
+            <span class="pillar-badge">Pilar 3 · Etapa avançada</span>
+            <h3>Precificação dinâmica, DRE e valuation</h3>
             <p class="pillar-lead">
-              Transformar os custos reais medidos no Pilar 1 em regra comercial, lucro por cliente e governança.
+              Usar os custos reais medidos no Pilar 1 para formar preço com segurança, defender margem na renovação e medir o lucro líquido por contrato.
             </p>
             <ul class="pillar-items">
-              <li>Precificação baseada em custos reais e prazo (à vista a 60 dias)</li>
-              <li>Regras de reajuste contratual fundamentadas em custo efetivo</li>
-              <li>DRE gerencial com resultado líquido por contrato e cliente</li>
-              <li>Cálculo de LTV e histórico de 5 anos para auditoria e valuation</li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-8')">
+                  <span>Precificação estimada e custo de peças reparadas</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-8" class="pain-drill-body">
+                  Orçamentos montados sem histórico consolidado, peças usinadas ou reparadas por terceiros sem custo efetivo apurado e falta de base para decidir até onde ceder numa renovação ou disputa com concorrente.
+                </div>
+              </li>
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-9')">
+                  <span>DRE por contrato, LTV e histórico de 5 anos</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-9" class="pain-drill-body">
+                  Consolidação do resultado líquido por contrato, cliente e linha de negócio com histórico auditável para governança e valuation.
+                </div>
+              </li>
             </ul>
           </div>
           <div>
@@ -1130,49 +1176,44 @@
        ========================================================= -->
   <section class="slide" data-slide="2">
     <div>
-      <span class="slide-kicker">03 // FASE 1 (12 SEMANAS) · ESCOPO E PAINÉIS</span>
+      <span class="slide-kicker">03 // FASE 1 (12 SEMANAS · 3 CICLOS MENSAIS) · ESCOPO E PAINÉIS</span>
       <h1 class="slide-title">
         Fase 1: indicadores operacionais e de custo em <span class="hl">doze semanas</span>.
       </h1>
 
       <div class="phase1-hero-split">
-        <!-- ESQUERDA: AS 9 ENTREGAS E CRONOGRAMA ENXUTO -->
+        <!-- ESQUERDA: AS 9 ENTREGAS ALINHADAS AOS 3 MESES -->
         <div>
           <table class="deck-table">
             <thead>
               <tr>
-                <th style="width: 18%;">Etapa</th>
+                <th style="width: 22%;">Ciclo</th>
                 <th style="width: 36%;">Entregáveis (9 Itens)</th>
-                <th style="width: 46%;">Resultado Prático</th>
+                <th style="width: 42%;">Resultado Prático</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Semana 1</strong></td>
-                <td><strong>1. Avaliação Eloca e VExpenses</strong></td>
-                <td>Inventário de exportações, teste pela chave RST e parecer escrito entre aproveitar ou migrar.</td>
+                <td><strong>Mês 1</strong><br>Semanas 1 a 4</td>
+                <td><strong>1. Diagnóstico das bases (Eloca e VExpenses)</strong><br><strong>2. Hora técnica vs. tempo ocioso</strong></td>
+                <td>Mapeamento das exportações pela chave RST, apoio técnico sobre o aproveitamento das bases atuais e custo-base da hora produtiva vs. tempo ocioso calibrado no piloto.</td>
               </tr>
               <tr>
-                <td><strong>Semanas 2 a 5</strong></td>
-                <td><strong>2. Hora Técnica e Estrada</strong><br><strong>3. Custo por Chamado e Viagem</strong></td>
-                <td>Custo-base por hora e consolidação de deslocamento, hotel, pedágio e VExpenses por OS.</td>
+                <td><strong>Mês 2</strong><br>Semanas 5 a 8</td>
+                <td><strong>3. Custo por Chamado e Viagem</strong><br><strong>4. Tempos da Operação</strong><br><strong>5. Alerta Faturamento (10d)</strong><br><strong>6. Painel Web e Celular</strong></td>
+                <td>Cruzamento das despesas VExpenses por OS, retorno de visita, notas retidas após 10 dias e painéis no ar.</td>
               </tr>
               <tr>
-                <td><strong>Semanas 6 a 9</strong></td>
-                <td><strong>4. Tempos da Operação</strong><br><strong>5. Alerta Faturamento (10d)</strong><br><strong>6. Custo x Valor Faturado</strong><br><strong>7. Painel Web e Celular</strong></td>
-                <td>Retorno de visita, OS sem nota após 10 dias, semáforo de margem e painel responsivo validado.</td>
-              </tr>
-              <tr>
-                <td><strong>Semanas 10 a 12</strong></td>
-                <td><strong>8. Insights do Back Office</strong><br><strong>9. Playbooks + Rotina Semanal</strong></td>
-                <td>Oportunidades administrativas e rotina implantada com Bianca e Lucas sem digitação dupla.</td>
+                <td><strong>Mês 3</strong><br>Semanas 9 a 12</td>
+                <td><strong>7. Custo x valor faturado (margem real)</strong><br><strong>8. Régua de cobrança e prazos (45–60d)</strong><br><strong>9. Rotina operacional assistida</strong></td>
+                <td>Semáforo de margem por chamado e contrato, acompanhamento de vencimentos e rotina implantada com a equipe para rodar sem digitação dupla.</td>
               </tr>
             </tbody>
           </table>
 
           <div class="support-rule">
             <p>
-              <strong>Sustentação incluída:</strong> Após a Semana 12, garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de diretoria + suporte ao escopo entregue). <strong>Novos projetos e funcionalidades serão discutidos como novas demandas.</strong>
+              <strong>Sustentação incluída:</strong> Após a Semana 12, garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de acompanhamento com vocês + suporte ao escopo entregue). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
             </p>
             <button class="drill-toggle" style="width: auto;" onclick="toggleDrawer('dr-cond')">
               <span>Premissas e condições +</span>
@@ -1185,19 +1226,19 @@
           </div>
         </div>
 
-        <!-- DIREITA: PROVA DE CONCEITO EXECUTIVA -->
+        <!-- DIREITA: PROVA DE CONCEITO EXECUTIVA ("TERCEIRO SISTEMA") -->
         <aside class="poc-box">
           <div>
-            <span class="poc-tag">Prova de Conceito · Web e Mobile</span>
+            <span class="poc-tag">Amostra Funcional · Pilar 1</span>
             <h3>Painéis Executivos da Fase 1</h3>
             <p>
-              Ambiente interativo demonstrando a consolidação das exportações do Eloca e do VExpenses pela chave RST no computador e no celular.
+              Ambiente próprio da Neotech (web e celular) alimentado pelas exportações do Eloca e do VExpenses pela chave RST, entregando os números na mão de vocês sem depender de desenvolvimento dentro do ERP:
             </p>
             <ul class="poc-bullets">
-              <li>Eficiência técnica, deslocamento e garantias</li>
-              <li>Esteira de faturamento retido (janela de 10 dias)</li>
-              <li>Custo real ao lado do valor faturado por OS</li>
-              <li>Dados ilustrativos para calibração nos casos reais</li>
+              <li>Eficiência técnica, tempo ocioso e retrabalho</li>
+              <li>Régua de cobrança (45–60d) e acompanhamento</li>
+              <li>Esteira de faturamento retido (alerta dia 10)</li>
+              <li>Rentabilidade por OS e simulador de prazo</li>
             </ul>
           </div>
           <div>
@@ -1232,14 +1273,14 @@
 
       <div class="invest-grid">
         <div class="price-block">
-          <span class="col-kicker">FASE 1 · 12 SEMANAS + 3 MESES SUSTENTAÇÃO</span>
+          <span class="col-kicker">FASE 1 · DECISÃO ORIENTADA A DADOS E RESULTADO</span>
           <div class="monthly-hero">
             <span class="monthly-entry">Entrada de R$ 4.500,00 no aceite</span>
             <span class="monthly-installment">+ 3x de R$ 7.500,00 <small>/ mês</small></span>
             <span class="total-discreet">Valor global do pacote de 12 semanas + 3 meses de sustentação: R$ 27.000,00</span>
           </div>
           <p class="price-terms">
-            Inclui <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> após a entrega final (1 reunião mensal de diretoria e suporte à rotina implantada). <strong>Novos projetos e funcionalidades serão discutidos como novas demandas.</strong>
+            Inclui <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> após a entrega final (1 reunião mensal de acompanhamento orientada a dados e resultado financeiro). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
           </p>
         </div>
 
@@ -1264,7 +1305,7 @@
                 <td><strong>Mês 1</strong></td>
                 <td>30 dias</td>
                 <td><strong>R$ 7.500,00</strong></td>
-                <td>Avaliação escrita do Eloca/VExpenses entregue + custo hora técnica e deslocamento calibrados.</td>
+                <td>Diagnóstico das bases atuais (Eloca e VExpenses), mapeamento das exportações pela chave RST e base inicial de hora técnica e tempo ocioso calibrada nos casos piloto.</td>
               </tr>
               <tr>
                 <td><strong>Mês 2</strong></td>
@@ -1276,7 +1317,7 @@
                 <td><strong>Mês 3</strong></td>
                 <td>90 dias (Sem. 12)</td>
                 <td><strong>R$ 7.500,00</strong></td>
-                <td>Playbooks curtos, rotina com Bianca e Lucas rodando, insights do back office e relatório final.</td>
+                <td>Semáforo de margem real, régua de cobrança, rotina operacional rodando com a equipe e fechamento da Fase 1.</td>
               </tr>
             </tbody>
           </table>
@@ -1350,6 +1391,15 @@
   function toggleDrawer(id) {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('open');
+  }
+
+  function togglePainDrill(btn, id) {
+    const body = document.getElementById(id);
+    if (!body) return;
+    const isOpen = body.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const icon = btn.querySelector('.pain-drill-icon');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
   }
 </script>
 </body>
