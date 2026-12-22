@@ -246,10 +246,10 @@
     line-height: 1.55;
   }
 
-  /* Three Pillars Architecture */
+  /* Three Phases Architecture */
   .pillars-architecture {
     display: grid;
-    grid-template-columns: 1.18fr 0.91fr 0.91fr;
+    grid-template-columns: 1.24fr 0.88fr 0.88fr;
     gap: 1.75rem;
     align-items: stretch;
   }
@@ -473,7 +473,7 @@
   /* Etapa 03: Fase 1 + Painéis Executivos */
   .phase1-hero-split {
     display: grid;
-    grid-template-columns: 1.45fr 0.85fr;
+    grid-template-columns: 1.48fr 0.82fr;
     gap: 2.25rem;
     align-items: start;
   }
@@ -495,9 +495,9 @@
   }
 
   .deck-table td {
-    padding: 0.78rem 0.75rem;
+    padding: 0.72rem 0.75rem;
     border-bottom: 1px solid var(--line);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--ink-secondary);
     vertical-align: top;
     line-height: 1.45;
@@ -506,6 +506,10 @@
   .deck-table td strong {
     color: var(--ink-primary);
     font-weight: 600;
+  }
+
+  .row-priority {
+    background: rgba(56, 189, 248, 0.05);
   }
 
   .poc-box {
@@ -626,7 +630,7 @@
   /* Etapa 04: Monthly Investment Focus */
   .invest-grid {
     display: grid;
-    grid-template-columns: 1.05fr 1.4fr;
+    grid-template-columns: 1.02fr 1.45fr;
     gap: 3rem;
     border-top: 1px solid var(--line);
     padding-top: 1.75rem;
@@ -867,6 +871,87 @@
       padding: 0.75rem 0.75rem;
     }
   }
+
+  /* Parallel Tracks Layout (Etapa 03) */
+  .tracks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .parallel-band {
+    display: grid;
+    grid-template-columns: 1.12fr 0.98fr;
+    gap: 1rem;
+    padding: 0.95rem;
+    background: rgba(20, 28, 40, 0.55);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--cyan);
+  }
+
+  .track-card {
+    background: rgba(10, 14, 20, 0.55);
+    border: 1px solid var(--line);
+    padding: 0.9rem 1rem;
+  }
+
+  .track-card.tax {
+    border-left: 3px solid var(--teal);
+  }
+
+  .track-card.ops {
+    border-left: 3px solid var(--cyan);
+  }
+
+  .track-header {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+    display: block;
+  }
+
+  .track-card.ops .track-header { color: var(--cyan); }
+  .track-card.tax .track-header { color: var(--teal); }
+
+  .track-card p {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+    margin-bottom: 0.45rem;
+  }
+
+  .track-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .track-card strong {
+    color: var(--ink-primary);
+  }
+
+  .track-item {
+    border-top: 1px solid var(--line);
+    padding-top: 0.45rem;
+    margin-top: 0.45rem;
+  }
+
+  .tax-disclaimer {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.74rem;
+    color: var(--amber);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 900px) {
+    .parallel-band {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -885,7 +970,7 @@
       </button>
       <button class="seq-step" data-step="1" onclick="goSlide(1)">
         <span class="seq-num">ETAPA 02</span>
-        <span class="seq-label">Os 3 Pilares</span>
+        <span class="seq-label">As 3 Fases</span>
       </button>
       <button class="seq-step" data-step="2" onclick="goSlide(2)">
         <span class="seq-num">ETAPA 03</span>
@@ -912,7 +997,7 @@
       </p>
 
       <div class="pains-grid">
-        <!-- DOR 1 (PILAR 1 - AZUL) -->
+        <!-- DOR 1 (FASE 1 - AZUL) -->
         <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
             <span class="col-kicker">01 // GARANTIAS E LICITAÇÕES</span>
@@ -921,7 +1006,7 @@
           </div>
         </article>
 
-        <!-- DOR 2 (PILAR 1 - AZUL) -->
+        <!-- DOR 2 (FASE 1 - AZUL) -->
         <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
             <span class="col-kicker">02 // CAMPO E DESLOCAMENTO</span>
@@ -930,7 +1015,7 @@
           </div>
         </article>
 
-        <!-- DOR 3 (PILAR 1 - AZUL) -->
+        <!-- DOR 3 (FASE 1 - AZUL) -->
         <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
             <span class="col-kicker">03 // ESTEIRA DE FATURAMENTO</span>
@@ -939,7 +1024,7 @@
           </div>
         </article>
 
-        <!-- DOR 4 (PILAR 1 - AZUL) -->
+        <!-- DOR 4 (FASE 1 - AZUL) -->
         <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
             <span class="col-kicker">04 // COBRANÇA E PRAZOS</span>
@@ -948,7 +1033,7 @@
           </div>
         </article>
 
-        <!-- DOR 5 (PILAR 1 - AZUL) -->
+        <!-- DOR 5 (FASE 1 - AZUL) -->
         <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
             <span class="col-kicker">05 // GESTÃO E ORÇADO X REALIZADO</span>
@@ -957,16 +1042,16 @@
           </div>
         </article>
 
-        <!-- DOR 6 (PILAR 2 - VERDE) -->
-        <article class="pain-item" style="border-left-color: var(--teal);">
+        <!-- DOR 6 (FASE 1 - AZUL / PRIORIDADE) -->
+        <article class="pain-item" style="border-left-color: var(--cyan);">
           <div>
-            <span class="col-kicker teal">06 // REFORMA TRIBUTÁRIA (2027)</span>
+            <span class="col-kicker">06 // REFORMA TRIBUTÁRIA (PRIORIDADE)</span>
             <h3>Exposição fiscal à nova tributação</h3>
-            <p>Falta visibilidade do impacto tributário na venda e na manutenção e ausência de cláusula de revisão nos contratos de longo prazo.</p>
+            <p>Falta visibilidade do impacto tributário na venda e na manutenção (CBS 2027 e IBS gradual), dos créditos gerados nas compras e aos clientes, e de diretrizes comerciais para proteger margem e preços.</p>
           </div>
         </article>
 
-        <!-- DOR 7 (PILAR 2 - VERDE) -->
+        <!-- DOR 7 (FASE 2 - VERDE) -->
         <article class="pain-item" style="border-left-color: var(--teal);">
           <div>
             <span class="col-kicker teal">07 // ESTOQUE E CAPITAL DE GIRO</span>
@@ -975,7 +1060,7 @@
           </div>
         </article>
 
-        <!-- DOR 8 (PILAR 3 - ÂMBAR) -->
+        <!-- DOR 8 (FASE 3 - ÂMBAR) -->
         <article class="pain-item" style="border-left-color: var(--amber);">
           <div>
             <span class="col-kicker amber">08 // PRECIFICAÇÃO, PEÇAS E DRE</span>
@@ -989,34 +1074,43 @@
     <footer class="deck-footer">
       <span class="progress-indicator">Etapa 01 de 04 · Diagnóstico Consolidado</span>
       <div class="arrow-controls">
-        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 02. Os 3 Pilares →</button>
+        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 02. As 3 Fases →</button>
       </div>
     </footer>
   </section>
 
   <!-- =========================================================
-       ETAPA 02: OS 3 PILARES (CONEXÃO DIRETA COM AS DORES)
+       ETAPA 02: AS 3 FASES (PRONTIDÃO TRIBUTÁRIA INTEGRADA NA FASE 1)
        ========================================================= -->
   <section class="slide" data-slide="1">
     <div>
-      <span class="slide-kicker">02 // ESTRUTURA DE EVOLUÇÃO EM TRÊS PILARES</span>
+      <span class="slide-kicker">02 // ESTRUTURA DE EVOLUÇÃO EM TRÊS FASES</span>
       <h1 class="slide-title">
-        Priorização em <span class="hl">três pilares</span>: dados na mão e ação imediata.
+        Priorização em <span class="hl">três fases</span>: tributação na frente, dados na mão e ação imediata.
       </h1>
       <p class="slide-subtitle">
-        Cada etapa ataca uma frente direta de margem e caixa, começando pelos números que hoje faltam para vocês decidirem com segurança.
+        A Prontidão Tributária abre a Fase 1 como frente prioritária, seguida pelos controles táticos e operacionais para vocês decidirem com comando e agilidade.
       </p>
 
       <div class="pillars-architecture">
         <article class="pillar-stage active-scope">
           <span class="pillar-watermark">01</span>
           <div>
-            <span class="pillar-badge">Pilar 1 · Escopo imediato (12 semanas)</span>
-            <h3>Controles táticos e operacionais para pilotar o negócio</h3>
+            <span class="pillar-badge">Fase 1 · Escopo imediato (12 a 16 semanas)</span>
+            <h3>Prontidão tributária e controles táticos para pilotar o negócio</h3>
             <p class="pillar-lead">
-              Dar a vocês comando e agilidade sobre o custo real de cada chamado, estancar visitas não orçadas e destravar notas retidas para decidir na hora.
+              Paralelizar Prontidão Tributária e Telemetria logo nos Meses 1 e 2 para proteger a margem diante da Reforma e dar a vocês comando e agilidade sobre o custo real de cada chamado, visitas orçadas e notas retidas.
             </p>
             <ul class="pillar-items">
+              <li>
+                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-6')">
+                  <span>Exposição fiscal à nova tributação (Prioridade · Meses 1 e 2)</span>
+                  <span class="pain-drill-icon">+</span>
+                </button>
+                <div id="pd-6" class="pain-drill-body">
+                  Dimensionamento do impacto (CBS 2027 e IBS gradual), créditos tomados e gerados*, previsibilidade aos clientes segmentada por regime tributário e adequação de precificação/planilhas à CBS por fora.
+                </div>
+              </li>
               <li>
                 <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-1')">
                   <span>Visitas diferentes do orçado nas garantias</span>
@@ -1065,14 +1159,17 @@
             </ul>
           </div>
           <div>
-            <span class="pillar-dependency">Base de dados reais para liberar os Pilares 2 e 3</span>
+            <span class="pillar-dependency">Base tributária e operacional para liberar as Fases 2 e 3</span>
             <button class="drill-toggle" onclick="toggleDrawer('dr-p1')">
-              <span>Como estruturamos o Pilar 1</span>
+              <span>Como estruturamos a Fase 1</span>
               <span>+</span>
             </button>
             <div id="dr-p1" class="drill-drawer">
+              <p><strong>Meses 1 e 2 (em paralelo) · Prontidão Tributária:</strong> Mapa de impacto (CBS 2027 e IBS gradual), créditos tomados e gerados*, comunicação segmentada por regime tributário e adequação das planilhas atuais à CBS por fora.</p>
               <p><strong>Piloto em 3 a 4 casos reais:</strong> Validamos o cruzamento das bases (Eloca, VExpenses e financeiro) pela chave RST em 3 a 4 clientes ou contratos escolhidos com vocês antes de escalar para toda a carteira.</p>
               <p><strong>Fluxo de faturamento e painéis no ar:</strong> Mapeamos os tempos entre conclusão técnica, nota fiscal e recebimento, entregando os indicadores em painéis web e celular para acompanhamento diário.</p>
+              <p><strong>Avaliação das ferramentas atuais:</strong> Ao longo da Fase 1, apoiamos na avaliação do Eloca e do VExpenses e de possíveis alternativas de mercado, caso faça sentido para a operação.</p>
+              <p class="tax-disclaimer">*Estimativa gerencial, a ser confirmada pelo contador da Neotech e pelo advisor tributário da Synapse.</p>
             </div>
           </div>
         </article>
@@ -1080,21 +1177,12 @@
         <article class="pillar-stage stage-2">
           <span class="pillar-watermark">02</span>
           <div>
-            <span class="pillar-badge">Pilar 2 · Próxima etapa</span>
-            <h3>Blindagem tributária e gestão de estoque</h3>
+            <span class="pillar-badge">Fase 2 · Próxima etapa</span>
+            <h3>Gestão de estoque e capital de giro</h3>
             <p class="pillar-lead">
-              Preparar a operação mista para a virada tributária de 2027 e dar controle ao capital empatado no almoxarifado.
+              Dar controle ao capital empatado no almoxarifado e estabelecer parâmetros claros de reposição para peças de alto valor.
             </p>
             <ul class="pillar-items">
-              <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-6')">
-                  <span>Exposição fiscal à nova tributação</span>
-                  <span class="pain-drill-icon">+</span>
-                </button>
-                <div id="pd-6" class="pain-drill-body">
-                  Falta visibilidade do impacto tributário na venda e na manutenção e ausência de cláusula de revisão nos contratos de longo prazo.
-                </div>
-              </li>
               <li>
                 <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-7')">
                   <span>Capital parado em peças de alto valor</span>
@@ -1107,14 +1195,13 @@
             </ul>
           </div>
           <div>
-            <span class="pillar-dependency">Escopado após validação do Pilar 1</span>
+            <span class="pillar-dependency">Escopada após validação da Fase 1</span>
             <button class="drill-toggle" onclick="toggleDrawer('dr-p2')">
-              <span>Por que sequenciar no Pilar 2</span>
+              <span>Por que sequenciar na Fase 2</span>
               <span>+</span>
             </button>
             <div id="dr-p2" class="drill-drawer" style="border-left-color: var(--teal);">
-              <p><strong>Tributário com contabilidade:</strong> Cláusula contratual e projeção IBS/CBS construídas junto com a contabilidade após consolidar a base operacional.</p>
-              <p><strong>Estoque sem travar o início:</strong> Exige inventário atualizado; deixá-lo no Pilar 2 garante velocidade nos indicadores de campo e caixa.</p>
+              <p><strong>Estoque sem travar o início:</strong> Exige inventário atualizado; deixá-lo na Fase 2 garante velocidade na Prontidão Tributária e nos indicadores de campo e caixa.</p>
             </div>
           </div>
         </article>
@@ -1122,10 +1209,10 @@
         <article class="pillar-stage stage-3">
           <span class="pillar-watermark">03</span>
           <div>
-            <span class="pillar-badge">Pilar 3 · Etapa avançada</span>
+            <span class="pillar-badge">Fase 3 · Etapa avançada</span>
             <h3>Precificação dinâmica, DRE e valuation</h3>
             <p class="pillar-lead">
-              Usar os custos reais medidos no Pilar 1 para formar preço com segurança, defender margem na renovação e medir o lucro líquido por contrato.
+              Usar os custos reais e a modelagem tributária da Fase 1 para formar preço com segurança, defender margem na renovação e medir o lucro líquido por contrato.
             </p>
             <ul class="pillar-items">
               <li>
@@ -1149,13 +1236,13 @@
             </ul>
           </div>
           <div>
-            <span class="pillar-dependency">Depende dos custos reais apurados no Pilar 1</span>
+            <span class="pillar-dependency">Depende dos custos reais apurados na Fase 1</span>
             <button class="drill-toggle" onclick="toggleDrawer('dr-p3')">
-              <span>Por que precificação entra no Pilar 3</span>
+              <span>Por que precificação entra na Fase 3</span>
               <span>+</span>
             </button>
             <div id="dr-p3" class="drill-drawer" style="border-left-color: var(--amber);">
-              <p><strong>Custo antes do preço:</strong> Para calibrar tabela de prazos (60d) ou contratos de garantia, precisamos primeiro das horas reais e despesas medidos no Pilar 1.</p>
+              <p><strong>Custo antes do preço:</strong> Para calibrar tabela de prazos (60d) ou contratos de garantia, precisamos primeiro das horas reais, despesas e créditos tributários medidos na Fase 1.</p>
             </div>
           </div>
         </article>
@@ -1163,7 +1250,7 @@
     </div>
 
     <footer class="deck-footer">
-      <span class="progress-indicator">Etapa 02 de 04 · Arquitetura em 3 Pilares</span>
+      <span class="progress-indicator">Etapa 02 de 04 · Arquitetura em 3 Fases</span>
       <div class="arrow-controls">
         <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
         <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 03. Fase 1 e Painéis →</button>
@@ -1172,48 +1259,72 @@
   </section>
 
   <!-- =========================================================
-       ETAPA 03: ESCOPO FASE 1 + PAINÉIS EXECUTIVOS
+       ETAPA 03: ESCOPO FASE 1 (16 SEMANAS · 4 CICLOS MENSAIS)
        ========================================================= -->
   <section class="slide" data-slide="2">
     <div>
-      <span class="slide-kicker">03 // FASE 1 (12 SEMANAS · 3 CICLOS MENSAIS) · ESCOPO E PAINÉIS</span>
+      <span class="slide-kicker">03 // FASE 1 (12 A 16 SEMANAS · 4 CICLOS MENSAIS) · ESCOPO E PAINÉIS</span>
       <h1 class="slide-title">
-        Fase 1: indicadores operacionais e de custo em <span class="hl">doze semanas</span>.
+        Fase 1: telemetria e prontidão tributária em paralelo (<span class="hl">12 a 16 semanas</span>).
       </h1>
 
       <div class="phase1-hero-split">
-        <!-- ESQUERDA: AS 9 ENTREGAS ALINHADAS AOS 3 MESES -->
+        <!-- ESQUERDA: AS 13 ENTREGAS ALINHADAS AOS 4 MESES -->
         <div>
-          <table class="deck-table">
-            <thead>
-              <tr>
-                <th style="width: 22%;">Ciclo</th>
-                <th style="width: 36%;">Entregáveis (9 Itens)</th>
-                <th style="width: 42%;">Resultado Prático</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Mês 1</strong><br>Semanas 1 a 4</td>
-                <td><strong>1. Diagnóstico das bases (Eloca e VExpenses)</strong><br><strong>2. Hora técnica vs. tempo ocioso</strong></td>
-                <td>Mapeamento das exportações pela chave RST, apoio técnico sobre o aproveitamento das bases atuais e custo-base da hora produtiva vs. tempo ocioso calibrado no piloto.</td>
-              </tr>
-              <tr>
-                <td><strong>Mês 2</strong><br>Semanas 5 a 8</td>
-                <td><strong>3. Custo por Chamado e Viagem</strong><br><strong>4. Tempos da Operação</strong><br><strong>5. Alerta Faturamento (10d)</strong><br><strong>6. Painel Web e Celular</strong></td>
-                <td>Cruzamento das despesas VExpenses por OS, retorno de visita, notas retidas após 10 dias e painéis no ar.</td>
-              </tr>
-              <tr>
-                <td><strong>Mês 3</strong><br>Semanas 9 a 12</td>
-                <td><strong>7. Custo x valor faturado (margem real)</strong><br><strong>8. Régua de cobrança e prazos (45–60d)</strong><br><strong>9. Rotina operacional assistida</strong></td>
-                <td>Semáforo de margem por chamado e contrato, acompanhamento de vencimentos e rotina implantada com a equipe para rodar sem digitação dupla.</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="tracks-container">
+            <div class="parallel-band">
+              <!-- TRILHA A: OPERAÇÃO E TELEMETRIA (MESES 1 E 2) -->
+              <div class="track-card ops">
+                <span class="track-header">Trilha A · Operação e Telemetria (Meses 1 e 2)</span>
+                <p><strong>Mês 1 (Sem. 1 a 4):</strong> Definição e aprovação dos principais indicadores operacionais, protótipo navegável e dashboards/telemetria (chave RST).</p>
+                <div class="track-item">
+                  <p><strong>Mês 2 (Sem. 5 a 8):</strong> Diagnóstico das bases atuais (Eloca e VExpenses), mapeamento das exportações e custo-base da hora técnica vs. tempo ocioso (incluindo salário, hora extra e encargos (férias e 13º)).</p>
+                </div>
+              </div>
+
+              <!-- TRILHA B: PRONTIDÃO TRIBUTÁRIA EM PARALELO (MESES 1 E 2) -->
+              <div class="track-card tax">
+                <span class="track-header">Trilha B · Prontidão Tributária · Prioridade (Meses 1 e 2)</span>
+                <p><strong>1. Mapa de impacto (CBS 2027 e IBS gradual):</strong> Dimensionar o impacto da reforma nas diferentes operações da Neotech, incluindo licitações e vendas a órgãos públicos.</p>
+                <div class="track-item">
+                  <p><strong>2. Créditos tomados e gerados*:</strong> Dimensionar de forma aproximada os tributos que a Neotech passará a se creditar (mapeando oportunidades de aproveitamento nas compras atuais, caso seja de interesse), o efeito líquido do item 1 e os créditos gerados aos clientes para sustentar negociações e margem.</p>
+                </div>
+                <div class="track-item">
+                  <p><strong>3. Previsibilidade aos clientes:</strong> Comunicação sistemática para dúvidas dos clientes, segmentada por regime tributário, com orientações comerciais para propostas e contratos preservando flexibilidade de reajuste.</p>
+                </div>
+                <div class="track-item">
+                  <p><strong>4. Precificação e planilhas:</strong> Adequar a metodologia de precificação à CBS cobrada por fora e parametrizar alíquotas, reduções, ICMS DIFAL e regras de crédito nas planilhas atuais (e nas próximas ferramentas orçamentárias que venham a ser construídas em fases futuras).</p>
+                </div>
+                <p class="tax-disclaimer">*Estimativa gerencial, a ser confirmada pelo contador da Neotech e pelo advisor tributário da Synapse.</p>
+              </div>
+            </div>
+
+            <table class="deck-table" style="margin-top: 0;">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Ciclo (Continuação)</th>
+                  <th style="width: 36%;">Entregáveis Operacionais</th>
+                  <th style="width: 40%;">Resultado Prático</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mês 3</strong><br>Semanas 9 a 12</td>
+                  <td><strong>Custo por Chamado e Viagem</strong><br><strong>Tempos da Operação</strong><br><strong>Alerta Faturamento (10d)</strong><br><strong>Painel Web e Celular</strong></td>
+                  <td>Cruzamento das despesas VExpenses por OS, retorno de visita, notas retidas após 10 dias e painéis no ar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mês 4</strong><br>Semanas 13 a 16</td>
+                  <td><strong>Custo x valor faturado (margem real)</strong><br><strong>Régua de cobrança e prazos (45–60d)</strong><br><strong>Rotina operacional assistida</strong></td>
+                  <td>Semáforo de margem por chamado e contrato, acompanhamento de vencimentos, apoio na avaliação final das ferramentas atuais (Eloca/VExpenses) e alternativas, e rotina implantada com a equipe para rodar sem digitação dupla.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div class="support-rule">
             <p>
-              <strong>Sustentação incluída:</strong> Após a Semana 12, garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de acompanhamento com vocês + suporte ao escopo entregue). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
+              <strong>Sustentação incluída:</strong> Após a conclusão (entre as Semanas 12 e 16), garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de acompanhamento com vocês + suporte ao escopo entregue). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
             </p>
             <button class="drill-toggle" style="width: auto;" onclick="toggleDrawer('dr-cond')">
               <span>Premissas e condições +</span>
@@ -1221,7 +1332,8 @@
           </div>
 
           <div id="dr-cond" class="drill-drawer">
-            <p><strong>Casos piloto e RST:</strong> Início com 3 a 4 casos reais escolhidos com Igor e Flávio, envio das exportações em até 3 dias úteis após o aceite e chave RST preenchida nos chamados e RDVs do piloto.</p>
+            <p><strong>Prontidão Tributária (Mês 1):</strong> Premissas fiscais, alíquotas e créditos são validados em conjunto com a contabilidade da Neotech. As orientações para propostas e contratos têm caráter comercial e de margem (não substituem parecer jurídico).</p>
+            <p><strong>Casos piloto e RST:</strong> Início com 3 a 4 casos reais escolhidos com Ygor e Flávio, envio das exportações em até 3 dias úteis após o aceite e chave RST preenchida nos chamados e RDVs do piloto.</p>
             <p><strong>Terceiros e ajustes:</strong> Eventual cobrança da Eloca ou VExpenses por relatório ou integração é da Neotech e consultada antes. Troca de indicadores equivalentes na mesma etapa sem custo adicional.</p>
           </div>
         </div>
@@ -1229,7 +1341,7 @@
         <!-- DIREITA: PROVA DE CONCEITO EXECUTIVA ("TERCEIRO SISTEMA") -->
         <aside class="poc-box">
           <div>
-            <span class="poc-tag">Amostra Funcional · Pilar 1</span>
+            <span class="poc-tag">Amostra Funcional · Fase 1</span>
             <h3>Painéis Executivos da Fase 1</h3>
             <p>
               Ambiente próprio da Neotech (web e celular) alimentado pelas exportações do Eloca e do VExpenses pela chave RST, entregando os números na mão de vocês sem depender de desenvolvimento dentro do ERP:
@@ -1276,8 +1388,8 @@
           <span class="col-kicker">FASE 1 · DECISÃO ORIENTADA A DADOS E RESULTADO</span>
           <div class="monthly-hero">
             <span class="monthly-entry">Entrada de R$ 4.500,00 no aceite</span>
-            <span class="monthly-installment">+ 3x de R$ 7.500,00 <small>/ mês</small></span>
-            <span class="total-discreet">Valor global do pacote de 12 semanas + 3 meses de sustentação: R$ 27.000,00</span>
+            <span class="monthly-installment">+ 4x de R$ 7.500,00 <small>/ mês</small></span>
+            <span class="total-discreet">Valor global do pacote de 12 a 16 semanas + 3 meses de sustentação: R$ 34.500,00</span>
           </div>
           <p class="price-terms">
             Inclui <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> após a entrega final (1 reunião mensal de acompanhamento orientada a dados e resultado financeiro). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
@@ -1290,8 +1402,8 @@
               <tr>
                 <th>Parcela</th>
                 <th>Vencimento</th>
-                <th>Valor Mensal</th>
-                <th>Critério de Entrega</th>
+                <th>Valor</th>
+                <th>Entregas previstas no ciclo</th>
               </tr>
             </thead>
             <tbody>
@@ -1299,28 +1411,35 @@
                 <td><strong>Sinal</strong></td>
                 <td>No aceite</td>
                 <td><strong>R$ 4.500,00</strong></td>
-                <td>Proposta aceita e escolha conjunta dos 3 ou 4 casos piloto.</td>
+                <td>Formalização do início e escolha conjunta dos 3 a 4 casos piloto.</td>
               </tr>
-              <tr>
+              <tr class="row-priority">
                 <td><strong>Mês 1</strong></td>
                 <td>30 dias</td>
                 <td><strong>R$ 7.500,00</strong></td>
-                <td>Diagnóstico das bases atuais (Eloca e VExpenses), mapeamento das exportações pela chave RST e base inicial de hora técnica e tempo ocioso calibrada nos casos piloto.</td>
+                <td><strong>Trilha A:</strong> Proposta dos indicadores operacionais e protótipo navegável.<br><strong>Trilha B (paralelo):</strong> Mapa de impacto (CBS 2027 e IBS gradual) e estimativa de créditos tomados e gerados*.</td>
               </tr>
               <tr>
                 <td><strong>Mês 2</strong></td>
                 <td>60 dias</td>
                 <td><strong>R$ 7.500,00</strong></td>
-                <td>Painel web/celular, tempos da operação, alerta de faturamento (10d) e semáforo validados.</td>
+                <td><strong>Trilha A:</strong> Diagnóstico Eloca/VExpenses (chave RST) e hora técnica vs. tempo ocioso (com encargos).<br><strong>Trilha B (paralelo):</strong> Previsibilidade aos clientes por regime e adequação das planilhas à CBS por fora.</td>
               </tr>
               <tr>
                 <td><strong>Mês 3</strong></td>
-                <td>90 dias (Sem. 12)</td>
+                <td>90 dias</td>
                 <td><strong>R$ 7.500,00</strong></td>
-                <td>Semáforo de margem real, régua de cobrança, rotina operacional rodando com a equipe e fechamento da Fase 1.</td>
+                <td>Custo por chamado/viagem, tempos da operação, alerta de faturamento (10d) e painel web/celular no ar.</td>
+              </tr>
+              <tr>
+                <td><strong>Mês 4</strong></td>
+                <td>120 dias</td>
+                <td><strong>R$ 7.500,00</strong></td>
+                <td>Custo x valor faturado (semáforo de margem real), régua de cobrança (45–60d), apoio na avaliação das ferramentas atuais e alternativas, rotina operacional assistida e fechamento da Fase 1.</td>
               </tr>
             </tbody>
           </table>
+          <p class="tax-disclaimer" style="margin-top: 0.75rem;">*Estimativa gerencial, a ser confirmada pelo contador da Neotech e pelo advisor tributário da Synapse.</p>
         </div>
       </div>
 
@@ -1333,7 +1452,7 @@
         <div class="team-item">
           <small>Arquitetura e Dados</small>
           <strong>Alexandre Moreno</strong>
-          <span>Diagnóstico de ERP, chave RST e inteligência operacional</span>
+          <span>Arquitetura de dados, chave RST e telemetria operacional</span>
         </div>
         <div class="team-item">
           <small>Conselho Metodológico</small>
