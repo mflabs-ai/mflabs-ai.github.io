@@ -33,8 +33,13 @@
     padding: 0;
   }
 
-  html, body {
+  html {
     height: 100%;
+    background: var(--bg-deck);
+  }
+
+  body {
+    min-height: 100%;
     background: var(--bg-deck);
     color: var(--ink-primary);
     font-family: var(--font-sans);
@@ -964,19 +969,19 @@
       <span class="client-id">NEOTECH // PROPOSTA COMERCIAL</span>
     </div>
     <nav class="sequence-rail" aria-label="Sequência da Apresentação">
-      <button class="seq-step active" data-step="0" onclick="goSlide(0)">
+      <button type="button" class="seq-step active" data-step="0" data-go="0">
         <span class="seq-num">PÁGINA 01</span>
         <span class="seq-label">Riscos e Dores</span>
       </button>
-      <button class="seq-step" data-step="1" onclick="goSlide(1)">
+      <button type="button" class="seq-step" data-step="1" data-go="1">
         <span class="seq-num">PÁGINA 02</span>
         <span class="seq-label">As 3 Fases</span>
       </button>
-      <button class="seq-step" data-step="2" onclick="goSlide(2)">
+      <button type="button" class="seq-step" data-step="2" data-go="2">
         <span class="seq-num">PÁGINA 03</span>
         <span class="seq-label">Fase 1 e Painéis</span>
       </button>
-      <button class="seq-step" data-step="3" onclick="goSlide(3)">
+      <button type="button" class="seq-step" data-step="3" data-go="3">
         <span class="seq-num">PÁGINA 04</span>
         <span class="seq-label">Investimento</span>
       </button>
@@ -1074,7 +1079,7 @@
     <footer class="deck-footer">
       <span class="progress-indicator">Página 01 de 04 · Diagnóstico Consolidado</span>
       <div class="arrow-controls">
-        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 02. As 3 Fases →</button>
+        <button type="button" class="ctrl-btn next" data-nav="next">Avançar para 02. As 3 Fases →</button>
       </div>
     </footer>
   </section>
@@ -1103,7 +1108,7 @@
             </p>
             <ul class="pillar-items">
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-6')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-6">
                   <span>Exposição fiscal à nova tributação (Prioridade · Meses 1 e 2)</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1112,7 +1117,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-1')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-1">
                   <span>Visitas diferentes do orçado nas garantias</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1121,7 +1126,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-2')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-2">
                   <span>Tempo ocioso em deslocamento fora do custo</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1130,7 +1135,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-3')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-3">
                   <span>Notas fiscais retidas após a janela técnica</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1139,7 +1144,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-4')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-4">
                   <span>Janelas fechadas (45–60d) e cobrança sem régua</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1148,7 +1153,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-5')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-5">
                   <span>Falta de leitura consolidada para pilotar a operação</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1157,7 +1162,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-custeio')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-custeio">
                   <span>Custeio operacional direto e preparação dos drivers de alocação</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1169,7 +1174,7 @@
           </div>
           <div>
             <span class="pillar-dependency">Base tributária e operacional para liberar as Fases 2 e 3</span>
-            <button class="drill-toggle" onclick="toggleDrawer('dr-p1')">
+            <button type="button" class="drill-toggle" data-drawer="dr-p1">
               <span>Como estruturamos a Fase 1</span>
               <span>+</span>
             </button>
@@ -1193,7 +1198,7 @@
             </p>
             <ul class="pillar-items">
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-7')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-7">
                   <span>Capital parado em peças de alto valor</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1205,7 +1210,7 @@
           </div>
           <div>
             <span class="pillar-dependency">Escopada após validação da Fase 1</span>
-            <button class="drill-toggle" onclick="toggleDrawer('dr-p2')">
+            <button type="button" class="drill-toggle" data-drawer="dr-p2">
               <span>Por que sequenciar na Fase 2</span>
               <span>+</span>
             </button>
@@ -1225,7 +1230,7 @@
             </p>
             <ul class="pillar-items">
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-8')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-8">
                   <span>Precificação estimada e custo de peças reparadas</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1234,7 +1239,7 @@
                 </div>
               </li>
               <li>
-                <button class="pain-drill-btn" aria-expanded="false" onclick="togglePainDrill(this, 'pd-9')">
+                <button type="button" class="pain-drill-btn" aria-expanded="false" data-pain="pd-9">
                   <span>DRE por contrato, LTV e histórico de 5 anos</span>
                   <span class="pain-drill-icon">+</span>
                 </button>
@@ -1246,7 +1251,7 @@
           </div>
           <div>
             <span class="pillar-dependency">Depende dos custos reais apurados na Fase 1</span>
-            <button class="drill-toggle" onclick="toggleDrawer('dr-p3')">
+            <button type="button" class="drill-toggle" data-drawer="dr-p3">
               <span>Por que precificação entra na Fase 3</span>
               <span>+</span>
             </button>
@@ -1261,8 +1266,8 @@
     <footer class="deck-footer">
       <span class="progress-indicator">Página 02 de 04 · Arquitetura em 3 Fases</span>
       <div class="arrow-controls">
-        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
-        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 03. Fase 1 e Painéis →</button>
+        <button type="button" class="ctrl-btn" data-nav="prev">← Anterior</button>
+        <button type="button" class="ctrl-btn next" data-nav="next">Avançar para 03. Fase 1 e Painéis →</button>
       </div>
     </footer>
   </section>
@@ -1337,7 +1342,7 @@
             <p>
               <strong>Sustentação incluída:</strong> Após a conclusão (entre as Semanas 12 e 16), garantimos <strong>sustentação e acompanhamento ao que fizemos por 3 meses sem custos</strong> (1 reunião mensal de acompanhamento com vocês + suporte ao escopo entregue). <strong>Novos projetos e evoluções de escopo serão orçados à parte como novas demandas.</strong>
             </p>
-            <button class="drill-toggle" style="width: auto;" onclick="toggleDrawer('dr-cond')">
+            <button type="button" class="drill-toggle" style="width: auto;" data-drawer="dr-cond">
               <span>Premissas e condições +</span>
             </button>
           </div>
@@ -1378,8 +1383,8 @@
     <footer class="deck-footer">
       <span class="progress-indicator">Página 03 de 04 · Escopo Fase 1 e Demonstração</span>
       <div class="arrow-controls">
-        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
-        <button class="ctrl-btn next" onclick="nextSlide()">Avançar para 04. Investimento →</button>
+        <button type="button" class="ctrl-btn" data-nav="prev">← Anterior</button>
+        <button type="button" class="ctrl-btn next" data-nav="next">Avançar para 04. Investimento →</button>
       </div>
     </footer>
   </section>
@@ -1481,8 +1486,8 @@
     <footer class="deck-footer">
       <span class="progress-indicator">Página 04 de 04 · Fechamento</span>
       <div class="arrow-controls">
-        <button class="ctrl-btn" onclick="prevSlide()">← Anterior</button>
-        <button class="ctrl-btn next" onclick="goSlide(0)">Voltar ao Início ↺</button>
+        <button type="button" class="ctrl-btn" data-nav="prev">← Anterior</button>
+        <button type="button" class="ctrl-btn next" data-go="0">Voltar ao Início ↺</button>
       </div>
     </footer>
   </section>
@@ -1490,47 +1495,115 @@
 </div>
 
 <script>
-  let currentSlide = 0;
-  const slides = document.querySelectorAll('.slide');
-  const seqSteps = document.querySelectorAll('.seq-step');
+  (function () {
+    let currentSlide = 0;
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const seqSteps = Array.from(document.querySelectorAll('.seq-step'));
 
-  function goSlide(idx) {
-    if (idx < 0 || idx >= slides.length) return;
-    currentSlide = idx;
-    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-    seqSteps.forEach((st, i) => {
-      st.classList.toggle('active', i === idx);
-      st.classList.toggle('done', i < idx);
+    function closeAllAccordions() {
+      document.querySelectorAll('.drill-drawer.open').forEach(function (el) {
+        el.classList.remove('open');
+      });
+      document.querySelectorAll('.pain-drill-body.open').forEach(function (el) {
+        el.classList.remove('open');
+      });
+      document.querySelectorAll('.pain-drill-btn[aria-expanded="true"]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        const icon = btn.querySelector('.pain-drill-icon');
+        if (icon) icon.textContent = '+';
+      });
+    }
+
+    function goSlide(idx, updateHash) {
+      if (idx < 0 || idx >= slides.length) return;
+      currentSlide = idx;
+      closeAllAccordions();
+
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === idx);
+      });
+      seqSteps.forEach(function (st, i) {
+        st.classList.toggle('active', i === idx);
+        st.classList.toggle('done', i < idx);
+      });
+
+      if (updateHash !== false) {
+        try {
+          window.history.replaceState(null, '', '#pagina-' + (idx + 1));
+        } catch (e) {}
+      }
+
+      try {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {}
+    }
+
+    function nextSlide() {
+      goSlide(currentSlide + 1, true);
+    }
+
+    function prevSlide() {
+      goSlide(currentSlide - 1, true);
+    }
+
+    function syncFromHash() {
+      const m = window.location.hash.match(/^#pagina-([1-4])$/);
+      if (m) {
+        goSlide(parseInt(m[1], 10) - 1, false);
+      } else {
+        goSlide(0, false);
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) {
+        e.preventDefault();
+        goSlide(parseInt(goBtn.getAttribute('data-go'), 10), true);
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        e.preventDefault();
+        const dir = navBtn.getAttribute('data-nav');
+        if (dir === 'next') nextSlide();
+        if (dir === 'prev') prevSlide();
+        return;
+      }
+
+      const drawerBtn = e.target.closest('[data-drawer]');
+      if (drawerBtn) {
+        e.preventDefault();
+        const id = drawerBtn.getAttribute('data-drawer');
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('open');
+        return;
+      }
+
+      const painBtn = e.target.closest('[data-pain]');
+      if (painBtn) {
+        e.preventDefault();
+        const id = painBtn.getAttribute('data-pain');
+        const body = document.getElementById(id);
+        if (!body) return;
+        const isOpen = body.classList.toggle('open');
+        painBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const icon = painBtn.querySelector('.pain-drill-icon');
+        if (icon) icon.textContent = isOpen ? '−' : '+';
+      }
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
-  function nextSlide() {
-    goSlide(currentSlide + 1);
-  }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
 
-  function prevSlide() {
-    goSlide(currentSlide - 1);
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') nextSlide();
-    if (e.key === 'ArrowLeft') prevSlide();
-  });
-
-  function toggleDrawer(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('open');
-  }
-
-  function togglePainDrill(btn, id) {
-    const body = document.getElementById(id);
-    if (!body) return;
-    const isOpen = body.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    const icon = btn.querySelector('.pain-drill-icon');
-    if (icon) icon.textContent = isOpen ? '−' : '+';
-  }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  })();
 </script>
 </body>
 </html>
